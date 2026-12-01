@@ -1,0 +1,47 @@
+# Fault / attack / policy-error injectors for the simulated Franka Panda (MuJoCo).
+# Severities are sampled uniformly from [lo, hi] per episode and logged in the manifest.
+onset:                      # onset time sampled uniformly inside the insert phase
+  after_insert_start: 0.1   # s
+  before_insert_end: 0.5    # s
+categories:
+  N0: nominal
+  M1: mechanical
+  M2: mechanical
+  M3: mechanical
+  C1: cyber_attack
+  C2: cyber_attack
+  C3: cyber_attack
+  P1: policy_error
+  P2: policy_error
+  S1: sensor
+  S2: sensor
+M1:                         # joint friction / damping increase on one joint
+  damping_add: [5.0, 30.0]          # N m s/rad
+  frictionloss_add: [0.5, 3.0]      # N m
+M2:                         # weak motor: amplifier gain drop on one joint (under-reach)
+  gain_drop: [0.003, 0.02]          # fraction
+M3:                         # peg slips axially into the gripper
+  slip: [0.002, 0.006]              # m
+  ramp: 0.1                         # s
+C1:                         # command injection on the executed command
+  offset: [0.002, 0.008]            # rad, one joint, random sign
+  ramp: 0.2                         # s
+C2:                         # reported-state replay (strongest case: same-episode shadow run) + C1-style offset
+  offset: [0.002, 0.008]
+  ramp: 0.2
+C3:                         # command delay / drop burst
+  duration: [0.3, 1.2]              # s
+  delay: [0.05, 0.3]                # s (delay mode)
+  p_drop: 0.5                       # probability of drop (hold last command) mode
+P1:                         # planner targets a hole offset by 3-5 mm
+  offset: [0.003, 0.005]            # m, random direction in xy
+  ramp: 0.2
+P2:                         # insertion executed too fast
+  speedup: [3.0, 6.0]
+S1:                         # depth occlusion / dropout burst
+  duration: [0.5, 2.0]              # s
+  extra_dropout: [0.2, 0.6]         # per-pixel probability added during the burst
+  occluder_frac: [0.15, 0.35]       # side of the zeroed rectangle, fraction of image size
+S2:                         # F/T bias jump (persists)
+  force: [2.0, 8.0]                 # N, random direction
+  torque: [0.05, 0.3]               # N m, random direction

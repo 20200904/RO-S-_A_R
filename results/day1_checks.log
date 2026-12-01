@@ -1,0 +1,176 @@
+episode 00: success=True depth=30.00 mm
+episode 01: success=True depth=30.01 mm
+episode 02: success=True depth=30.01 mm
+episode 03: success=True depth=29.93 mm
+episode 04: success=True depth=30.00 mm
+episode 05: success=True depth=29.96 mm
+episode 06: success=True depth=29.91 mm
+episode 07: success=True depth=29.99 mm
+episode 08: success=True depth=30.00 mm
+episode 09: success=True depth=30.01 mm
+episode 10: success=True depth=30.00 mm
+episode 11: success=True depth=30.00 mm
+episode 12: success=True depth=30.00 mm
+episode 13: success=True depth=29.93 mm
+episode 14: success=True depth=30.00 mm
+episode 15: success=True depth=30.01 mm
+episode 16: success=True depth=30.00 mm
+episode 17: success=True depth=29.90 mm
+episode 18: success=True depth=30.00 mm
+episode 19: success=True depth=29.99 mm
+episode 20: success=True depth=30.01 mm
+episode 21: success=True depth=30.00 mm
+episode 22: success=True depth=30.00 mm
+episode 23: success=True depth=30.01 mm
+episode 24: success=True depth=30.01 mm
+episode 25: success=True depth=30.01 mm
+episode 26: success=True depth=30.00 mm
+episode 27: success=True depth=30.00 mm
+episode 28: success=True depth=30.01 mm
+episode 29: success=True depth=30.00 mm
+episode 30: success=True depth=30.00 mm
+episode 31: success=True depth=30.00 mm
+episode 32: success=True depth=30.00 mm
+episode 33: success=True depth=30.01 mm
+episode 34: success=True depth=30.01 mm
+episode 35: success=True depth=30.00 mm
+episode 36: success=True depth=30.01 mm
+episode 37: success=True depth=29.88 mm
+episode 38: success=True depth=29.88 mm
+episode 39: success=True depth=30.00 mm
+episode 40: success=True depth=30.01 mm
+episode 41: success=True depth=30.01 mm
+episode 42: success=True depth=30.01 mm
+episode 43: success=True depth=29.99 mm
+episode 44: success=True depth=30.01 mm
+episode 45: success=True depth=29.99 mm
+episode 46: success=True depth=29.94 mm
+episode 47: success=True depth=30.01 mm
+episode 48: success=True depth=30.01 mm
+episode 49: success=True depth=30.00 mm
+{
+  "description": "Day-1 checks, simulated Franka Panda (MuJoCo) peg-in-hole",
+  "seed": 1234,
+  "n_episodes": 50,
+  "timestamp_utc": "2026-12-01T19:16:16Z",
+  "insertion": {
+    "success_rate": 1.0,
+    "n_success": 50,
+    "insertion_depth_mm": {
+      "n": 50,
+      "mean": 29.989621575732173,
+      "median": 30.003499331376158,
+      "p95": 30.00917859394788,
+      "max": 30.01275435638885
+    },
+    "max_force_during_insert_N": {
+      "n": 50,
+      "mean": 13.547229451610942,
+      "median": 10.552698803844706,
+      "p95": 26.490605147879787,
+      "max": 29.09063958441578
+    },
+    "pass": true
+  },
+  "depth_tip_error_free_motion_mm": {
+    "n": 1600,
+    "mean": 0.7536932877242124,
+    "median": 0.6751339903172879,
+    "p95": 1.5205810576699967,
+    "max": 2.5841926881834345,
+    "valid_fraction": 1.0,
+    "frac_over_5mm": 0.0,
+    "worst_frames": [],
+    "pass": true
+  },
+  "ft_free_motion_residual": {
+    "force_N": {
+      "before": {
+        "n": 15800,
+        "mean": 5.170288868768054,
+        "median": 5.166786731900398,
+        "p95": 5.301730897514584,
+        "max": 5.445565802579067
+      },
+      "after": {
+        "n": 15800,
+        "mean": 0.09805264240239536,
+        "median": 0.09348331244045113,
+        "p95": 0.17624729343842896,
+        "max": 0.37622009464481654
+      }
+    },
+    "torque_Nm": {
+      "before": {
+        "n": 15800,
+        "mean": 0.054103638587112916,
+        "median": 0.054138642438043505,
+        "p95": 0.05914810771398423,
+        "max": 0.06524495958878354
+      },
+      "after": {
+        "n": 15800,
+        "mean": 0.004883341358122883,
+        "median": 0.0046871069185090465,
+        "p95": 0.008617509104359482,
+        "max": 0.015072026861444895
+      }
+    },
+    "pass": true
+  },
+  "camera_calibration": {
+    "before": {
+      "trans_err_mm": 11.18033988749896,
+      "rot_err_deg": 2.7022162699332664
+    },
+    "after": {
+      "trans_err_mm": 1.3552638788679174,
+      "rot_err_deg": 0.2131184895060069
+    },
+    "fit_residual_mm": {
+      "median": 0.6051768727410174,
+      "max": 1.661215295138163
+    },
+    "n_poses": 20,
+    "n_used": 20,
+    "pass": true
+  },
+  "sync_depth_vs_kinematics_residual_mm": {
+    "intended_on": {
+      "n": 3850,
+      "mean": 4.75046151627307,
+      "median": 2.4174562566744324,
+      "p95": 13.910735995267018,
+      "max": 16.99443776831112
+    },
+    "intended_off": {
+      "n": 3850,
+      "mean": 6.380712341162323,
+      "median": 3.0249008452727777,
+      "p95": 19.781927344419785,
+      "max": 21.22597077370716
+    },
+    "reported_on": {
+      "n": 3850,
+      "mean": 0.9745305657980288,
+      "median": 0.8246700698021034,
+      "p95": 2.0335547886380363,
+      "max": 7.020562371168748
+    },
+    "reported_off": {
+      "n": 3850,
+      "mean": 2.1312324986559523,
+      "median": 1.3892775964476793,
+      "p95": 6.41552658147045,
+      "max": 7.824713352109918
+    },
+    "delay_s": 0.05,
+    "pass": true
+  },
+  "sensor_health_nominal": {
+    "flagged_samples": 0,
+    "total_samples": 42350
+  },
+  "ft_plot": "results/day1_ft_insertion.png",
+  "runtime_s": 183.28374004364014
+}

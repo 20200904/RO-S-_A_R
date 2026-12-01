@@ -1,0 +1,45 @@
+# Sensor models and integration parameters. All defaults documented in docs/SENSORS.md.
+encoder:
+  q_noise_std: 1.0e-4      # rad
+  qd_noise_std: 1.0e-3     # rad/s
+ft:
+  force_noise_std: 0.05    # N
+  torque_noise_std: 0.003  # N m
+  force_bias: [0.8, -0.5, 1.2]      # N, unknown to the monitor; estimated by calibration
+  torque_bias: [0.03, 0.02, -0.04]  # N m
+  force_drift_std: 0.002   # N per sqrt(s), random-walk bias drift
+  torque_drift_std: 0.0001 # N m per sqrt(s)
+  force_limit: 100.0       # N, per-axis saturation
+  torque_limit: 8.0        # N m
+depth:
+  width: 128
+  height: 128
+  fovy_deg: 30.0
+  noise_k: 0.002           # sigma = k * z^2 (m)
+  dropout_prob: 0.005      # per-pixel probability of a zero reading
+  delay: 0.05              # s, frame arrives this long after capture
+  # Camera pose the integrator BELIEVES (nominal mounting drawing).
+  nominal_pos: [1.05, 0.45, 0.55]
+  nominal_lookat: [0.50, 0.00, 0.14]
+  # Deliberate mounting error applied to the TRUE camera pose; calibration must recover it.
+  true_offset_pos: [0.008, -0.006, 0.005]   # m
+  true_offset_rpy_deg: [1.5, -1.0, 2.0]     # deg, applied in camera frame
+  fg_threshold: 0.006      # m, depth below background to count as foreground
+  roi_min: [0.25, -0.35, 0.02]   # workspace region of interest (base frame), excludes robot base + floor
+  roi_max: [0.85, 0.35, 0.60]
+  tip_band: 0.040          # m, points within this height above the lowest point form the peg cluster
+  adapter_min_height: 0.015  # m, adapter-rim candidates must be this far above the lowest point
+  occlusion_tol: 0.006     # m, visible peg shorter than length - tol => tip occluded
+calibration:
+  ft_n_poses: 12
+  cam_n_poses: 20
+  cam_box_min: [0.40, -0.12, 0.17]
+  cam_box_max: [0.60, 0.12, 0.32]
+health:
+  frozen_window: 20        # samples (0.2 s at 100 Hz)
+  frozen_std: 1.0e-9
+  saturation_frac: 0.98
+  depth_dropout_max: 0.10  # fraction of zero pixels in a frame
+  ft_bias_threshold: 1.0   # N, |compensated F| while free motion is expected
+  ft_bias_window: 10       # consecutive samples (0.1 s)
+  free_clearance: 0.02     # m, planner tip above hole top for 'free motion expected'

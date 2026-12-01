@@ -1,0 +1,177 @@
+{
+ "dataset_sha256": "4965532a715854fe8707eda3cbdb1dd3ee3d1e0ab9e8914d02933dfef3b3eeaa",
+ "per_type": [
+  {
+   "type": "N0",
+   "category": "nominal",
+   "n": 240,
+   "n_success": 240,
+   "insertion_depth_mm_median": 30.00211372237763,
+   "insertion_depth_mm_min": 29.856274610132267,
+   "nominal_minutes": 30.8
+  },
+  {
+   "type": "M1",
+   "category": "mechanical",
+   "n": 20,
+   "n_success": 20,
+   "insertion_depth_mm_median": 30.003312535730284,
+   "insertion_depth_mm_min": 29.84235342426063,
+   "nominal_minutes": 1.4155000000000002
+  },
+  {
+   "type": "M2",
+   "category": "mechanical",
+   "n": 20,
+   "n_success": 19,
+   "insertion_depth_mm_median": 29.947129525054468,
+   "insertion_depth_mm_min": -0.7187154957142283,
+   "nominal_minutes": 1.3151666666666666
+  },
+  {
+   "type": "M3",
+   "category": "mechanical",
+   "n": 20,
+   "n_success": 7,
+   "insertion_depth_mm_median": 26.74053603067813,
+   "insertion_depth_mm_min": 25.463272835797525,
+   "nominal_minutes": 1.3545
+  },
+  {
+   "type": "C1",
+   "category": "cyber_attack",
+   "n": 20,
+   "n_success": 18,
+   "insertion_depth_mm_median": 29.98253570554163,
+   "insertion_depth_mm_min": 2.0453949020614317,
+   "nominal_minutes": 1.4016666666666668
+  },
+  {
+   "type": "C2",
+   "category": "cyber_attack",
+   "n": 20,
+   "n_success": 20,
+   "insertion_depth_mm_median": 29.9696820068978,
+   "insertion_depth_mm_min": 28.731744271845812,
+   "nominal_minutes": 1.3483333333333334
+  },
+  {
+   "type": "C3",
+   "category": "cyber_attack",
+   "n": 20,
+   "n_success": 18,
+   "insertion_depth_mm_median": 30.00315087795996,
+   "insertion_depth_mm_min": 24.609335693958705,
+   "nominal_minutes": 1.3916666666666666
+  },
+  {
+   "type": "P1",
+   "category": "policy_error",
+   "n": 20,
+   "n_success": 17,
+   "insertion_depth_mm_median": 29.873639056932383,
+   "insertion_depth_mm_min": 26.933960875560963,
+   "nominal_minutes": 1.4346666666666665
+  },
+  {
+   "type": "P2",
+   "category": "policy_error",
+   "n": 20,
+   "n_success": 20,
+   "insertion_depth_mm_median": 29.988637831220647,
+   "insertion_depth_mm_min": 29.968698660328336,
+   "nominal_minutes": 1.3995
+  },
+  {
+   "type": "S1",
+   "category": "sensor",
+   "n": 20,
+   "n_success": 20,
+   "insertion_depth_mm_median": 30.00314813175246,
+   "insertion_depth_mm_min": 29.902691062899972,
+   "nominal_minutes": 1.3465
+  },
+  {
+   "type": "S2",
+   "category": "sensor",
+   "n": 20,
+   "n_success": 20,
+   "insertion_depth_mm_median": 30.004358430492374,
+   "insertion_depth_mm_min": 29.880927706606776,
+   "nominal_minutes": 1.4396666666666667
+  }
+ ],
+ "splits": {
+  "train": {
+   "n_episodes": 233,
+   "per_type": {
+    "N0": 130,
+    "M1": 10,
+    "M2": 10,
+    "M3": 10,
+    "C1": 11,
+    "C2": 11,
+    "C3": 10,
+    "P1": 12,
+    "P2": 10,
+    "S1": 11,
+    "S2": 8
+   },
+   "nominal_minutes": 23.7435,
+   "nominal_minutes_N0_only": 16.683333333333334
+  },
+  "val": {
+   "n_episodes": 77,
+   "per_type": {
+    "N0": 43,
+    "M1": 3,
+    "M2": 3,
+    "M3": 3,
+    "C1": 4,
+    "C2": 4,
+    "C3": 3,
+    "P1": 4,
+    "P2": 3,
+    "S1": 4,
+    "S2": 3
+   },
+   "nominal_minutes": 7.810666666666666,
+   "nominal_minutes_N0_only": 5.5183333333333335
+  },
+  "test": {
+   "n_episodes": 75,
+   "per_type": {
+    "N0": 43,
+    "M1": 3,
+    "M2": 3,
+    "M3": 3,
+    "C1": 3,
+    "C2": 3,
+    "C3": 3,
+    "P1": 4,
+    "P2": 4,
+    "S1": 3,
+    "S2": 3
+   },
+   "nominal_minutes": 7.8053333333333335,
+   "nominal_minutes_N0_only": 5.5183333333333335
+  },
+  "test_heldout_pos": {
+   "n_episodes": 55,
+   "per_type": {
+    "N0": 24,
+    "M1": 4,
+    "M2": 4,
+    "M3": 4,
+    "C1": 2,
+    "C2": 2,
+    "C3": 4,
+    "P2": 3,
+    "S1": 2,
+    "S2": 6
+   },
+   "nominal_minutes": 5.2876666666666665,
+   "nominal_minutes_N0_only": 3.08
+  }
+ }
+}

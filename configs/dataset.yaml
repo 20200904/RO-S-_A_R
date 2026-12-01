@@ -1,0 +1,22 @@
+# Labelled dataset of simulated Franka Panda (MuJoCo) peg-insertion episodes.
+seed: 1234                 # base seed; episode i uses SeedSequence([seed, i])
+out_dir: data/episodes     # generated, not committed
+counts:                    # episodes per type (N0 raised to 240 so nominal false-alarm rates are estimable)
+  N0: 240
+  M1: 20
+  M2: 20
+  M3: 20
+  C1: 20
+  C2: 20
+  C3: 20
+  P1: 20
+  P2: 20
+  S1: 20
+  S2: 20
+splits:
+  seed: 7
+  train: 0.6
+  val: 0.2                 # test = rest
+  heldout_region:          # hole offsets (m) in this region never enter train/val
+    dx_min: 0.001
+    dy_min: 0.0

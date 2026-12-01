@@ -1,0 +1,39 @@
+# Peg-in-hole task, simulated Franka Panda (MuJoCo). Units: SI (m, s, rad, kg, N).
+seed: 1234
+sim:
+  timestep: 0.002          # 2 ms physics step
+  control_hz: 100          # control + logging rate
+  depth_hz: 10             # depth camera rate
+peg:
+  radius: 0.010
+  length: 0.060
+  density: 7800.0          # steel
+  adapter_radius: 0.025    # sensor/holder disc between flange and peg
+  adapter_length: 0.012
+  adapter_mass: 0.25
+hole:
+  clearance: 0.0005        # radial clearance, 0.5 mm
+  depth: 0.030
+  n_segments: 24           # polygonal approximation of the round hole
+  wall_thickness: 0.030
+  chamfer: 0.002           # entry chamfer width/height (45 deg)
+  nominal_xy: [0.50, 0.00] # hole centre in robot base frame
+  top_z: 0.10              # fixture top surface height
+  rand_xy: 0.002           # +- uniform per episode
+  friction_range: [0.3, 0.6]
+start_tip: [0.45, 0.0, 0.25]  # ready pose (peg tip) at episode start, peg pointing down
+phases:                    # durations (s)
+  settle: 0.3
+  approach: 1.5            # ready pose -> 40 mm above hole
+  align: 1.0               # -> 5 mm above hole top
+  insert: 3.2              # -> full depth (slow)
+  hold: 0.3
+  retract: 1.4
+  approach_height: 0.040
+  align_height: 0.005
+  insert_overshoot: 0.0015 # commanded below the hole bottom for a small preload
+insertion:
+  stiffness_scale: 0.3     # joint servo gain scale in align/insert/hold/retract (compliant mode)
+  planner_xy_error: 0.001  # +- uniform error of the planner's hole estimate (perception), m
+success:
+  depth_tol: 0.002         # tip within 2 mm of hole bottom

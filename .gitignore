@@ -1,0 +1,28 @@
+# Python environment
+.venv/
+__pycache__/
+*.pyc
+.pytest_cache/
+
+# Large generated data (regenerate with data/build_dataset.py)
+data/episodes/
+
+# ROS 2 bags (large)
+*.mcap
+rosbags/
+
+# Local Claude Code settings
+.claude/settings.local.json
+
+# OS / editor
+.DS_Store
+.vscode/
+
+# Working notes / AI assistant files (not part of the project)
+PLAN_*.md
+CLAUDE.md
+*_PROGRESS.md
+NOTES*.md
+TODO*.md
+scratch/
+.claude/
