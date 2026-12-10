@@ -202,110 +202,145 @@ def _insert_window(plan) -> tuple[float, float]:
     return seg.t0, seg.t1
 
 
+class EpisodeStepper:
+    """Runs one episode row by row (100 Hz). Used by `run_episode` (dataset) and by the ROS 2
+    bridge, so both go through exactly the same simulation and sensor code.
+
+    step() advances one control row and returns (row, depth), where row holds every 100 Hz
+    stream value of that row and depth is None or the 10 Hz depth sample captured on that row.
+    """
+
+    def __init__(self, scene: Scene, calib: dict, base_seed: int, index: int, camera: DepthCamera | None,
+                 fault_type: str = "N0", fault_cfg: dict | None = None, recording: dict | None = None):
+        self.scene, self.camera = scene, camera
+        self.base_seed, self.index = base_seed, index
+        tcfg, scfg = scene.task_cfg, scene.sensor_cfg
+        self.tcfg, self.scfg = tcfg, scfg
+        self.rngs = rngs = episode_rngs(base_seed, index)
+        trng = rngs["task"]
+        h = tcfg["hole"]
+        self.h = h
+        self.hole_xy = np.array(h["nominal_xy"]) + trng.uniform(-1, 1, 2) * h["rand_xy"]
+        self.belief_xy = self.hole_xy + trng.uniform(-1, 1, 2) * tcfg["insertion"]["planner_xy_error"]
+        self.mu = float(trng.uniform(*h["friction_range"]))
+        scene.set_hole_xy(self.hole_xy)
+        scene.set_peg_friction(self.mu)
+
+        self.rig = rig = Rig(scene, rngs, camera)
+        if camera is not None:
+            rig.capture_background()
+        self.ftc = ftcal.FTCalibration.from_dict(calib["ft"])
+        self.R_bc = np.array(calib["camera"]["R_base_cam"])
+        self.p_bc = np.array(calib["camera"]["p_base_cam"])
+        self.health = SensorHealth(scfg["health"], scfg["ft"])
+
+        self.plan = make_plan(tcfg, rig.p_home, self.belief_xy)
+        if fault_type != "N0" and fault_cfg is None:
+            fault_cfg = load_config("faults.yaml")
+        self.fault = make_fault(fault_type, fault_cfg, rngs["fault"], rig.ctrl_dt, _insert_window(self.plan),
+                                (scfg["depth"]["height"], scfg["depth"]["width"]), recording)
+        self.jc = JointCommander(rig.ik, self.plan, rig.R_down, rig.q_ready.copy(), self.fault.command)
+        self.compliant = {"align", "insert", "hold", "retract"}
+        self.free_phases = {"settle", "approach", "align", "retract"}
+        self.free_z = h["top_z"] + scfg["health"]["free_clearance"]
+        self.kscale = tcfg["insertion"]["stiffness_scale"]
+        self.n = int(round(self.plan.duration / rig.ctrl_dt))
+        self.depth_every = int(round(tcfg["sim"]["control_hz"] / tcfg["sim"]["depth_hz"]))
+        self.tip_off = scene.tip_offset
+        self.peg_geoms = set(scene.peg_geoms.tolist())
+        self.fix_geoms = set(scene.fixture_geoms.tolist())
+        self.k = 0
+        self._closed = False
+
+    @property
+    def done(self) -> bool:
+        return self.k >= self.n
+
+    def step(self):
+        k, rig, scene, fault, scfg = self.k, self.rig, self.scene, self.fault, self.scfg
+        fault.on_tick(k, scene, rig.d)
+        tp = fault.plan_time(k)
+        phase = self.plan.phase(tp)
+        q_int, q_exe, _ = self.jc.step(tp, k, fault.target_offset(k))
+        s = rig.tick(q_exe, self.kscale if phase in self.compliant else 1.0)
+        t = rig.t
+        q_rep, qd_rep = fault.report(k, s["q_rep"], s["qd_rep"])
+        ft_meas = fault.ft(k, s["ft"])
+        p_rep, R_rep = rig.ik.fk(q_rep)
+        comp = self.ftc.compensate(ft_meas, R_rep)
+        tip_int = rig.ik.fk(q_int)[0]
+        hflags = self.health.update_ft(ft_meas)
+        hflags.update(self.health.update_ft_bias(comp, phase in self.free_phases and tip_int[2] > self.free_z))
+        tip_true = rig.d.site_xpos[scene.tip_site].copy()
+        quat = np.zeros(4)
+        mujoco.mju_mat2Quat(quat, rig.d.site_xmat[scene.tip_site])
+        pg, fx = self.peg_geoms, self.fix_geoms
+        contact = any((c.geom1 in pg and c.geom2 in fx) or (c.geom2 in pg and c.geom1 in fx)
+                      for c in rig.d.contact[: rig.d.ncon])
+        cw = contact_wrench_on_body(scene.model, rig.d, scene.peg_body, tip_true)
+        act = fault.active(k)
+        row = {"t": t, "phase": PHASES.index(phase), "q_intended": q_int, "q_executed": q_exe,
+               "q_reported": q_rep, "qd_reported": qd_rep, "ft_raw": ft_meas,
+               "ft_comp": comp, "ft_comp_tip": wrench_at_point(comp, self.tip_off),
+               "tip_fk_intended": tip_int, "tip_fk_reported": p_rep,
+               "gt_qpos": s["q"], "gt_tip_pos": tip_true, "gt_tip_quat": quat,
+               "gt_contact": contact, "gt_contact_wrench": cw,
+               "ft_health": SensorHealth.code(hflags),
+               "label": int(act and not fault.is_sensor()),
+               "sensor_fault_label": int(act and fault.is_sensor())}
+        depth = None
+        if self.camera is not None and (k + 1) % self.depth_every == 0:
+            frame = fault.depth(k, rig.capture_depth(), self.rngs["fault"])
+            est = estimate_tip(frame, rig.background, self.camera.K, self.R_bc, self.p_bc, scfg["depth"],
+                               self.tcfg["peg"])
+            dflags = self.health.update_depth(frame)
+            depth = {"t_capture": t, "t_arrival": t + scfg["depth"]["delay"], "frame": frame.astype(np.float16),
+                     "frame_f32": frame, "tip_est": est.tip_base, "n_points": est.n_points,
+                     "occluded": est.occluded, "dropout_frac": dflags["depth_dropout_frac"],
+                     "health": SensorHealth.code(dflags)}
+        self.k += 1
+        return row, depth
+
+    def close(self) -> None:
+        if not self._closed:
+            self.fault.restore(self.scene)
+            self._closed = True
+
+    def meta(self, streams: dict) -> dict:
+        h, tcfg = self.h, self.tcfg
+        hold = streams["phase"] == PHASES.index("hold")
+        tip_hold = streams["gt_tip_pos"][hold].mean(0)
+        depth_reached = float(h["top_z"] - tip_hold[2])
+        success = bool(abs(tip_hold[2] - self.scene.hole_bottom_z) <= tcfg["success"]["depth_tol"]
+                       and np.linalg.norm(tip_hold[:2] - self.hole_xy) < tcfg["peg"]["radius"])
+        return {"base_seed": int(self.base_seed), "index": int(self.index), "hole_xy": self.hole_xy.tolist(),
+                "hole_offset_xy": (self.hole_xy - np.array(h["nominal_xy"])).tolist(),
+                "planner_hole_xy": self.belief_xy.tolist(), "friction": self.mu, "success": success,
+                "insertion_depth_m": depth_reached, "hole_depth_m": h["depth"],
+                "duration_s": float(streams["t"][-1]), **self.fault.to_dict()}
+
+
+DEPTH_KEYS = ["t_capture", "t_arrival", "frame", "tip_est", "n_points", "occluded", "dropout_frac", "health"]
+
+
 def run_episode(scene: Scene, calib: dict, base_seed: int, index: int, camera: DepthCamera | None,
                 fault_type: str = "N0", fault_cfg: dict | None = None, recording: dict | None = None) -> dict:
     """One peg-insertion episode, nominal or with one injected fault (sim/faults.py).
     `recording`: streams of the nominal run of the same (seed, index), needed for C2.
     Returns {'streams', 'depth', 'meta'}."""
-    tcfg, scfg = scene.task_cfg, scene.sensor_cfg
-    rngs = episode_rngs(base_seed, index)
-    trng = rngs["task"]
-    h = tcfg["hole"]
-    hole_xy = np.array(h["nominal_xy"]) + trng.uniform(-1, 1, 2) * h["rand_xy"]
-    belief_xy = hole_xy + trng.uniform(-1, 1, 2) * tcfg["insertion"]["planner_xy_error"]
-    mu = float(trng.uniform(*h["friction_range"]))
-    scene.set_hole_xy(hole_xy)
-    scene.set_peg_friction(mu)
-
-    rig = Rig(scene, rngs, camera)
-    if camera is not None:
-        rig.capture_background()
-    ftc = ftcal.FTCalibration.from_dict(calib["ft"])
-    R_bc = np.array(calib["camera"]["R_base_cam"])
-    p_bc = np.array(calib["camera"]["p_base_cam"])
-    health = SensorHealth(scfg["health"], scfg["ft"])
-
-    plan = make_plan(tcfg, rig.p_home, belief_xy)
-    if fault_type != "N0" and fault_cfg is None:
-        fault_cfg = load_config("faults.yaml")
-    fault = make_fault(fault_type, fault_cfg, rngs["fault"], rig.ctrl_dt, _insert_window(plan),
-                       (scfg["depth"]["height"], scfg["depth"]["width"]), recording)
-    jc = JointCommander(rig.ik, plan, rig.R_down, rig.q_ready.copy(), fault.command)
-    compliant = {"align", "insert", "hold", "retract"}
-    free_phases = {"settle", "approach", "align", "retract"}
-    free_z = h["top_z"] + scfg["health"]["free_clearance"]
-    kscale = tcfg["insertion"]["stiffness_scale"]
-    n = int(round(plan.duration / rig.ctrl_dt))
-    depth_every = int(round(tcfg["sim"]["control_hz"] / tcfg["sim"]["depth_hz"]))
-    tip_off = scene.tip_offset
-    peg_geoms, fix_geoms = set(scene.peg_geoms.tolist()), set(scene.fixture_geoms.tolist())
-
-    S = {k: [] for k in ["t", "phase", "q_intended", "q_executed", "q_reported", "qd_reported",
-                         "ft_raw", "ft_comp", "ft_comp_tip", "tip_fk_intended", "tip_fk_reported",
-                         "gt_qpos", "gt_tip_pos", "gt_tip_quat", "gt_contact", "gt_contact_wrench",
-                         "ft_health", "label", "sensor_fault_label"]}
-    D = {k: [] for k in ["t_capture", "t_arrival", "frame", "tip_est", "n_points", "occluded",
-                         "dropout_frac", "health"]}
+    st = EpisodeStepper(scene, calib, base_seed, index, camera, fault_type, fault_cfg, recording)
+    rows, frames = [], []
     try:
-        for k in range(n):
-            fault.on_tick(k, scene, rig.d)
-            tp = fault.plan_time(k)
-            phase = plan.phase(tp)
-            q_int, q_exe, _ = jc.step(tp, k, fault.target_offset(k))
-            s = rig.tick(q_exe, kscale if phase in compliant else 1.0)
-            t = rig.t
-            q_rep, qd_rep = fault.report(k, s["q_rep"], s["qd_rep"])
-            ft_meas = fault.ft(k, s["ft"])
-            p_rep, R_rep = rig.ik.fk(q_rep)
-            comp = ftc.compensate(ft_meas, R_rep)
-            tip_int = rig.ik.fk(q_int)[0]
-            hflags = health.update_ft(ft_meas)
-            hflags.update(health.update_ft_bias(comp, phase in free_phases and tip_int[2] > free_z))
-            tip_true = rig.d.site_xpos[scene.tip_site].copy()
-            quat = np.zeros(4)
-            mujoco.mju_mat2Quat(quat, rig.d.site_xmat[scene.tip_site])
-            contact = any((c.geom1 in peg_geoms and c.geom2 in fix_geoms) or (c.geom2 in peg_geoms and c.geom1 in fix_geoms)
-                          for c in rig.d.contact[: rig.d.ncon])
-            cw = contact_wrench_on_body(scene.model, rig.d, scene.peg_body, tip_true)
-            act = fault.active(k)
-            for key, val in [("t", t), ("phase", PHASES.index(phase)), ("q_intended", q_int), ("q_executed", q_exe),
-                             ("q_reported", q_rep), ("qd_reported", qd_rep), ("ft_raw", ft_meas),
-                             ("ft_comp", comp), ("ft_comp_tip", wrench_at_point(comp, tip_off)),
-                             ("tip_fk_intended", tip_int), ("tip_fk_reported", p_rep),
-                             ("gt_qpos", s["q"]), ("gt_tip_pos", tip_true), ("gt_tip_quat", quat),
-                             ("gt_contact", contact), ("gt_contact_wrench", cw),
-                             ("ft_health", SensorHealth.code(hflags)),
-                             ("label", int(act and not fault.is_sensor())),
-                             ("sensor_fault_label", int(act and fault.is_sensor()))]:
-                S[key].append(val)
-            if camera is not None and (k + 1) % depth_every == 0:
-                frame = fault.depth(k, rig.capture_depth(), rngs["fault"])
-                est = estimate_tip(frame, rig.background, camera.K, R_bc, p_bc, scfg["depth"], tcfg["peg"])
-                dflags = health.update_depth(frame)
-                for key, val in [("t_capture", t), ("t_arrival", t + scfg["depth"]["delay"]),
-                                 ("frame", frame.astype(np.float16)), ("tip_est", est.tip_base),
-                                 ("n_points", est.n_points), ("occluded", est.occluded),
-                                 ("dropout_frac", dflags["depth_dropout_frac"]),
-                                 ("health", SensorHealth.code(dflags))]:
-                    D[key].append(val)
+        while not st.done:
+            row, depth = st.step()
+            rows.append(row)
+            if depth is not None:
+                frames.append(depth)
     finally:
-        fault.restore(scene)
-
-    streams = {k: np.asarray(v) for k, v in S.items()}
-    depth = {k: np.asarray(v) for k, v in D.items()}
+        st.close()
+    streams = {k: np.asarray([r[k] for r in rows]) for k in rows[0]}
+    depth = {k: np.asarray([f[k] for f in frames]) for k in DEPTH_KEYS} if frames else {k: np.asarray([]) for k in DEPTH_KEYS}
     if camera is not None and len(depth["t_capture"]):
         held, stamp = hold_latest(streams["t"], depth["t_arrival"], depth["tip_est"], depth["t_capture"])
         streams["depth_tip_est"], streams["depth_stamp"] = held, stamp
-
-    hold = streams["phase"] == PHASES.index("hold")
-    tip_hold = streams["gt_tip_pos"][hold].mean(0)
-    bottom = scene.hole_bottom_z
-    depth_reached = float(h["top_z"] - tip_hold[2])
-    success = bool(abs(tip_hold[2] - bottom) <= tcfg["success"]["depth_tol"]
-                   and np.linalg.norm(tip_hold[:2] - hole_xy) < tcfg["peg"]["radius"])
-    meta = {"base_seed": int(base_seed), "index": int(index), "hole_xy": hole_xy.tolist(),
-            "hole_offset_xy": (hole_xy - np.array(h["nominal_xy"])).tolist(),
-            "planner_hole_xy": belief_xy.tolist(), "friction": mu, "success": success,
-            "insertion_depth_m": depth_reached, "hole_depth_m": h["depth"],
-            "duration_s": float(streams["t"][-1]), **fault.to_dict()}
-    return {"streams": streams, "depth": depth, "meta": meta}
+    return {"streams": streams, "depth": depth, "meta": st.meta(streams)}

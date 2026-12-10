@@ -1,0 +1,56 @@
+# Detectors and benchmark for the simulated Franka Panda (MuJoCo) monitoring dataset.
+seed: 11
+rate_hz: 100
+detection_window_s: 2.0        # a fault counts as detected if an alarm occurs within this time after onset
+bootstrap: 1000                # resamples over episodes for 95% CIs
+splits_to_score: [test, test_heldout_pos]
+
+# Input channels per detector (monitor-visible only; gt_* columns are never read).
+# `uses_reported_joints` is copied into every results JSON.
+channels:
+  B0:
+    inputs: [q_intended, q_reported]
+    uses_reported_joints: true
+    description: "conventional joint tracking error max_j |q_intended - q_reported|"
+  B1:
+    inputs: [ft_comp]
+    uses_reported_joints: true     # ft_comp was gravity-compensated with the orientation from reported joints
+    description: "force limit on |F| of the compensated wrench"
+  D1:
+    inputs: [q_intended, tip_fk_intended, depth_tip_est, depth_stamp, depth_health, ft_raw, ft_health, phase]
+    uses_reported_joints: false    # F/T is re-compensated with the orientation from the intended command
+    description: "independent cross-check: servo-lag-modelled intended-command FK vs depth tip, F/T vs nominal per-phase profile, CUSUM"
+  D2:
+    inputs: [q_intended, q_reported, qd_reported, ft_comp, tip_fk_intended, depth_tip_est, phase]
+    uses_reported_joints: true     # conventional ML setup: every monitor-visible channel
+    description: "Isolation Forest on window features, fitted on train-nominal windows"
+  sensor_health:
+    inputs: [ft_health, depth_health]
+    uses_reported_joints: false
+    description: "sensor-health flags (F/T frozen/saturated/bias, depth dropout); scored on S1/S2 only"
+
+B0:
+  smooth_s: 0.05
+
+D1:
+  lag_T_grid: [0.0, 0.3, 0.01]     # s, first-order time constant (start, stop, step)
+  lag_d_grid: [0.0, 0.1, 0.01]     # s, pure delay
+  time_bins: 10                    # bins per phase for the nominal profiles
+  pos_std_floor: 0.001             # m
+  force_std_floor: 0.3             # N
+  cusum_k_percentile: 99           # drift k = this percentile of the train-nominal statistic
+
+D2:
+  window_s: 0.5
+  stride_s: 0.1
+  n_estimators: 200
+  max_samples: 256
+
+operating_points:                  # thresholds come from val nominal only
+  OP-zero:                         # smallest threshold with zero alarm events on val nominal
+    kind: max_nominal
+  OP-5pct:                         # ~5% of val nominal episodes alarm
+    kind: episode_max_quantile
+    q: 0.95
+
+fa_target_per_min: 0.1             # 1 false alarm per 10 nominal minutes

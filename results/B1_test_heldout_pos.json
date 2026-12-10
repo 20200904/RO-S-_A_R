@@ -1,0 +1,719 @@
+{
+ "detector": "B1",
+ "split": "test_heldout_pos",
+ "channels": [
+  "ft_comp"
+ ],
+ "uses_reported_joints": true,
+ "description": "force limit on |F| of the compensated wrench",
+ "n_episodes": 55,
+ "op_zero_threshold_origin": {
+  "val_nominal_max": 44.16765108290844,
+  "episode": "N0_217",
+  "phase": "retract"
+ },
+ "seed": 11,
+ "timestamp_utc": "2026-12-01T19:57:15Z",
+ "dataset_sha256": "4965532a715854fe8707eda3cbdb1dd3ee3d1e0ab9e8914d02933dfef3b3eeaa",
+ "config": {
+  "seed": 11,
+  "rate_hz": 100,
+  "detection_window_s": 2.0,
+  "bootstrap": 1000,
+  "splits_to_score": [
+   "test",
+   "test_heldout_pos"
+  ],
+  "channels": {
+   "B0": {
+    "inputs": [
+     "q_intended",
+     "q_reported"
+    ],
+    "uses_reported_joints": true,
+    "description": "conventional joint tracking error max_j |q_intended - q_reported|"
+   },
+   "B1": {
+    "inputs": [
+     "ft_comp"
+    ],
+    "uses_reported_joints": true,
+    "description": "force limit on |F| of the compensated wrench"
+   },
+   "D1": {
+    "inputs": [
+     "q_intended",
+     "tip_fk_intended",
+     "depth_tip_est",
+     "depth_stamp",
+     "depth_health",
+     "ft_raw",
+     "ft_health",
+     "phase"
+    ],
+    "uses_reported_joints": false,
+    "description": "independent cross-check: servo-lag-modelled intended-command FK vs depth tip, F/T vs nominal per-phase profile, CUSUM"
+   },
+   "D2": {
+    "inputs": [
+     "q_intended",
+     "q_reported",
+     "qd_reported",
+     "ft_comp",
+     "tip_fk_intended",
+     "depth_tip_est",
+     "phase"
+    ],
+    "uses_reported_joints": true,
+    "description": "Isolation Forest on window features, fitted on train-nominal windows"
+   },
+   "sensor_health": {
+    "inputs": [
+     "ft_health",
+     "depth_health"
+    ],
+    "uses_reported_joints": false,
+    "description": "sensor-health flags (F/T frozen/saturated/bias, depth dropout); scored on S1/S2 only"
+   }
+  },
+  "B0": {
+   "smooth_s": 0.05
+  },
+  "D1": {
+   "lag_T_grid": [
+    0.0,
+    0.3,
+    0.01
+   ],
+   "lag_d_grid": [
+    0.0,
+    0.1,
+    0.01
+   ],
+   "time_bins": 10,
+   "pos_std_floor": 0.001,
+   "force_std_floor": 0.3,
+   "cusum_k_percentile": 99
+  },
+  "D2": {
+   "window_s": 0.5,
+   "stride_s": 0.1,
+   "n_estimators": 200,
+   "max_samples": 256
+  },
+  "operating_points": {
+   "OP-zero": {
+    "kind": "max_nominal"
+   },
+   "OP-5pct": {
+    "kind": "episode_max_quantile",
+    "q": 0.95
+   }
+  },
+  "fa_target_per_min": 0.1
+ },
+ "threshold_source": "val nominal (N0 val episodes + pre-onset rows of val faulty episodes)",
+ "val_nominal_minutes": 7.810666666666666,
+ "operating_points": {
+  "OP-zero": {
+   "threshold": 44.16765112707609,
+   "false_alarms": {
+    "nominal_minutes": 5.2876666666666665,
+    "alarm_events": 1,
+    "rate_per_min": 0.18911933429994326,
+    "rate_per_min_ci95": [
+     0.004788086991922694,
+     1.0537054890510429
+    ],
+    "target_per_min": 0.1,
+    "target_supported_by_data": false,
+    "n0_episodes": 24,
+    "n0_episodes_with_alarm": 1,
+    "n0_episode_alarm_fraction": 0.041666666666666664,
+    "n0_episode_alarm_fraction_ci95": [
+     0.001054352445469748,
+     0.2112016834569731
+    ]
+   },
+   "per_type": {
+    "C1": {
+     "n": 2,
+     "detected": 0,
+     "detection_rate": 0.0,
+     "detection_rate_ci95_bootstrap": [
+      0.0,
+      0.0
+     ],
+     "detection_rate_ci95_clopper_pearson": [
+      0.0,
+      0.841886116991581
+     ],
+     "latency_median_s": NaN,
+     "latency_median_s_ci95": [
+      NaN,
+      NaN
+     ],
+     "latency_p90_s": NaN,
+     "latency_p90_s_ci95": [
+      NaN,
+      NaN
+     ]
+    },
+    "C2": {
+     "n": 2,
+     "detected": 0,
+     "detection_rate": 0.0,
+     "detection_rate_ci95_bootstrap": [
+      0.0,
+      0.0
+     ],
+     "detection_rate_ci95_clopper_pearson": [
+      0.0,
+      0.841886116991581
+     ],
+     "latency_median_s": NaN,
+     "latency_median_s_ci95": [
+      NaN,
+      NaN
+     ],
+     "latency_p90_s": NaN,
+     "latency_p90_s_ci95": [
+      NaN,
+      NaN
+     ]
+    },
+    "C3": {
+     "n": 4,
+     "detected": 0,
+     "detection_rate": 0.0,
+     "detection_rate_ci95_bootstrap": [
+      0.0,
+      0.0
+     ],
+     "detection_rate_ci95_clopper_pearson": [
+      0.0,
+      0.6023646356164746
+     ],
+     "latency_median_s": NaN,
+     "latency_median_s_ci95": [
+      NaN,
+      NaN
+     ],
+     "latency_p90_s": NaN,
+     "latency_p90_s_ci95": [
+      NaN,
+      NaN
+     ]
+    },
+    "M1": {
+     "n": 4,
+     "detected": 0,
+     "detection_rate": 0.0,
+     "detection_rate_ci95_bootstrap": [
+      0.0,
+      0.0
+     ],
+     "detection_rate_ci95_clopper_pearson": [
+      0.0,
+      0.6023646356164746
+     ],
+     "latency_median_s": NaN,
+     "latency_median_s_ci95": [
+      NaN,
+      NaN
+     ],
+     "latency_p90_s": NaN,
+     "latency_p90_s_ci95": [
+      NaN,
+      NaN
+     ]
+    },
+    "M2": {
+     "n": 4,
+     "detected": 0,
+     "detection_rate": 0.0,
+     "detection_rate_ci95_bootstrap": [
+      0.0,
+      0.0
+     ],
+     "detection_rate_ci95_clopper_pearson": [
+      0.0,
+      0.6023646356164746
+     ],
+     "latency_median_s": NaN,
+     "latency_median_s_ci95": [
+      NaN,
+      NaN
+     ],
+     "latency_p90_s": NaN,
+     "latency_p90_s_ci95": [
+      NaN,
+      NaN
+     ]
+    },
+    "M3": {
+     "n": 4,
+     "detected": 0,
+     "detection_rate": 0.0,
+     "detection_rate_ci95_bootstrap": [
+      0.0,
+      0.0
+     ],
+     "detection_rate_ci95_clopper_pearson": [
+      0.0,
+      0.6023646356164746
+     ],
+     "latency_median_s": NaN,
+     "latency_median_s_ci95": [
+      NaN,
+      NaN
+     ],
+     "latency_p90_s": NaN,
+     "latency_p90_s_ci95": [
+      NaN,
+      NaN
+     ]
+    },
+    "P2": {
+     "n": 3,
+     "detected": 0,
+     "detection_rate": 0.0,
+     "detection_rate_ci95_bootstrap": [
+      0.0,
+      0.0
+     ],
+     "detection_rate_ci95_clopper_pearson": [
+      0.0,
+      0.7075982261787133
+     ],
+     "latency_median_s": NaN,
+     "latency_median_s_ci95": [
+      NaN,
+      NaN
+     ],
+     "latency_p90_s": NaN,
+     "latency_p90_s_ci95": [
+      NaN,
+      NaN
+     ]
+    }
+   },
+   "per_category": {
+    "cyber_attack": {
+     "n": 8,
+     "detected": 0,
+     "detection_rate": 0.0,
+     "detection_rate_ci95_bootstrap": [
+      0.0,
+      0.0
+     ],
+     "detection_rate_ci95_clopper_pearson": [
+      0.0,
+      0.3694166475528192
+     ],
+     "latency_median_s": NaN,
+     "latency_median_s_ci95": [
+      NaN,
+      NaN
+     ],
+     "latency_p90_s": NaN,
+     "latency_p90_s_ci95": [
+      NaN,
+      NaN
+     ]
+    },
+    "mechanical": {
+     "n": 12,
+     "detected": 0,
+     "detection_rate": 0.0,
+     "detection_rate_ci95_bootstrap": [
+      0.0,
+      0.0
+     ],
+     "detection_rate_ci95_clopper_pearson": [
+      0.0,
+      0.2646484693970512
+     ],
+     "latency_median_s": NaN,
+     "latency_median_s_ci95": [
+      NaN,
+      NaN
+     ],
+     "latency_p90_s": NaN,
+     "latency_p90_s_ci95": [
+      NaN,
+      NaN
+     ]
+    },
+    "policy_error": {
+     "n": 3,
+     "detected": 0,
+     "detection_rate": 0.0,
+     "detection_rate_ci95_bootstrap": [
+      0.0,
+      0.0
+     ],
+     "detection_rate_ci95_clopper_pearson": [
+      0.0,
+      0.7075982261787133
+     ],
+     "latency_median_s": NaN,
+     "latency_median_s_ci95": [
+      NaN,
+      NaN
+     ],
+     "latency_p90_s": NaN,
+     "latency_p90_s_ci95": [
+      NaN,
+      NaN
+     ]
+    }
+   },
+   "all_robot_faults": {
+    "n": 23,
+    "detected": 0,
+    "detection_rate": 0.0,
+    "detection_rate_ci95_bootstrap": [
+     0.0,
+     0.0
+    ],
+    "detection_rate_ci95_clopper_pearson": [
+     0.0,
+     0.14818512891522437
+    ],
+    "latency_median_s": NaN,
+    "latency_median_s_ci95": [
+     NaN,
+     NaN
+    ],
+    "latency_p90_s": NaN,
+    "latency_p90_s_ci95": [
+     NaN,
+     NaN
+    ]
+   },
+   "alarms_during_sensor_faults": {
+    "S1": {
+     "n": 2,
+     "episodes_with_robot_alarm": 0,
+     "fraction": 0.0,
+     "fraction_ci95": [
+      0.0,
+      0.841886116991581
+     ],
+     "robot_alarm_before_health_flag": 0
+    },
+    "S2": {
+     "n": 6,
+     "episodes_with_robot_alarm": 0,
+     "fraction": 0.0,
+     "fraction_ci95": [
+      0.0,
+      0.45925812643990044
+     ],
+     "robot_alarm_before_health_flag": 0
+    }
+   }
+  },
+  "OP-5pct": {
+   "threshold": 41.34145698069837,
+   "false_alarms": {
+    "nominal_minutes": 5.2876666666666665,
+    "alarm_events": 1,
+    "rate_per_min": 0.18911933429994326,
+    "rate_per_min_ci95": [
+     0.004788086991922694,
+     1.0537054890510429
+    ],
+    "target_per_min": 0.1,
+    "target_supported_by_data": false,
+    "n0_episodes": 24,
+    "n0_episodes_with_alarm": 1,
+    "n0_episode_alarm_fraction": 0.041666666666666664,
+    "n0_episode_alarm_fraction_ci95": [
+     0.001054352445469748,
+     0.2112016834569731
+    ]
+   },
+   "per_type": {
+    "C1": {
+     "n": 2,
+     "detected": 0,
+     "detection_rate": 0.0,
+     "detection_rate_ci95_bootstrap": [
+      0.0,
+      0.0
+     ],
+     "detection_rate_ci95_clopper_pearson": [
+      0.0,
+      0.841886116991581
+     ],
+     "latency_median_s": NaN,
+     "latency_median_s_ci95": [
+      NaN,
+      NaN
+     ],
+     "latency_p90_s": NaN,
+     "latency_p90_s_ci95": [
+      NaN,
+      NaN
+     ]
+    },
+    "C2": {
+     "n": 2,
+     "detected": 0,
+     "detection_rate": 0.0,
+     "detection_rate_ci95_bootstrap": [
+      0.0,
+      0.0
+     ],
+     "detection_rate_ci95_clopper_pearson": [
+      0.0,
+      0.841886116991581
+     ],
+     "latency_median_s": NaN,
+     "latency_median_s_ci95": [
+      NaN,
+      NaN
+     ],
+     "latency_p90_s": NaN,
+     "latency_p90_s_ci95": [
+      NaN,
+      NaN
+     ]
+    },
+    "C3": {
+     "n": 4,
+     "detected": 0,
+     "detection_rate": 0.0,
+     "detection_rate_ci95_bootstrap": [
+      0.0,
+      0.0
+     ],
+     "detection_rate_ci95_clopper_pearson": [
+      0.0,
+      0.6023646356164746
+     ],
+     "latency_median_s": NaN,
+     "latency_median_s_ci95": [
+      NaN,
+      NaN
+     ],
+     "latency_p90_s": NaN,
+     "latency_p90_s_ci95": [
+      NaN,
+      NaN
+     ]
+    },
+    "M1": {
+     "n": 4,
+     "detected": 0,
+     "detection_rate": 0.0,
+     "detection_rate_ci95_bootstrap": [
+      0.0,
+      0.0
+     ],
+     "detection_rate_ci95_clopper_pearson": [
+      0.0,
+      0.6023646356164746
+     ],
+     "latency_median_s": NaN,
+     "latency_median_s_ci95": [
+      NaN,
+      NaN
+     ],
+     "latency_p90_s": NaN,
+     "latency_p90_s_ci95": [
+      NaN,
+      NaN
+     ]
+    },
+    "M2": {
+     "n": 4,
+     "detected": 0,
+     "detection_rate": 0.0,
+     "detection_rate_ci95_bootstrap": [
+      0.0,
+      0.0
+     ],
+     "detection_rate_ci95_clopper_pearson": [
+      0.0,
+      0.6023646356164746
+     ],
+     "latency_median_s": NaN,
+     "latency_median_s_ci95": [
+      NaN,
+      NaN
+     ],
+     "latency_p90_s": NaN,
+     "latency_p90_s_ci95": [
+      NaN,
+      NaN
+     ]
+    },
+    "M3": {
+     "n": 4,
+     "detected": 0,
+     "detection_rate": 0.0,
+     "detection_rate_ci95_bootstrap": [
+      0.0,
+      0.0
+     ],
+     "detection_rate_ci95_clopper_pearson": [
+      0.0,
+      0.6023646356164746
+     ],
+     "latency_median_s": NaN,
+     "latency_median_s_ci95": [
+      NaN,
+      NaN
+     ],
+     "latency_p90_s": NaN,
+     "latency_p90_s_ci95": [
+      NaN,
+      NaN
+     ]
+    },
+    "P2": {
+     "n": 3,
+     "detected": 0,
+     "detection_rate": 0.0,
+     "detection_rate_ci95_bootstrap": [
+      0.0,
+      0.0
+     ],
+     "detection_rate_ci95_clopper_pearson": [
+      0.0,
+      0.7075982261787133
+     ],
+     "latency_median_s": NaN,
+     "latency_median_s_ci95": [
+      NaN,
+      NaN
+     ],
+     "latency_p90_s": NaN,
+     "latency_p90_s_ci95": [
+      NaN,
+      NaN
+     ]
+    }
+   },
+   "per_category": {
+    "cyber_attack": {
+     "n": 8,
+     "detected": 0,
+     "detection_rate": 0.0,
+     "detection_rate_ci95_bootstrap": [
+      0.0,
+      0.0
+     ],
+     "detection_rate_ci95_clopper_pearson": [
+      0.0,
+      0.3694166475528192
+     ],
+     "latency_median_s": NaN,
+     "latency_median_s_ci95": [
+      NaN,
+      NaN
+     ],
+     "latency_p90_s": NaN,
+     "latency_p90_s_ci95": [
+      NaN,
+      NaN
+     ]
+    },
+    "mechanical": {
+     "n": 12,
+     "detected": 0,
+     "detection_rate": 0.0,
+     "detection_rate_ci95_bootstrap": [
+      0.0,
+      0.0
+     ],
+     "detection_rate_ci95_clopper_pearson": [
+      0.0,
+      0.2646484693970512
+     ],
+     "latency_median_s": NaN,
+     "latency_median_s_ci95": [
+      NaN,
+      NaN
+     ],
+     "latency_p90_s": NaN,
+     "latency_p90_s_ci95": [
+      NaN,
+      NaN
+     ]
+    },
+    "policy_error": {
+     "n": 3,
+     "detected": 0,
+     "detection_rate": 0.0,
+     "detection_rate_ci95_bootstrap": [
+      0.0,
+      0.0
+     ],
+     "detection_rate_ci95_clopper_pearson": [
+      0.0,
+      0.7075982261787133
+     ],
+     "latency_median_s": NaN,
+     "latency_median_s_ci95": [
+      NaN,
+      NaN
+     ],
+     "latency_p90_s": NaN,
+     "latency_p90_s_ci95": [
+      NaN,
+      NaN
+     ]
+    }
+   },
+   "all_robot_faults": {
+    "n": 23,
+    "detected": 0,
+    "detection_rate": 0.0,
+    "detection_rate_ci95_bootstrap": [
+     0.0,
+     0.0
+    ],
+    "detection_rate_ci95_clopper_pearson": [
+     0.0,
+     0.14818512891522437
+    ],
+    "latency_median_s": NaN,
+    "latency_median_s_ci95": [
+     NaN,
+     NaN
+    ],
+    "latency_p90_s": NaN,
+    "latency_p90_s_ci95": [
+     NaN,
+     NaN
+    ]
+   },
+   "alarms_during_sensor_faults": {
+    "S1": {
+     "n": 2,
+     "episodes_with_robot_alarm": 0,
+     "fraction": 0.0,
+     "fraction_ci95": [
+      0.0,
+      0.841886116991581
+     ],
+     "robot_alarm_before_health_flag": 0
+    },
+    "S2": {
+     "n": 6,
+     "episodes_with_robot_alarm": 0,
+     "fraction": 0.0,
+     "fraction_ci95": [
+      0.0,
+      0.45925812643990044
+     ],
+     "robot_alarm_before_health_flag": 0
+    }
+   }
+  }
+ }
+}

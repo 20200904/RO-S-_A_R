@@ -1,0 +1,43 @@
+{'episode_id': 'N0_005', 'fault_type': 'N0', 'wall_s': 13.05547547340393, 'live_ok': True, 'rows_scored_live': 770, 'rows_offline': 770, 'max_abs_score_diff_live_vs_offline': 0.08655272424221039, 'max_diff_row': 384, 'offline_score_at_max_diff_row': 0.0, 'rows_with_score_diff_gt_1e-6_rel': 1, 'max_abs_score_diff_before_first_offline_alarm': 0.08655272424221039, 'alarm_events_live': 0, 'alarm_events_offline': 0, 'e2e_latency_s': None, 'offline_latency_s': None}
+{'episode_id': 'N0_014', 'fault_type': 'N0', 'wall_s': 13.20313835144043, 'live_ok': True, 'rows_scored_live': 770, 'rows_offline': 770, 'max_abs_score_diff_live_vs_offline': 9.280107704512375e-08, 'max_diff_row': 599, 'offline_score_at_max_diff_row': 3.1581481959257296, 'rows_with_score_diff_gt_1e-6_rel': 0, 'max_abs_score_diff_before_first_offline_alarm': 9.280107704512375e-08, 'alarm_events_live': 0, 'alarm_events_offline': 0, 'e2e_latency_s': None, 'offline_latency_s': None}
+{'episode_id': 'N0_031', 'fault_type': 'N0', 'wall_s': 13.063791990280151, 'live_ok': True, 'rows_scored_live': 770, 'rows_offline': 770, 'max_abs_score_diff_live_vs_offline': 0.06486196887641826, 'max_diff_row': 404, 'offline_score_at_max_diff_row': 0.06486196887641826, 'rows_with_score_diff_gt_1e-6_rel': 1, 'max_abs_score_diff_before_first_offline_alarm': 0.06486196887641826, 'alarm_events_live': 0, 'alarm_events_offline': 0, 'e2e_latency_s': None, 'offline_latency_s': None}
+{'episode_id': 'N0_034', 'fault_type': 'N0', 'wall_s': 13.10495376586914, 'live_ok': True, 'rows_scored_live': 770, 'rows_offline': 770, 'max_abs_score_diff_live_vs_offline': 0.17923200130462646, 'max_diff_row': 414, 'offline_score_at_max_diff_row': 0.0, 'rows_with_score_diff_gt_1e-6_rel': 1, 'max_abs_score_diff_before_first_offline_alarm': 0.17923200130462646, 'alarm_events_live': 0, 'alarm_events_offline': 0, 'e2e_latency_s': None, 'offline_latency_s': None}
+{'episode_id': 'P1_003', 'fault_type': 'P1', 'wall_s': 12.94467043876648, 'live_ok': True, 'rows_scored_live': 770, 'rows_offline': 770, 'max_abs_score_diff_live_vs_offline': 0.12803375059477018, 'max_diff_row': 504, 'offline_score_at_max_diff_row': 0.12803375059477018, 'rows_with_score_diff_gt_1e-6_rel': 1, 'max_abs_score_diff_before_first_offline_alarm': 0.12803375059477018, 'alarm_events_live': 1, 'alarm_events_offline': 1, 'e2e_latency_s': 0.19770931, 'offline_latency_s': 0.19, 'detected_within_2s_live': True, 'detected_within_2s_offline': True, 'ros_overhead_s': 0.007709309999999997}
+{'episode_id': 'P2_006', 'fault_type': 'P2', 'wall_s': 12.843220949172974, 'live_ok': True, 'rows_scored_live': 770, 'rows_offline': 770, 'max_abs_score_diff_live_vs_offline': 7.571153759045046e-06, 'max_diff_row': 595, 'offline_score_at_max_diff_row': 237.14553064244282, 'rows_with_score_diff_gt_1e-6_rel': 0, 'max_abs_score_diff_before_first_offline_alarm': 8.890454594734365e-08, 'alarm_events_live': 1, 'alarm_events_offline': 1, 'e2e_latency_s': 0.382716165, 'offline_latency_s': 0.38, 'detected_within_2s_live': True, 'detected_within_2s_offline': True, 'ros_overhead_s': 0.0027161649999999926}
+{'episode_id': 'C1_002', 'fault_type': 'C1', 'wall_s': 13.037481546401978, 'live_ok': True, 'rows_scored_live': 770, 'rows_offline': 770, 'max_abs_score_diff_live_vs_offline': 1.6105081459722395, 'max_diff_row': 444, 'offline_score_at_max_diff_row': 2.323563633278859, 'rows_with_score_diff_gt_1e-6_rel': 6, 'max_abs_score_diff_before_first_offline_alarm': 1.6105081459722395, 'alarm_events_live': 1, 'alarm_events_offline': 1, 'e2e_latency_s': 2.593523143, 'offline_latency_s': 2.59, 'detected_within_2s_live': False, 'detected_within_2s_offline': False, 'ros_overhead_s': 0.0035231430000002284}
+{'episode_id': 'C2_007', 'fault_type': 'C2', 'wall_s': 13.907623291015625, 'live_ok': True, 'rows_scored_live': 770, 'rows_offline': 770, 'max_abs_score_diff_live_vs_offline': 1.0356426560775844e-07, 'max_diff_row': 599, 'offline_score_at_max_diff_row': 3.335978642849919, 'rows_with_score_diff_gt_1e-6_rel': 0, 'max_abs_score_diff_before_first_offline_alarm': 1.0356426560775844e-07, 'alarm_events_live': 0, 'alarm_events_offline': 0, 'e2e_latency_s': None, 'offline_latency_s': None, 'detected_within_2s_live': False, 'detected_within_2s_offline': False}
+{'episode_id': 'M2_007', 'fault_type': 'M2', 'wall_s': 12.817100048065186, 'live_ok': True, 'rows_scored_live': 770, 'rows_offline': 770, 'max_abs_score_diff_live_vs_offline': 3.0474679078906775e-05, 'max_diff_row': 761, 'offline_score_at_max_diff_row': 697.0148009824916, 'rows_with_score_diff_gt_1e-6_rel': 0, 'max_abs_score_diff_before_first_offline_alarm': 1.538392648825493e-07, 'alarm_events_live': 1, 'alarm_events_offline': 1, 'e2e_latency_s': 0.032847913, 'offline_latency_s': 0.03, 'detected_within_2s_live': True, 'detected_within_2s_offline': True, 'ros_overhead_s': 0.0028479130000000005}
+{'episode_id': 'C3_001', 'fault_type': 'C3', 'wall_s': 12.91031789779663, 'live_ok': True, 'rows_scored_live': 770, 'rows_offline': 770, 'max_abs_score_diff_live_vs_offline': 1.2531930160264437e-07, 'max_diff_row': 598, 'offline_score_at_max_diff_row': 5.215467101485073, 'rows_with_score_diff_gt_1e-6_rel': 0, 'max_abs_score_diff_before_first_offline_alarm': 1.2531930160264437e-07, 'alarm_events_live': 0, 'alarm_events_offline': 0, 'e2e_latency_s': None, 'offline_latency_s': None, 'detected_within_2s_live': False, 'detected_within_2s_offline': False}
+{
+ "description": "End-to-end alarm latency of the live ROS 2 pipeline: fault onset header stamp -> receive time of the first /monitor/alarm=True (simulated Franka Panda, MuJoCo, real-time paced)",
+ "timestamp_utc": "2026-12-01T20:26:43Z",
+ "machine": {
+  "platform": "Linux-6.18.58.1-microsoft-standard-WSL2-x86_64-with-glibc2.39",
+  "python": "3.12.3",
+  "note": "WSL2, CPU only, OSMesa rendering"
+ },
+ "detector": "D1 (frozen Day-3 parameters, OP-zero threshold)",
+ "threshold": 13.66224021650811,
+ "n_episodes": 10,
+ "n_faulty": 6,
+ "n_faulty_alarmed_live": 4,
+ "n_faulty_detected_within_2s_live": 3,
+ "n_faulty_detected_within_2s_offline": 3,
+ "e2e_latency_s_median_within_2s": 0.19770931,
+ "e2e_latency_s_max_within_2s": 0.382716165,
+ "e2e_latency_s_all_alarms": [
+  0.19770931,
+  0.382716165,
+  2.593523143,
+  0.032847913
+ ],
+ "ros_overhead_s_median": 0.0031855280000001145,
+ "ros_overhead_s_max": 0.007709309999999997,
+ "nominal_alarm_events_live": 0,
+ "max_abs_score_diff_live_vs_offline": 1.6105081459722395,
+ "max_abs_score_diff_before_first_offline_alarm": 1.6105081459722395,
+ "rows_with_score_diff_gt_1e-6_rel_total": 10,
+ "rows_scored_total": 7700,
+ "score_diff_note": "/monitor/score is float32; live and offline scores agree to float32 precision except on rows where a depth sample was applied one row later live (cross-topic callback order in the monitor's executor); see per-episode counts",
+ "alarm_decisions_identical_live_vs_offline": true
+}

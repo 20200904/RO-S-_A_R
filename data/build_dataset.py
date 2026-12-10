@@ -152,6 +152,7 @@ def build(cfg: dict, out_dir: Path, manifest_path: Path, jobs: int = 1, calib: d
         for it in items:
             eps.append(_build_one(it))
             print(f"[{len(eps)}/{len(items)}] {eps[-1]['id']} success={eps[-1]['success']}", flush=True)
+        _W.pop("cam").close()           # free the OSMesa context now, not at interpreter shutdown
     all_files = sorted((n, h) for e in eps for n, h in e["files"].items())
     dataset_hash = hashlib.sha256("\n".join(f"{n} {h}" for n, h in all_files).encode()).hexdigest()
     summary = {}

@@ -1,0 +1,32 @@
+loaded 440 episodes in 8 s
+fitted D1 {'lag_T_s': 0.09, 'lag_delay_s': 0.0, 'lag_median_resid_m': 0.001234274807878054, 'cusum_k_pos': 2.0870519348871492, 'cusum_k_wrench': 3.4333231369109978} and D2 (9490 windows)
+scored all episodes at 18 s
+{
+ "D1": {
+  "lag_T_s": 0.09,
+  "lag_delay_s": 0.0,
+  "lag_median_resid_m": 0.001234274807878054,
+  "cusum_k_pos": 2.0870519348871492,
+  "cusum_k_wrench": 3.4333231369109978
+ },
+ "thresholds": {
+  "B0": {
+   "OP-zero": 0.04329084636390022,
+   "OP-5pct": 0.043196934252942104
+  },
+  "B1": {
+   "OP-zero": 44.16765112707609,
+   "OP-5pct": 41.34145698069837
+  },
+  "D1": {
+   "OP-zero": 13.66224021650811,
+   "OP-5pct": 9.903032156847823
+  },
+  "D2": {
+   "OP-zero": 0.621711946625855,
+   "OP-5pct": 0.6030129307099555
+  }
+ },
+ "runtime_s": 29.870781898498535,
+ "peak_rss_mb": 709.39453125
+}
