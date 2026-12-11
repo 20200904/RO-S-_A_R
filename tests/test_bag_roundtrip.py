@@ -16,8 +16,12 @@ pytestmark = [pytest.mark.ros2,
 
 @pytest.mark.parametrize("eid", ["N0_000", "C2_000"])
 def test_bag_matches_dataset(eid):
-    if not (BAGS / eid).exists():
-        pytest.skip(f"no bag at data/bags/{eid} (run scripts/record_bags.sh)")
+    episodes = ROOT / "data" / "episodes"
+    have_bag = any((BAGS / eid).glob("*.mcap"))
+    have_data = (episodes / f"{eid}.parquet").exists() and (episodes / f"{eid}_depth.npz").exists()
+    if not (have_bag and have_data):
+        pytest.skip(f"need data/bags/{eid}/*.mcap and data/episodes/{eid}.* "
+                    "(run data/build_dataset.py and scripts/record_bags.sh)")
     sys.path.insert(0, str(ROOT / "ros2"))
     from bag_to_parquet import bag_to_frames
     df, depth = bag_to_frames(str(BAGS / eid))
