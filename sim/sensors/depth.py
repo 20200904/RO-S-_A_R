@@ -58,9 +58,12 @@ def project(p_cam: np.ndarray, K: Intrinsics) -> np.ndarray:
 
 
 class DepthCamera:
-    def __init__(self, model: mujoco.MjModel, cfg: dict, cam_name: str = "depth_cam"):
+    def __init__(self, model: mujoco.MjModel, cfg: dict, cam_name: str = "depth_cam", extra_groups=()):
+        """extra_groups: geom groups shown in addition to MuJoCo's default (0-2), e.g. the human
+        group 4 when the peg camera should also see the mannequin. Never in the background."""
         self.cfg = cfg
         self.cam = cam_name
+        self.extra_groups = tuple(extra_groups)
         self.K = Intrinsics.from_fovy(cfg["width"], cfg["height"], cfg["fovy_deg"])
         self.r = mujoco.Renderer(model, cfg["height"], cfg["width"])
         self.r.enable_depth_rendering()
@@ -70,6 +73,9 @@ class DepthCamera:
         if env_only:
             opt.geomgroup[:] = 0
             opt.geomgroup[GROUP_ENV] = 1
+        else:
+            for g in self.extra_groups:
+                opt.geomgroup[g] = 1
         self.r.update_scene(data, camera=self.cam, scene_option=opt)
         return self.r.render().astype(np.float32)
 
