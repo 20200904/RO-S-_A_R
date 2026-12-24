@@ -3,6 +3,8 @@
 Row k of the 100 Hz streams has timestamp t = (k+1)/100 s: the joint command was issued at
 t - 10 ms, and states/F-T are sampled after the physics steps that end at t.
 Depth frames are captured every 10th row (10 Hz) and arrive `depth.delay` later.
+With the human layer (configs/human.yaml) the mannequin is posed before each row's physics
+and the safety camera captures at `safety_camera.rate_hz`; without it nothing changes.
 """
 from __future__ import annotations
 
@@ -22,6 +24,7 @@ from sim.sensors.health import SensorHealth
 from sim.sensors.noise import DepthNoise, EncoderNoise, FTNoise
 from sim.sensors.sync import hold_latest
 from sim.faults import make_fault
+from sim.human import HUMAN_RNG_STREAMS, make_behaviour, separation, zone_code
 from sim.scene import load_config
 from sim.task_peg import PHASES, make_plan
 
@@ -35,11 +38,14 @@ def episode_rng(base_seed: int, index: int) -> np.random.Generator:
 RNG_STREAMS = ("task", "ft", "enc", "depth", "fault")
 
 
-def episode_rngs(base_seed: int, index: int) -> dict:
+def episode_rngs(base_seed: int, index: int, extra: tuple = ()) -> dict:
     """Independent streams per purpose, so a faulty episode and the nominal episode with the
-    same index share hole position, friction and every sensor-noise sample exactly."""
+    same index share hole position, friction and every sensor-noise sample exactly.
+    `extra` names are appended after RNG_STREAMS: SeedSequence children are indexed, so the
+    first len(RNG_STREAMS) streams are the same with or without extras."""
+    names = RNG_STREAMS + tuple(extra)
     ss = np.random.SeedSequence([int(base_seed), int(index)])
-    return {name: np.random.default_rng(c) for name, c in zip(RNG_STREAMS, ss.spawn(len(RNG_STREAMS)))}
+    return {name: np.random.default_rng(c) for name, c in zip(names, ss.spawn(len(names)))}
 
 
 class Rig:
@@ -211,12 +217,19 @@ class EpisodeStepper:
     """
 
     def __init__(self, scene: Scene, calib: dict, base_seed: int, index: int, camera: DepthCamera | None,
-                 fault_type: str = "N0", fault_cfg: dict | None = None, recording: dict | None = None):
+                 fault_type: str = "N0", fault_cfg: dict | None = None, recording: dict | None = None,
+                 human_type: str | None = None, safety_camera=None):
+        """human_type: H0-H6 (needs a scene built with the human layer); None = no human layer
+        streams are drawn and the mannequin (if any) stays parked. safety_camera: a
+        sim.sensors.safety_camera.SafetyCamera; frames are collected in `self.safety`."""
         self.scene, self.camera = scene, camera
         self.base_seed, self.index = base_seed, index
         tcfg, scfg = scene.task_cfg, scene.sensor_cfg
         self.tcfg, self.scfg = tcfg, scfg
-        self.rngs = rngs = episode_rngs(base_seed, index)
+        self.human_type = human_type
+        if human_type is not None and scene.human is None:
+            raise ValueError("human_type needs a scene built with configs/human.yaml enabled")
+        self.rngs = rngs = episode_rngs(base_seed, index, HUMAN_RNG_STREAMS if human_type else ())
         trng = rngs["task"]
         h = tcfg["hole"]
         self.h = h
@@ -251,6 +264,17 @@ class EpisodeStepper:
         self.fix_geoms = set(scene.fixture_geoms.tolist())
         self.k = 0
         self._closed = False
+        # human layer (after everything above, so the robot side is set up exactly as without it)
+        self.behaviour = self.human_meta = None
+        self.safety_cam, self.safety, self.safety_noise = safety_camera, [], None
+        if human_type is not None:
+            hm = scene.human
+            self.human_meta = hm.randomise(scene.model, rngs["human"])
+            self.behaviour = make_behaviour(human_type, hm.cfg, rngs["human"], hm.body, h["nominal_xy"])
+            hm.apply(self.behaviour.pose(0.0), rig.d)
+            sc_cfg = hm.cfg["safety_camera"]
+            self.safety_noise = DepthNoise(sc_cfg, rngs["safety_cam"])
+            self.safety_every = int(round(tcfg["sim"]["control_hz"] / sc_cfg["rate_hz"]))
 
     @property
     def done(self) -> bool:
@@ -262,6 +286,8 @@ class EpisodeStepper:
         tp = fault.plan_time(k)
         phase = self.plan.phase(tp)
         q_int, q_exe, _ = self.jc.step(tp, k, fault.target_offset(k))
+        if self.behaviour is not None:
+            scene.human.apply(self.behaviour.pose((k + 1) * rig.ctrl_dt), rig.d)
         s = rig.tick(q_exe, self.kscale if phase in self.compliant else 1.0)
         t = rig.t
         q_rep, qd_rep = fault.report(k, s["q_rep"], s["qd_rep"])
@@ -288,6 +314,11 @@ class EpisodeStepper:
                "ft_health": SensorHealth.code(hflags),
                "label": int(act and not fault.is_sensor()),
                "sensor_fault_label": int(act and fault.is_sensor())}
+        if self.behaviour is not None:           # human ground truth (evaluation/labels only)
+            sep, seg = (np.inf, -1) if self.human_type == "H0" else separation(
+                scene.model, rig.d, scene.human, scene.robot_geoms)
+            row.update(gt_sep_min=sep, gt_zone=zone_code(sep, scene.human.cfg["zones"]),
+                       gt_collision=int(sep <= 0.0), gt_nearest_segment=seg)
         depth = None
         if self.camera is not None and (k + 1) % self.depth_every == 0:
             frame = fault.depth(k, rig.capture_depth(), self.rngs["fault"])
@@ -298,12 +329,16 @@ class EpisodeStepper:
                      "frame_f32": frame, "tip_est": est.tip_base, "n_points": est.n_points,
                      "occluded": est.occluded, "dropout_frac": dflags["depth_dropout_frac"],
                      "health": SensorHealth.code(dflags)}
+        if self.safety_cam is not None and self.behaviour is not None and (k + 1) % self.safety_every == 0:
+            self.safety.append(self.safety_cam.capture(rig.d, t, self.safety_noise))
         self.k += 1
         return row, depth
 
     def close(self) -> None:
         if not self._closed:
             self.fault.restore(self.scene)
+            if self.behaviour is not None:
+                self.scene.human.restore(self.scene.model)
             self._closed = True
 
     def meta(self, streams: dict) -> dict:
@@ -317,18 +352,21 @@ class EpisodeStepper:
                 "hole_offset_xy": (self.hole_xy - np.array(h["nominal_xy"])).tolist(),
                 "planner_hole_xy": self.belief_xy.tolist(), "friction": self.mu, "success": success,
                 "insertion_depth_m": depth_reached, "hole_depth_m": h["depth"],
-                "duration_s": float(streams["t"][-1]), **self.fault.to_dict()}
+                "duration_s": float(streams["t"][-1]), **self.fault.to_dict(),
+                **({"human": {**self.behaviour.to_dict(), "appearance": self.human_meta}} if self.behaviour else {})}
 
 
 DEPTH_KEYS = ["t_capture", "t_arrival", "frame", "tip_est", "n_points", "occluded", "dropout_frac", "health"]
 
 
 def run_episode(scene: Scene, calib: dict, base_seed: int, index: int, camera: DepthCamera | None,
-                fault_type: str = "N0", fault_cfg: dict | None = None, recording: dict | None = None) -> dict:
+                fault_type: str = "N0", fault_cfg: dict | None = None, recording: dict | None = None,
+                human_type: str | None = None, safety_camera=None) -> dict:
     """One peg-insertion episode, nominal or with one injected fault (sim/faults.py).
     `recording`: streams of the nominal run of the same (seed, index), needed for C2.
-    Returns {'streams', 'depth', 'meta'}."""
-    st = EpisodeStepper(scene, calib, base_seed, index, camera, fault_type, fault_cfg, recording)
+    Returns {'streams', 'depth', 'meta'} (+ 'safety': list of SafetyFrame with the human layer)."""
+    st = EpisodeStepper(scene, calib, base_seed, index, camera, fault_type, fault_cfg, recording,
+                        human_type, safety_camera)
     rows, frames = [], []
     try:
         while not st.done:
@@ -343,4 +381,7 @@ def run_episode(scene: Scene, calib: dict, base_seed: int, index: int, camera: D
     if camera is not None and len(depth["t_capture"]):
         held, stamp = hold_latest(streams["t"], depth["t_arrival"], depth["tip_est"], depth["t_capture"])
         streams["depth_tip_est"], streams["depth_stamp"] = held, stamp
-    return {"streams": streams, "depth": depth, "meta": st.meta(streams)}
+    out = {"streams": streams, "depth": depth, "meta": st.meta(streams)}
+    if human_type is not None:
+        out["safety"] = st.safety
+    return out

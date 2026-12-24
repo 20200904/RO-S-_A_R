@@ -26,3 +26,26 @@ NOTES*.md
 TODO*.md
 scratch/
 .claude/
+*:Zone.Identifier
+PLAN_human_safety_zone.md
+# Webcam recordings (raw video of a real person: never commit)
+recordings/
+*.mp4
+*.avi
+
+# Model weights and training outputs
+*.pt
+*.pth
+*.onnx
+*.ckpt
+runs/
+wandb/
+
+# Notebooks and secrets
+.ipynb_checkpoints/
+.env
+
+# Human-detection dataset (regenerate with data/build_human_dataset.py)
+data/human_episodes/
+data/human_dataset_colab.tar
+data/human_dataset_colab.tar.sha256

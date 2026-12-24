@@ -1,0 +1,90 @@
+# Human safety layer for the simulated Franka Panda (MuJoCo) cell. Units: SI (m, s, rad unless *_deg).
+# Off by default: with enabled: false the scene, the RNG streams and the peg dataset are unchanged.
+enabled: false
+
+body:                          # kinematic mannequin built from simple shapes (sim/human.py)
+  height: [1.55, 1.95]         # m, per-episode uniform
+  limb_scale: [0.95, 1.05]     # independent factor on arm and on leg segment lengths
+  width_scale: [0.85, 1.20]    # factor on shoulder/hip width and segment radii
+  park_xy: [40.0, 40.0]        # where the mannequin is parked when absent (H0): far out of every view
+
+appearance:                    # colours as HSV ranges, sampled per episode
+  shirt_hsv: {h: [0.0, 1.0], s: [0.15, 0.85], v: [0.20, 0.90]}
+  trousers_hsv: {h: [0.0, 1.0], s: [0.10, 0.70], v: [0.15, 0.70]}
+  skin_hsv: {h: [0.03, 0.10], s: [0.25, 0.60], v: [0.35, 0.95]}
+  light_diffuse: [0.45, 0.95]  # scene light intensity (grey level)
+  light_tilt_deg: [0.0, 30.0]  # light direction tilted from vertical, random azimuth
+
+safety_camera:                 # wide RGB-D + segmentation camera over the cell (not the peg camera)
+  width: 160
+  height: 120
+  rate_hz: 10
+  fovy_deg: 70.0
+  nominal_pos: [2.00, -1.40, 2.30]
+  nominal_lookat: [0.70, 0.15, 0.35]
+  jitter_pos: 0.05             # m, +- uniform per axis, per episode
+  jitter_rot_deg: 2.0          # deg, +- uniform per axis, per episode
+  noise_k: 0.002               # depth noise sigma = k * z^2 (same model as the peg camera)
+  dropout_prob: 0.005
+  max_range: 6.0              # m, beyond this (or no surface) the sensor returns 0 = invalid
+  visible_groups: [0, 1, 2, 4] # env, peg, panda visual, human (3 = panda collision, hidden)
+
+peg_camera_sees_human: false   # true: the existing peg depth camera also renders the mannequin
+                               # (separate small experiment; all main results use false)
+
+zones:                         # separation thresholds (min human-robot geom distance); used from M2 on
+  slow_m: 1.0
+  stop_m: 0.5
+
+obstacle:                      # static box added when enabled (H5 hides behind it); no collisions
+  xy: [1.15, 0.45]
+  size: [0.30, 0.15, 0.55]     # half sizes
+  rgba: [0.35, 0.30, 0.25, 1.0]
+
+# Behaviour scripts. Distances are horizontal, from the pelvis to the hole centre (task.yaml
+# hole.nominal_xy). Approach directions are angles (deg) around the hole, 0 = +x (away from
+# the robot base). Ranges are sampled uniformly per episode from the human RNG stream.
+behaviours:
+  H0: {}                       # no human
+  H1:                          # walks past outside all zones
+    onset: [0.0, 1.5]
+    speed: [0.8, 1.4]
+    pass_dist: [1.8, 2.1]      # closest distance of the straight path to the hole
+    pass_angle_deg: [-30.0, 30.0]
+    half_length: 1.8           # path runs +-this far either side of its closest point
+  H2:                          # walks up and stops inside the slow zone
+    onset: [0.0, 1.5]
+    speed: [0.8, 1.4]
+    start_dist: 2.4
+    stop_dist: [0.75, 1.00]
+    angle_deg: [-60.0, 60.0]
+  H3:                          # stands outside, reaches an arm in (arm-only intrusion)
+    onset: [0.0, 1.0]
+    speed: [0.8, 1.2]
+    start_dist: 2.2
+    stop_dist: [0.75, 0.85]
+    angle_deg: [-45.0, 45.0]
+    reach_after: [0.5, 1.5]    # s standing before the reach starts
+    reach_duration: [0.6, 1.2] # s to raise the arm
+    reach_target_z: [0.30, 0.50]  # m, the straight arm points at this height above the hole centre
+    reach_lean_deg: [60.0, 75.0]
+  H4:                          # crouches near the fixture
+    onset: [0.0, 1.5]
+    speed: [0.7, 1.1]
+    start_dist: 2.2
+    stop_dist: [0.95, 1.15]
+    angle_deg: [-60.0, 60.0]
+    crouch_duration: [0.6, 1.2]
+    crouch_hip_deg: [80.0, 105.0]
+    crouch_knee_deg: [100.0, 130.0]
+  H5:                          # stands partly hidden behind the obstacle (seen from the safety camera)
+    onset: [0.0, 1.5]
+    speed: [0.7, 1.2]
+    start_dist: 2.4
+    behind: [0.30, 0.45]       # m behind the obstacle centre, along the camera ray
+  H6:                          # fast entry (running) straight toward the arm
+    onset: [0.5, 2.5]
+    speed: [2.0, 3.0]
+    start_dist: 2.8
+    stop_dist: [0.40, 0.60]
+    angle_deg: [-45.0, 45.0]

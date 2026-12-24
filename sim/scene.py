@@ -4,7 +4,10 @@ Adds to the vendored menagerie `panda_nohand.xml`:
   * a peg body (adapter disc + cylinder) welded to the flange, with the F/T site
     `ft_site` at the flange/peg interface and MJCF <force>/<torque> sensors there;
   * a fixture with a round hole (polygonal ring of boxes + 45 deg entry chamfer);
-  * a fixed external depth camera whose TRUE pose = nominal pose + deliberate offset.
+  * a fixed external depth camera whose TRUE pose = nominal pose + deliberate offset;
+  * only when configs/human.yaml has `enabled: true`: the kinematic human mannequin
+    (sim/human.py), a static obstacle, a larger floor and the wide `safety_cam`. With the
+    layer off the spec is untouched, so the compiled model is the same as before.
 """
 from __future__ import annotations
 
@@ -20,7 +23,7 @@ PANDA_XML = ROOT / "assets" / "franka_emika_panda" / "panda_nohand.xml"
 ARM_JOINTS = [f"joint{i}" for i in range(1, 8)]
 HOME_Q = np.array([0.0, 0.0, 0.0, -1.57079, 0.0, 1.57079, -0.7853])
 
-# Geom groups: 0 = static environment, 1 = peg, 2/3 = panda visual/collision.
+# Geom groups: 0 = static environment, 1 = peg, 2/3 = panda visual/collision, 4 = human.
 GROUP_ENV, GROUP_PEG = 0, 1
 
 
@@ -88,6 +91,8 @@ class Scene:
     gain_fault: np.ndarray = field(default_factory=lambda: np.ones(7))  # M2 injector, per joint
     kin_model: mujoco.MjModel | None = None  # nominal-geometry copy for planner/monitor kinematics;
                                              # fault injectors never modify it
+    human: object | None = None              # sim.human.Mannequin when the human layer is enabled
+    robot_geoms: np.ndarray | None = None    # panda collision geoms + peg (human layer only)
 
     @property
     def hole_bottom_z(self) -> float:
@@ -161,9 +166,12 @@ def _add_chamfer(body, name, r_in, c, top, n, rgba, t=0.004):
         g.group = GROUP_ENV
 
 
-def build_scene(task_cfg: dict | None = None, sensor_cfg: dict | None = None) -> Scene:
+def build_scene(task_cfg: dict | None = None, sensor_cfg: dict | None = None,
+                human_cfg: dict | None = None) -> Scene:
     task_cfg = task_cfg or load_config("task.yaml")
     sensor_cfg = sensor_cfg or load_config("sensors.yaml")
+    human_cfg = human_cfg if human_cfg is not None else load_config("human.yaml")
+    human_on = bool(human_cfg.get("enabled", False))
     spec = mujoco.MjSpec.from_file(str(PANDA_XML))
     spec.option.timestep = task_cfg["sim"]["timestep"]
     spec.visual.global_.offwidth = max(640, sensor_cfg["depth"]["width"])
@@ -249,6 +257,9 @@ def build_scene(task_cfg: dict | None = None, sensor_cfg: dict | None = None) ->
     cam.quat = mat_to_quat(cmat)
     cam.fovy = sensor_cfg["depth"]["fovy_deg"]
 
+    if human_on:
+        _add_human_layer(spec, human_cfg, floor)
+
     model = spec.compile()
     kin_model = spec.compile()
     jid = [model.joint(j).id for j in ARM_JOINTS]
@@ -258,11 +269,39 @@ def build_scene(task_cfg: dict | None = None, sensor_cfg: dict | None = None) ->
     tot = p["adapter_mass"] + cyl_mass
     com = np.array([0, 0, (p["adapter_mass"] * p["adapter_length"] / 2
                            + cyl_mass * (p["adapter_length"] + p["length"] / 2)) / tot])
+    human = robot_geoms = None
+    if human_on:
+        from sim.human import Mannequin
+        human = Mannequin.bind(model, human_cfg)
+        panda_col = [g for g in range(model.ngeom) if model.geom_group[g] == 3]
+        robot_geoms = np.array(sorted(panda_col + peg_geoms.tolist()))
     return Scene(
-        model=model, task_cfg=task_cfg, sensor_cfg=sensor_cfg,
+        model=model, task_cfg=task_cfg, sensor_cfg=sensor_cfg, human=human, robot_geoms=robot_geoms,
         arm_qadr=model.jnt_qposadr[jid], arm_dofadr=model.jnt_dofadr[jid],
         ft_site=model.site("ft_site").id, tip_site=model.site("peg_tip").id,
         peg_body=model.body("peg").id, fixture_body=fb, cam_id=model.camera("depth_cam").id,
         peg_geoms=peg_geoms, fixture_geoms=fixture_geoms,
         peg_mass=float(tot), peg_com=com, tip_offset=np.array([0, 0, tip_z]), kin_model=kin_model,
     )
+
+
+def _add_human_layer(spec: mujoco.MjSpec, hcfg: dict, floor) -> None:
+    """Mannequin, obstacle, bigger floor and the safety camera (human layer only)."""
+    from sim.human import add_mannequin
+    floor.size = [3.0, 3.0, 0.05]
+    add_mannequin(spec, hcfg)
+    o = hcfg["obstacle"]
+    ob = spec.worldbody.add_geom()
+    ob.name = "obstacle"
+    ob.type = mujoco.mjtGeom.mjGEOM_BOX
+    ob.size = o["size"]
+    ob.pos = [o["xy"][0], o["xy"][1], o["size"][2]]
+    ob.rgba = o["rgba"]
+    ob.contype, ob.conaffinity = 0, 0
+    ob.group = GROUP_ENV
+    c = hcfg["safety_camera"]
+    cam = spec.worldbody.add_camera()
+    cam.name = "safety_cam"
+    cam.pos = c["nominal_pos"]
+    cam.quat = mat_to_quat(lookat_mat(c["nominal_pos"], c["nominal_lookat"]))
+    cam.fovy = c["fovy_deg"]
