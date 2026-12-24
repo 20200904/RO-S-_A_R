@@ -39,10 +39,15 @@ ARM_ABDUCTION = np.deg2rad(8.0)        # arms hang slightly outward so they clea
 
 
 def _u(rng, lohi) -> float:
+    """Uniform sample from [lo, hi], or from one of several ranges [[lo, hi], ...] picked at random."""
+    if isinstance(lohi[0], (list, tuple)):
+        lohi = lohi[int(rng.integers(len(lohi)))]
     return float(rng.uniform(lohi[0], lohi[1]))
 
 
-def _hsv(rng, c: dict) -> list[float]:
+def _hsv(rng, c) -> list[float]:
+    if isinstance(c, list):                   # several HSV boxes: pick one
+        c = c[int(rng.integers(len(c)))]
     return list(colorsys.hsv_to_rgb(_u(rng, c["h"]), _u(rng, c["s"]), _u(rng, c["v"]))) + [1.0]
 
 
@@ -281,6 +286,29 @@ class Mannequin:
             data.mocap_quat[mid] = quat
 
 
+# ---------------------------------------------------------------------- ground truth
+ZONES = ("safe", "slow", "stop")
+SEP_DISTMAX = 100.0                    # m, search radius; larger than the cell, never binding when present
+
+
+def zone_code(sep: float, zones_cfg: dict) -> int:
+    """Index into ZONES: stop if sep < stop_m, else slow if sep < slow_m, else safe."""
+    return 2 if sep < zones_cfg["stop_m"] else 1 if sep < zones_cfg["slow_m"] else 0
+
+
+def separation(model, data, man: "Mannequin", robot_geoms) -> tuple[float, int]:
+    """Exact ground-truth distance (m) from the mannequin to the robot, over all pairs of human
+    geoms and robot link collision geoms (convex hulls, incl. the base) + peg, and the index in
+    SEGMENTS of the nearest human segment. Negative = penetration."""
+    best, seg = np.inf, -1
+    for i, s in enumerate(SEGMENTS):
+        for r in robot_geoms:
+            x = mujoco.mj_geomDistance(model, data, man.geom[s], int(r), SEP_DISTMAX, None)
+            if x < best:
+                best, seg = x, i
+    return float(best), seg
+
+
 # ---------------------------------------------------------------------- motion along a path
 @dataclass
 class PathMotion:
@@ -468,4 +496,4 @@ def peg_camera_groups(scene) -> tuple:
     """Extra geom groups the peg depth camera shows: the human group when the layer is on and
     `peg_camera_sees_human` is set, else none (unchanged peg camera)."""
     h = getattr(scene, "human", None)
-    return (GROUP_HUMAN,) if h is not None and h.cfg.get("peg_camera_sees_human", True) else ()
+    return (GROUP_HUMAN,) if h is not None and h.cfg.get("peg_camera_sees_human", False) else ()

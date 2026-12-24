@@ -44,3 +44,8 @@ wandb/
 # Notebooks and secrets
 .ipynb_checkpoints/
 .env
+
+# Human-detection dataset (regenerate with data/build_human_dataset.py)
+data/human_episodes/
+data/human_dataset_colab.tar
+data/human_dataset_colab.tar.sha256

@@ -29,7 +29,8 @@ safety_camera:                 # wide RGB-D + segmentation camera over the cell 
   max_range: 6.0              # m, beyond this (or no surface) the sensor returns 0 = invalid
   visible_groups: [0, 1, 2, 4] # env, peg, panda visual, human (3 = panda collision, hidden)
 
-peg_camera_sees_human: true    # the existing peg depth camera also renders the mannequin
+peg_camera_sees_human: false   # true: the existing peg depth camera also renders the mannequin
+                               # (separate small experiment; all main results use false)
 
 zones:                         # separation thresholds (min human-robot geom distance); used from M2 on
   slow_m: 1.0

@@ -1,0 +1,31 @@
+# Human-detection dataset (Milestone 2), simulated Franka Panda (MuJoCo) cell. Built by
+# data/build_human_dataset.py; scene, behaviours and training ranges come from configs/human.yaml.
+seed: 1234
+out_dir: data/human_episodes   # generated, not committed
+# Episode index = index_base[domain] + 1000 * (H number) + j, so changing one count never
+# changes another episode. Disjoint from the peg dataset (< 1000), the calibration session
+# (10000), H-range tuning (90000+) and the M1 contact sheet (100000+).
+index_base: {main: 200000, hard: 300000}
+counts:                        # approved 2026-12-22 (400 main + 100 hard)
+  main: {H0: 50, H1: 50, H2: 50, H3: 80, H4: 60, H5: 60, H6: 50}
+  hard: {H0: 10, H1: 10, H2: 15, H3: 20, H4: 15, H5: 15, H6: 15}
+splits:                        # `main` episodes only, stratified by H type; `hard` is test_hard
+  seed: 7
+  train: 0.6
+  val: 0.2                     # test = rest
+# Ranges that replace those in human.yaml for the hard test split. Each lies outside the
+# training range. A list of ranges means: pick one at random, then sample inside it.
+# Skin tone, camera jitter and the behaviour scripts keep the training ranges.
+hard_overrides:
+  body:
+    height: [[1.35, 1.50], [2.00, 2.10]]
+    width_scale: [[0.70, 0.80], [1.25, 1.40]]
+  appearance:
+    shirt_hsv:
+      - {h: [0.0, 1.0], s: [0.10, 0.80], v: [0.03, 0.14]}   # very dark clothing
+      - {h: [0.0, 1.0], s: [0.90, 1.00], v: [0.93, 1.00]}   # saturated high-visibility colours
+    trousers_hsv:
+      - {h: [0.0, 1.0], s: [0.10, 0.70], v: [0.03, 0.11]}
+      - {h: [0.0, 1.0], s: [0.80, 1.00], v: [0.80, 1.00]}
+    light_diffuse: [0.15, 0.35]
+    light_tilt_deg: [35.0, 50.0]

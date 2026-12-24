@@ -24,7 +24,7 @@ from sim.sensors.health import SensorHealth
 from sim.sensors.noise import DepthNoise, EncoderNoise, FTNoise
 from sim.sensors.sync import hold_latest
 from sim.faults import make_fault
-from sim.human import HUMAN_RNG_STREAMS, make_behaviour
+from sim.human import HUMAN_RNG_STREAMS, make_behaviour, separation, zone_code
 from sim.scene import load_config
 from sim.task_peg import PHASES, make_plan
 
@@ -314,6 +314,11 @@ class EpisodeStepper:
                "ft_health": SensorHealth.code(hflags),
                "label": int(act and not fault.is_sensor()),
                "sensor_fault_label": int(act and fault.is_sensor())}
+        if self.behaviour is not None:           # human ground truth (evaluation/labels only)
+            sep, seg = (np.inf, -1) if self.human_type == "H0" else separation(
+                scene.model, rig.d, scene.human, scene.robot_geoms)
+            row.update(gt_sep_min=sep, gt_zone=zone_code(sep, scene.human.cfg["zones"]),
+                       gt_collision=int(sep <= 0.0), gt_nearest_segment=seg)
         depth = None
         if self.camera is not None and (k + 1) % self.depth_every == 0:
             frame = fault.depth(k, rig.capture_depth(), self.rngs["fault"])
