@@ -24,8 +24,12 @@ class P3:
         t = w.transforms()
         self.mean = torch.tensor(t.mean).view(1, 3, 1, 1)
         self.std = torch.tensor(t.std).view(1, 3, 1, 1)
+        import hashlib
+        from pathlib import Path
+        f = Path(torch.hub.get_dir()) / "checkpoints" / Path(w.url).name
         self.meta = {"weights": WEIGHTS, "params": sum(p.numel() for p in self.model.parameters()),
-                     "person_class": self.person, "reported_metrics": w.meta["_metrics"]}
+                     "person_class": self.person, "reported_metrics": w.meta["_metrics"],
+                     "weights_file": f.name, "sha256": hashlib.sha256(f.read_bytes()).hexdigest()}
 
     @torch.no_grad()
     def person_prob(self, rgb: np.ndarray, scale: int, batch: int = 16) -> np.ndarray:

@@ -32,6 +32,7 @@ from perception.data import HumanData, resolve, to_input  # noqa: E402
 from perception.failures import failure_sheet  # noqa: E402
 from perception.metrics import Records, pooled_iou, present_threshold, summarise  # noqa: E402
 from perception.models import build, n_params  # noqa: E402
+from perception.provenance import ALL_FINAL_SPLITS  # noqa: E402
 from sim.scene import load_config  # noqa: E402
 
 RESULTS = ROOT / "results"
@@ -117,7 +118,7 @@ def main() -> None:
     ap.add_argument("--ckpt", type=Path, default=None)
     ap.add_argument("--tag", default="", help="suffix for result files, e.g. _jitter")
     ap.add_argument("--final", action="store_true")
-    ap.add_argument("--splits", nargs="+", default=list(FINAL_SPLITS), help="with --final")
+    ap.add_argument("--splits", nargs="+", default=list(ALL_FINAL_SPLITS), help="with --final")
     a = ap.parse_args()
     cfg = load_config("perception.yaml")
     ev = cfg["evaluation"]
@@ -148,27 +149,37 @@ def main() -> None:
         print(json.dumps({k: out[k] for k in ("chosen", "present_px", "val_false_present_rate_at_rule")}))
         print(json.dumps(out["metrics"]["overall"], indent=1))
         return
+    from perception.provenance import require_clean_commit, split_record, write_json_atomic
+    from perception.quiet import require_quiet
+    git = require_clean_commit()
     v = json.loads((RESULTS / f"perception_{name}_val.json").read_text())
     if "checkpoint" in v and v["checkpoint"]["sha256"] != pred.info["checkpoint"]["sha256"]:
         raise SystemExit("checkpoint differs from the one evaluated on val")
+    files = {"checkpoint": pred.info["checkpoint"]["sha256"]} if "checkpoint" in pred.info else \
+        {"pretrained_weights": pred.info["p3"]["sha256"]}
     final = RESULTS / f"perception_{name}_final.json"
     if final.exists():
         out = json.loads(final.read_text())
+        if out["provenance"]["model_files_sha256"] != files:
+            raise SystemExit("model files differ from those of the splits already scored")
     else:      # timing measured again in the final run, on a quiet CPU (the val-run timing is not reported)
-        from perception.quiet import require_quiet
         q = require_quiet()
         e0 = hd.episodes("val")[0]
         out = {"model": name, **pred.info, "chosen_on_val": v["chosen"], "present_px": v["present_px"],
+               "provenance": {**git, "model_files_sha256": files},
                "timing_cpu": {**timing(pred, hd, e0, v["chosen"], ev), **q, "episode": e0["id"]}}
-        final.write_text(json.dumps(out, indent=1) + "\n")
+        write_json_atomic(final, out)
     for split in a.splits:
-        if split in out:
-            raise SystemExit(f"{split} already scored for {name}: test splits are scored once")
+        if split in out:      # scored once: a resumed run skips it and never re-scores
+            print(f"{split}: already scored for {name}, skipped", flush=True)
+            continue
+        print(f"{name} {split}: scoring", flush=True)
         r = score(pred, hd, hd.episodes(split), [v["chosen"]]).arrays()
-        out[split] = summarise(r, 0, v["present_px"])
+        out[split] = split_record(summarise(r, 0, v["present_px"]), git, files)
+        write_json_atomic(final, out)          # the split counts as scored only once this succeeds
+        print(f"{name} {split}: written to {final.name}", flush=True)
         failure_sheet(hd, hd.episodes(split), predict_fn(pred, hd, v["chosen"]),
                       RESULTS / f"perception_{name}_{split}_failures.png", f"{name} ({split}): worst frame per H type")
-        final.write_text(json.dumps(out, indent=1) + "\n")
 
 
 if __name__ == "__main__":

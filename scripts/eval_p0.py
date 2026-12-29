@@ -114,7 +114,8 @@ def timing(run: P0Runner, e: dict, p: dict, close_px: int, cfg: dict) -> dict:
 def main() -> None:
     ap = argparse.ArgumentParser()
     ap.add_argument("--final", action="store_true")
-    ap.add_argument("--splits", nargs="+", default=["test", "test_hard"], help="with --final")
+    ap.add_argument("--splits", nargs="+", default=["test", "test_hard", "test_shift_scene", "test_shift_camera",
+                                                      "test_shift_depth"], help="with --final")
     a = ap.parse_args()
     cfg = load_config("perception.yaml")
     ev, pc = cfg["evaluation"], cfg["P0"]
@@ -142,25 +143,32 @@ def main() -> None:
         print(json.dumps({k: out[k] for k in ("chosen", "present_px", "val_false_present_rate_at_rule")}, indent=1))
         print(json.dumps(out["metrics"]["overall"], indent=1))
         return
+    from perception.provenance import require_clean_commit, split_record, write_json_atomic
+    from perception.quiet import require_quiet
+    git = require_clean_commit()
     final = RESULTS / "perception_P0_final.json"
     v = json.loads((RESULTS / "perception_P0_val.json").read_text())
+    files = {"checkpoint": None}     # classical: no trained weights; the setting chosen on val is recorded
     if final.exists():
         out = json.loads(final.read_text())
     else:      # timing measured again in the final run, on a quiet CPU (the val-run timing is not reported)
-        from perception.quiet import require_quiet
         q = require_quiet()
         out = {"model": "P0", "chosen_on_val": v["chosen"], "present_px": v["present_px"],
+               "provenance": {**git, "model_files_sha256": files},
                "timing_cpu": {**timing(run, hd.episodes("val")[0], v["chosen"], pc["close_px"], ev), **q,
                               "episode": hd.episodes("val")[0]["id"]}}
-        final.write_text(json.dumps(out, indent=1) + "\n")
+        write_json_atomic(final, out)
     for split in a.splits:
-        if split in out:
-            raise SystemExit(f"{split} already scored for P0: test splits are scored once")
+        if split in out:      # scored once: a resumed run skips it and never re-scores
+            print(f"{split}: already scored for P0, skipped", flush=True)
+            continue
+        print(f"P0 {split}: scoring", flush=True)
         rec, _ = score(run, hd.episodes(split), [v["chosen"]], None, pc["close_px"])
-        out[split] = summarise(rec.arrays(), 0, v["present_px"])
+        out[split] = split_record(summarise(rec.arrays(), 0, v["present_px"]), git, files)
+        write_json_atomic(final, out)          # the split counts as scored only once this succeeds
+        print(f"P0 {split}: written to {final.name}", flush=True)
         failure_sheet(hd, hd.episodes(split), predict_fn(run, v["chosen"], pc["close_px"]),
                       RESULTS / f"perception_P0_{split}_failures.png", f"P0 ({split}): worst frame per H type")
-        final.write_text(json.dumps(out, indent=1) + "\n")
 
 
 if __name__ == "__main__":

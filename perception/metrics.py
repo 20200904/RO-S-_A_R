@@ -79,7 +79,15 @@ def summarise(rec: dict, s: int, present_px: int) -> dict:
                 "recall_slow": _rec(pr, gp & m & (rec["zone"] == 1)),
                 "recall_stop": _rec(pr, gp & m & (rec["zone"] == 2)),
                 "recall_slow_or_stop": _rec(pr, m & (rec["zone"] >= 1)),
-                "frames_slow_or_stop": int((m & (rec["zone"] >= 1)).sum())}
+                "frames_slow_or_stop": int((m & (rec["zone"] >= 1)).sum()),
+                # counts behind the rates (person visible in the frame for slow/stop; the
+                # slow_or_stop pair also counts frames where the person is fully hidden)
+                "frames_slow_visible": int((gp & m & (rec["zone"] == 1)).sum()),
+                "missed_slow": int((~pr & gp & m & (rec["zone"] == 1)).sum()),
+                "frames_stop_visible": int((gp & m & (rec["zone"] == 2)).sum()),
+                "missed_stop": int((~pr & gp & m & (rec["zone"] == 2)).sum()),
+                "missed_slow_or_stop": int((~pr & m & (rec["zone"] >= 1)).sum()),
+                "frames_no_human": neg, "false_present_frames": fp}
     allm = np.ones(len(gt), bool)
     return {"present_px": int(present_px), "overall": block(allm),
             "per_type": {h: block(rec["htype"] == h) for h in sorted(set(rec["htype"]))}}
