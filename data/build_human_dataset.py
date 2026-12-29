@@ -69,12 +69,14 @@ def fingerprint(cfgs: dict, task: dict, sensors: dict, calib: dict, seed: int) -
 _W: dict = {}
 
 
-def _init_worker(cfgs, calib, seed, out_dir, fp):
+def _init_worker(cfgs, calib, seed, out_dir, fp, shifts=None, base="main"):
+    """shifts: {domain: shift cfg} for test_shift domains (data/build_human_shift.py); the scene is
+    built from cfgs[base]."""
     from sim.scene import build_scene
     from sim.sensors.safety_camera import SafetyCamera
-    sc = build_scene(human_cfg=cfgs["main"])
-    cam = SafetyCamera(sc.model, cfgs["main"]["safety_camera"], sc.human.geom_ids)
-    _W.update(scene=sc, cam=cam, cfgs=cfgs, calib=calib, seed=seed, out=Path(out_dir), fp=fp)
+    sc = build_scene(human_cfg=cfgs[base])
+    cam = SafetyCamera(sc.model, cfgs[base]["safety_camera"], sc.human.geom_ids)
+    _W.update(scene=sc, cam=cam, cfgs=cfgs, calib=calib, seed=seed, out=Path(out_dir), fp=fp, shifts=shifts or {})
 
 
 def simulate(item: dict) -> tuple[pd.DataFrame, dict, dict]:
@@ -82,12 +84,17 @@ def simulate(item: dict) -> tuple[pd.DataFrame, dict, dict]:
     from sim.episode import EpisodeStepper
     sc = _W["scene"]
     sc.human.cfg = _W["cfgs"][item["domain"]]
+    sh = _W["shifts"].get(item["domain"])
     st = EpisodeStepper(sc, _W["calib"], _W["seed"], item["index"], None,
-                        human_type=item["human_type"], safety_camera=_W["cam"])
+                        human_type=item["human_type"], safety_camera=_W["cam"],
+                        shift={"kind": item["domain"], "cfg": sh} if sh else None)
     try:
         cam_id = sc.human.safety_cam_id
         human = {**st.behaviour.to_dict(), "appearance": st.human_meta,
                  "true_cam_pos": sc.model.cam_pos[cam_id].tolist(), "true_cam_quat": sc.model.cam_quat[cam_id].tolist()}
+        if sh:      # the pose the models believe (calibrated before the shift), and what changed
+            human.update(calib_cam_pos=st.shift_meta["calib_cam_pos"], calib_cam_quat=st.shift_meta["calib_cam_quat"],
+                         shift=st.shift_meta)
         rows, frame_rows = [], []
         while not st.done:
             n = len(st.safety)
@@ -157,13 +164,21 @@ def existing(item: dict, out: Path, fp: str) -> tuple[str, dict | None]:
 
 def build(cfg: dict, out: Path, manifest_path: Path, jobs: int = 2, recycle: int = 20, rebuild_stale: bool = False,
           items: list[dict] | None = None) -> tuple[dict, dict]:
+    """The M2 human-detection dataset (configs/human_dataset.yaml)."""
+    human = load_config("human.yaml")
+    return build_episodes(items if items is not None else human_episode_plan(cfg), domain_configs(human, cfg), None,
+                          "main", cfg["seed"], {"human_dataset": cfg, "human": human},
+                          "Human-detection episodes, simulated Franka Panda (MuJoCo)",
+                          out, manifest_path, jobs, recycle, rebuild_stale)
+
+
+def build_episodes(items, cfgs, shifts, base, seed, man_configs, description, out: Path, manifest_path: Path,
+                   jobs: int = 2, recycle: int = 20, rebuild_stale: bool = False) -> tuple[dict, dict]:
     out.mkdir(parents=True, exist_ok=True)
-    human, task, sensors = load_config("human.yaml"), load_config("task.yaml"), load_config("sensors.yaml")
-    cfgs = domain_configs(human, cfg)
+    task, sensors = load_config("task.yaml"), load_config("sensors.yaml")
     # same F/T and peg-camera calibration as the peg dataset (does not affect the safety camera)
     calib = json.loads((ROOT / "data" / "manifest.json").read_text())["calibration"]
-    fp = fingerprint(cfgs, task, sensors, calib, cfg["seed"])
-    items = items if items is not None else human_episode_plan(cfg)
+    fp = fingerprint(cfgs if shifts is None else [cfgs, shifts], task, sensors, calib, seed)
     metas, todo, stale = {}, [], []
     for it in items:
         state, meta = existing(it, out, fp)
@@ -184,7 +199,7 @@ def build(cfg: dict, out: Path, manifest_path: Path, jobs: int = 2, recycle: int
     for b in range(0, len(todo), jobs * recycle):
         batch = todo[b:b + jobs * recycle]
         with ProcessPoolExecutor(min(jobs, len(batch)), mp_context=get_context("spawn"), initializer=_init_worker,
-                                 initargs=(cfgs, calib, cfg["seed"], str(out), fp)) as ex:
+                                 initargs=(cfgs, calib, seed, str(out), fp, shifts, base)) as ex:
             futs = [ex.submit(_build_one, it) for it in batch]
             try:
                 for f in as_completed(futs):
@@ -198,8 +213,8 @@ def build(cfg: dict, out: Path, manifest_path: Path, jobs: int = 2, recycle: int
                 raise
     eps = [metas[it["id"]] for it in items]
     files = sorted((n, h) for e in eps for n, h in e["files"].items())
-    man = {"description": "Human-detection episodes, simulated Franka Panda (MuJoCo)", "seed": cfg["seed"],
-           "configs": {"human_dataset": cfg, "human": human, "task": task, "sensors": sensors},
+    man = {"description": description, "seed": seed,
+           "configs": {**man_configs, "task": task, "sensors": sensors},
            "segments": list(SEGMENTS), "zones": list(ZONES),
            "dataset_sha256": hashlib.sha256("\n".join(f"{n} {h}" for n, h in files).encode()).hexdigest(),
            "bytes_total": sum((out / n).stat().st_size for n, _ in files), "episodes": eps}

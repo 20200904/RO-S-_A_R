@@ -222,3 +222,29 @@ to resume a build. `data/human_manifest.json` collects them, with the sampled pa
 - Separation uses convex hulls of the links, which are slightly larger than the true surfaces.
 - The default peg depth camera does not render the mannequin (`peg_camera_sees_human: false`) and
   is not recorded here.
+
+## Distribution-shift test splits (`data/build_human_shift.py`)
+Three extra **test-only** splits, designed and generated before any test result was seen. Each
+changes **one** condition after setup, without telling any model; everything else uses the
+training ranges. They are a separate folder (`data/human_shift_episodes/`, not committed), manifest
+(`data/human_shift_manifest.json`) and split file (`data/human_shift_splits.json`), so the M2
+dataset and its SHA-256 are untouched. Ranges and counts are in `configs/human_shift.yaml`; the drawn
+values, frame counts and hashes are tabulated by `scripts/human_shift_summary.py` in
+`results/human_shift_summary.md`.
+
+| Split | Change, applied after setup | Who notices |
+|---|---|---|
+| `test_shift_scene` | 1–2 boxes of random size and colour appear in view after the background was captured (geom group 5: rendered by the safety camera, absent from P0's background, never in the mask, no collisions) | P0 (false foreground), learned models (unseen objects) |
+| `test_shift_camera` | the camera is bumped by a random rotation and translation after calibration; the manifest stores the calibrated pose (`calib_cam_*`, what the models use) and the true pose (`true_cam_*`) | P0's background and robot render are misaligned |
+| `test_shift_depth` | stronger depth noise and random dropout, plus extra dropout on dark surfaces: `p = p_max * clip((hi - A) / (hi - lo), 0, 1)`, with A the base-colour luminance of the surface in that pixel | depth-based models only (P0, P2) |
+
+- Episode `i` uses `SeedSequence([seed, i])` with index blocks separate from M2 (checked by a test).
+  The shift is drawn from its own RNG stream, after the person, the appearance and the camera jitter,
+  so a shift episode shows the same person and motion as it would without the shift.
+- The dark-surface rule uses the material colour, not the rendered brightness, so lighting does not
+  change it. The simulated robot's dark grey, the obstacle and the floor lie above `albedo_hi` and get
+  no extra dropout.
+
+Limitations: one change at a time (no combinations); the boxes are plain and static; the
+dark-surface dropout is a simple model of depth sensors failing on dark, absorbent material, not a
+measured sensor characteristic.

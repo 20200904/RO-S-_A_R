@@ -1,0 +1,32 @@
+# Distribution-shift test splits for the human safety layer (Milestone 3), simulated Franka Panda
+# (MuJoCo). Each split changes ONE condition after setup, unknown to every model; everything else
+# uses the training ranges of configs/human.yaml. Built by data/build_human_shift.py into its own
+# folder and manifest; the M2 dataset is not touched. Test only: never used for training, model
+# selection or thresholds.
+seed: 1234
+out_dir: data/human_shift_episodes          # generated, not committed
+index_base: {shift_scene: 400000, shift_camera: 500000, shift_depth: 600000}
+counts: {H0: 10, H1: 5, H2: 10, H3: 15, H4: 10, H5: 10, H6: 10}   # per split (approved 2026-12-28)
+splits: {shift_scene: test_shift_scene, shift_camera: test_shift_camera, shift_depth: test_shift_depth}
+
+shifts:
+  shift_scene:          # objects appear after the background was captured
+    boxes: [1, 2]                     # number of boxes (uniform integer)
+    side: [0.2, 0.5]                  # m, each box edge, independently
+    hsv: {h: [0.0, 1.0], s: [0.0, 1.0], v: [0.15, 0.95]}
+    region_x: [-0.6, 2.4]             # m, candidate floor area (kept only if the box centre is in view)
+    region_y: [-1.8, 1.6]
+    robot_clearance: 0.30             # m, box footprint at least this far from the robot's floor zone
+    robot_zone: [[-0.15, -0.15], [0.75, 0.15]]   # xy rectangle under the base and the work area
+    obstacle_clearance: 0.05          # m, from the static obstacle's footprint
+    image_margin_px: 8
+  shift_camera:         # camera bumped after calibration; models keep the calibrated pose
+    rot_deg: [2.0, 5.0]               # about a random axis
+    trans_m: [0.02, 0.06]             # in a random direction
+  shift_depth:          # degraded depth sensor
+    noise_k: [0.006, 0.010]           # sigma = k z^2 (training 0.002)
+    dropout_prob: [0.03, 0.10]        # per-pixel (training 0.005)
+    dark_dropout:                     # extra dropout on dark surfaces (approved 2026-12-28)
+      albedo_lo: 0.08                 # base-colour luminance (0.2126 R + 0.7152 G + 0.0722 B, 0-1)
+      albedo_hi: 0.22                 # p = p_max * clip((hi - A) / (hi - lo), 0, 1)
+      p_max: 0.8

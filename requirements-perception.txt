@@ -1,0 +1,10 @@
+# Extra packages for the human-detection models (perception/, scripts/train_perception.py,
+# scripts/eval_learned.py), on top of the base environment in README.md. Versions are those
+# installed in the .venv the tests run in. numpy, scipy, pandas, matplotlib, pyyaml and mujoco are
+# also used by perception/ and scripts/eval_p0.py, but the rest of the project needs them too, so
+# they are not listed here.
+#
+# These are CPU builds of torch and torchvision. Install them from the PyTorch CPU index:
+#   .venv/bin/pip install -r requirements-perception.txt --index-url https://download.pytorch.org/whl/cpu
+torch==2.16.0+cpu
+torchvision==0.29.2+cpu

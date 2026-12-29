@@ -222,6 +222,7 @@ class Mannequin:
         if self._orig is None:
             c = self.safety_cam_id
             self._orig = {"size": model.geom_size.copy(), "rbound": model.geom_rbound.copy(),
+                          "pos": model.geom_pos.copy(), "quat": model.geom_quat.copy(),
                           "aabb": model.geom_aabb.copy(), "rgba": model.geom_rgba.copy(),
                           "light_diffuse": model.light_diffuse.copy(), "light_dir": model.light_dir.copy(),
                           "cam_pos": model.cam_pos[c].copy(), "cam_quat": model.cam_quat[c].copy()}
@@ -266,6 +267,7 @@ class Mannequin:
             return
         o, c = self._orig, self.safety_cam_id
         model.geom_size[:], model.geom_rbound[:], model.geom_aabb[:] = o["size"], o["rbound"], o["aabb"]
+        model.geom_pos[:], model.geom_quat[:] = o["pos"], o["quat"]
         model.geom_rgba[:] = o["rgba"]
         model.light_diffuse[:], model.light_dir[:] = o["light_diffuse"], o["light_dir"]
         model.cam_pos[c], model.cam_quat[c] = o["cam_pos"], o["cam_quat"]
@@ -497,3 +499,76 @@ def peg_camera_groups(scene) -> tuple:
     `peg_camera_sees_human` is set, else none (unchanged peg camera)."""
     h = getattr(scene, "human", None)
     return (GROUP_HUMAN,) if h is not None and h.cfg.get("peg_camera_sees_human", False) else ()
+
+
+# ---------------------------------------------------------------------- test_shift
+def _box_in_view(model, cam_id, centre, margin_px, width, height, fovy_deg) -> bool:
+    R = np.zeros(9)
+    mujoco.mju_quat2Mat(R, model.cam_quat[cam_id])
+    p = R.reshape(3, 3).T @ (np.asarray(centre) - model.cam_pos[cam_id])
+    if p[2] >= -0.1:
+        return False
+    f = 0.5 * height / np.tan(np.deg2rad(fovy_deg) / 2)
+    u, v = f * p[0] / -p[2] + width / 2, -f * p[1] / -p[2] + height / 2
+    return margin_px <= u <= width - margin_px and margin_px <= v <= height - margin_px
+
+
+def _rect_gap(lo, hi, c, half) -> float:
+    """Horizontal gap between an axis-aligned footprint (centre c, half sizes) and a rectangle."""
+    d = np.maximum(np.maximum(np.asarray(lo) - (c + half), (c - half) - np.asarray(hi)), 0.0)
+    return float(np.linalg.norm(d))
+
+
+def apply_shift(shift: dict, scene, rng: np.random.Generator, safety_cam, sc_cfg: dict):
+    """Apply one test_shift condition to the episode (after randomise, before the first frame).
+    Returns (metadata, safety-camera config for the depth noise). Undone by Mannequin.restore."""
+    kind, c, m, hm = shift["kind"], shift["cfg"], scene.model, scene.human
+    cam = hm.safety_cam_id
+    meta = {"kind": kind, "calib_cam_pos": m.cam_pos[cam].tolist(), "calib_cam_quat": m.cam_quat[cam].tolist()}
+    if kind == "shift_scene":
+        n = int(rng.integers(c["boxes"][0], c["boxes"][1] + 1))
+        boxes = []
+        for i in range(n):
+            for _ in range(1000):
+                half = np.array([_u(rng, c["side"]) for _ in range(3)]) / 2
+                xy = np.array([_u(rng, c["region_x"]), _u(rng, c["region_y"])])
+                lo, hi = c["robot_zone"]
+                if _rect_gap(lo, hi, xy, half[:2]) < c["robot_clearance"]:
+                    continue
+                o = hm.cfg["obstacle"]
+                olo, ohi = np.subtract(o["xy"], o["size"][:2]), np.add(o["xy"], o["size"][:2])
+                if _rect_gap(olo, ohi, xy, half[:2]) < c["obstacle_clearance"]:
+                    continue
+                if _box_in_view(m, cam, [xy[0], xy[1], half[2]], c["image_margin_px"], sc_cfg["width"],
+                                sc_cfg["height"], sc_cfg["fovy_deg"]):
+                    break
+            else:
+                raise RuntimeError("no valid clutter position")
+            g = m.geom(f"clutter_{i}").id
+            m.geom_size[g], m.geom_pos[g] = half, [xy[0], xy[1], half[2]]
+            m.geom_aabb[g] = np.concatenate([np.zeros(3), half])
+            m.geom_rbound[g] = float(np.linalg.norm(half))
+            m.geom_rgba[g] = _hsv(rng, c["hsv"])
+            boxes.append({"xy": xy.tolist(), "half": half.tolist(), "rgba": m.geom_rgba[g].tolist()})
+        meta["boxes"] = boxes
+    elif kind == "shift_camera":
+        ax = rng.standard_normal(3)
+        ax /= np.linalg.norm(ax)
+        ang = np.deg2rad(_u(rng, c["rot_deg"]))
+        dq = np.array([np.cos(ang / 2), *(np.sin(ang / 2) * ax)])
+        q = np.zeros(4)
+        mujoco.mju_mulQuat(q, m.cam_quat[cam].copy(), dq)          # rotate in the camera frame
+        dt = rng.standard_normal(3)
+        dt *= _u(rng, c["trans_m"]) / np.linalg.norm(dt)
+        m.cam_pos[cam], m.cam_quat[cam] = m.cam_pos[cam] + dt, q
+        meta.update(rot_deg=float(np.rad2deg(ang)), rot_axis=ax.tolist(), trans=dt.tolist())
+    elif kind == "shift_depth":
+        sc_cfg = {**sc_cfg, "noise_k": _u(rng, c["noise_k"]), "dropout_prob": _u(rng, c["dropout_prob"])}
+        meta.update(noise_k=sc_cfg["noise_k"], dropout_prob=sc_cfg["dropout_prob"])
+        if c.get("dark_dropout") and safety_cam is not None:
+            safety_cam.dark = {**c["dark_dropout"], "rng": rng}
+            meta["dark_dropout"] = c["dark_dropout"]
+    else:
+        raise ValueError(kind)
+    meta["true_cam_pos"], meta["true_cam_quat"] = m.cam_pos[cam].tolist(), m.cam_quat[cam].tolist()
+    return meta, sc_cfg

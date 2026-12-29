@@ -24,7 +24,7 @@ from sim.sensors.health import SensorHealth
 from sim.sensors.noise import DepthNoise, EncoderNoise, FTNoise
 from sim.sensors.sync import hold_latest
 from sim.faults import make_fault
-from sim.human import HUMAN_RNG_STREAMS, make_behaviour, separation, zone_code
+from sim.human import HUMAN_RNG_STREAMS, apply_shift, make_behaviour, separation, zone_code
 from sim.scene import load_config
 from sim.task_peg import PHASES, make_plan
 
@@ -218,7 +218,7 @@ class EpisodeStepper:
 
     def __init__(self, scene: Scene, calib: dict, base_seed: int, index: int, camera: DepthCamera | None,
                  fault_type: str = "N0", fault_cfg: dict | None = None, recording: dict | None = None,
-                 human_type: str | None = None, safety_camera=None):
+                 human_type: str | None = None, safety_camera=None, shift: dict | None = None):
         """human_type: H0-H6 (needs a scene built with the human layer); None = no human layer
         streams are drawn and the mannequin (if any) stays parked. safety_camera: a
         sim.sensors.safety_camera.SafetyCamera; frames are collected in `self.safety`."""
@@ -229,7 +229,8 @@ class EpisodeStepper:
         self.human_type = human_type
         if human_type is not None and scene.human is None:
             raise ValueError("human_type needs a scene built with configs/human.yaml enabled")
-        self.rngs = rngs = episode_rngs(base_seed, index, HUMAN_RNG_STREAMS if human_type else ())
+        extra = (HUMAN_RNG_STREAMS + (("shift",) if shift else ())) if human_type else ()
+        self.rngs = rngs = episode_rngs(base_seed, index, extra)
         trng = rngs["task"]
         h = tcfg["hole"]
         self.h = h
@@ -273,6 +274,9 @@ class EpisodeStepper:
             self.behaviour = make_behaviour(human_type, hm.cfg, rngs["human"], hm.body, h["nominal_xy"])
             hm.apply(self.behaviour.pose(0.0), rig.d)
             sc_cfg = hm.cfg["safety_camera"]
+            self.shift_meta = None
+            if shift:                            # test_shift_*: after setup, unknown to the models
+                self.shift_meta, sc_cfg = apply_shift(shift, scene, rngs["shift"], safety_camera, sc_cfg)
             self.safety_noise = DepthNoise(sc_cfg, rngs["safety_cam"])
             self.safety_every = int(round(tcfg["sim"]["control_hz"] / sc_cfg["rate_hz"]))
 
@@ -339,6 +343,8 @@ class EpisodeStepper:
             self.fault.restore(self.scene)
             if self.behaviour is not None:
                 self.scene.human.restore(self.scene.model)
+                if self.safety_cam is not None:
+                    self.safety_cam.dark = None
             self._closed = True
 
     def meta(self, streams: dict) -> dict:

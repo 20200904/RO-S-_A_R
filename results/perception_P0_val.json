@@ -1,0 +1,245 @@
+{
+ "model": "P0",
+ "split": "val",
+ "selection": "max pooled IoU over the grid; present rule by val false-present rate",
+ "grid": {
+  "k_sigma": [
+   3.0,
+   4.0,
+   5.0
+  ],
+  "fg_min": [
+   0.03,
+   0.05,
+   0.08
+  ],
+  "robot_tol": [
+   0.05,
+   0.1,
+   0.15
+  ],
+  "robot_dilate": [
+   1,
+   2,
+   3
+  ],
+  "min_area": [
+   10,
+   20,
+   40,
+   80
+  ]
+ },
+ "close_px": 1,
+ "n_settings": 324,
+ "chosen": {
+  "k_sigma": 3.0,
+  "fg_min": 0.03,
+  "robot_tol": 0.05,
+  "robot_dilate": 3,
+  "min_area": 10
+ },
+ "present_px": 1,
+ "val_false_present_rate_at_rule": 0.0,
+ "top10": [
+  {
+   "k_sigma": 3.0,
+   "fg_min": 0.03,
+   "robot_tol": 0.1,
+   "robot_dilate": 3,
+   "min_area": 10,
+   "pooled_iou": 0.9786614051913956
+  },
+  {
+   "k_sigma": 3.0,
+   "fg_min": 0.03,
+   "robot_tol": 0.15,
+   "robot_dilate": 3,
+   "min_area": 10,
+   "pooled_iou": 0.9786614051913956
+  },
+  {
+   "k_sigma": 3.0,
+   "fg_min": 0.03,
+   "robot_tol": 0.05,
+   "robot_dilate": 3,
+   "min_area": 10,
+   "pooled_iou": 0.9786614051913956
+  },
+  {
+   "k_sigma": 3.0,
+   "fg_min": 0.03,
+   "robot_tol": 0.15,
+   "robot_dilate": 2,
+   "min_area": 10,
+   "pooled_iou": 0.9786566819673921
+  },
+  {
+   "k_sigma": 3.0,
+   "fg_min": 0.03,
+   "robot_tol": 0.1,
+   "robot_dilate": 2,
+   "min_area": 10,
+   "pooled_iou": 0.9786566819673921
+  },
+  {
+   "k_sigma": 3.0,
+   "fg_min": 0.03,
+   "robot_tol": 0.05,
+   "robot_dilate": 2,
+   "min_area": 10,
+   "pooled_iou": 0.9786561255833707
+  },
+  {
+   "k_sigma": 3.0,
+   "fg_min": 0.03,
+   "robot_tol": 0.15,
+   "robot_dilate": 1,
+   "min_area": 10,
+   "pooled_iou": 0.9786497272125939
+  },
+  {
+   "k_sigma": 3.0,
+   "fg_min": 0.03,
+   "robot_tol": 0.1,
+   "robot_dilate": 1,
+   "min_area": 10,
+   "pooled_iou": 0.978649449024458
+  },
+  {
+   "k_sigma": 3.0,
+   "fg_min": 0.03,
+   "robot_tol": 0.05,
+   "robot_dilate": 1,
+   "min_area": 10,
+   "pooled_iou": 0.9786488926486607
+  },
+  {
+   "k_sigma": 3.0,
+   "fg_min": 0.03,
+   "robot_tol": 0.15,
+   "robot_dilate": 3,
+   "min_area": 20,
+   "pooled_iou": 0.9773250507193089
+  }
+ ],
+ "metrics": {
+  "present_px": 1,
+  "overall": {
+   "frames": 6160,
+   "frames_with_human": 4893,
+   "pooled_iou": 0.9786614051913956,
+   "mean_iou_frames_with_human": 0.9513078117756845,
+   "present_precision": 1.0,
+   "present_recall": 0.9863069691395872,
+   "false_present_rate": 0.0,
+   "recall_slow": 1.0,
+   "recall_stop": 1.0,
+   "recall_slow_or_stop": 1.0,
+   "frames_slow_or_stop": 3397
+  },
+  "per_type": {
+   "H0": {
+    "frames": 770,
+    "frames_with_human": 0,
+    "pooled_iou": 0.0,
+    "mean_iou_frames_with_human": null,
+    "present_precision": null,
+    "present_recall": null,
+    "false_present_rate": 0.0,
+    "recall_slow": null,
+    "recall_stop": null,
+    "recall_slow_or_stop": null,
+    "frames_slow_or_stop": 0
+   },
+   "H1": {
+    "frames": 770,
+    "frames_with_human": 536,
+    "pooled_iou": 0.9251559953469957,
+    "mean_iou_frames_with_human": 0.8230415082151156,
+    "present_precision": 1.0,
+    "present_recall": 0.917910447761194,
+    "false_present_rate": 0.0,
+    "recall_slow": null,
+    "recall_stop": null,
+    "recall_slow_or_stop": null,
+    "frames_slow_or_stop": 0
+   },
+   "H2": {
+    "frames": 770,
+    "frames_with_human": 700,
+    "pooled_iou": 0.993325912597969,
+    "mean_iou_frames_with_human": 0.9750578657922202,
+    "present_precision": 1.0,
+    "present_recall": 0.9928571428571429,
+    "false_present_rate": 0.0,
+    "recall_slow": 1.0,
+    "recall_stop": null,
+    "recall_slow_or_stop": 1.0,
+    "frames_slow_or_stop": 580
+   },
+   "H3": {
+    "frames": 1232,
+    "frames_with_human": 1226,
+    "pooled_iou": 0.9854870710297665,
+    "mean_iou_frames_with_human": 0.9712763138190438,
+    "present_precision": 1.0,
+    "present_recall": 0.9991843393148451,
+    "false_present_rate": 0.0,
+    "recall_slow": 1.0,
+    "recall_stop": 1.0,
+    "recall_slow_or_stop": 1.0,
+    "frames_slow_or_stop": 949
+   },
+   "H4": {
+    "frames": 924,
+    "frames_with_human": 904,
+    "pooled_iou": 0.968694336261812,
+    "mean_iou_frames_with_human": 0.9476618313311437,
+    "present_precision": 1.0,
+    "present_recall": 1.0,
+    "false_present_rate": 0.0,
+    "recall_slow": 1.0,
+    "recall_stop": 1.0,
+    "recall_slow_or_stop": 1.0,
+    "frames_slow_or_stop": 644
+   },
+   "H5": {
+    "frames": 924,
+    "frames_with_human": 924,
+    "pooled_iou": 0.9739748749245283,
+    "mean_iou_frames_with_human": 0.9774539805853963,
+    "present_precision": 1.0,
+    "present_recall": 1.0,
+    "false_present_rate": null,
+    "recall_slow": 1.0,
+    "recall_stop": null,
+    "recall_slow_or_stop": 1.0,
+    "frames_slow_or_stop": 690
+   },
+   "H6": {
+    "frames": 770,
+    "frames_with_human": 603,
+    "pooled_iou": 0.9936945306119492,
+    "mean_iou_frames_with_human": 0.9625536222788731,
+    "present_precision": 1.0,
+    "present_recall": 0.9718076285240465,
+    "false_present_rate": 0.0,
+    "recall_slow": 1.0,
+    "recall_stop": 1.0,
+    "recall_slow_or_stop": 1.0,
+    "frames_slow_or_stop": 534
+   }
+  }
+ },
+ "timing_cpu": {
+  "median_ms_per_frame": 12.892985999997109,
+  "median_ms_detection_only": 0.9004639999830033,
+  "median_ms_robot_render": 11.886516000004121,
+  "frames": 200,
+  "threads": 4,
+  "batch": 1,
+  "note": "robot depth rendered with OSMesa (CPU) from the reported joints, then detection"
+ },
+ "wall_s": 452.32893991470337
+}

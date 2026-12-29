@@ -49,3 +49,4 @@ wandb/
 data/human_episodes/
 data/human_dataset_colab.tar
 data/human_dataset_colab.tar.sha256
+data/human_shift_episodes/

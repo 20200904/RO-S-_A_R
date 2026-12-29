@@ -129,3 +129,68 @@ def test_mask_nonempty_when_human_in_view(hscene, safety_cam):
 def test_mask_empty_without_human(hscene, safety_cam):
     _, _, mask = _render(hscene, safety_cam, "H0", 3.0)
     assert mask.sum() == 0
+
+
+# ------------------------------------------------------------------ test_shift (configs/human_shift.yaml)
+@pytest.fixture(scope="module")
+def shift_setup():
+    from data.build_human_shift import shift_configs
+    from sim.sensors.safety_camera import SafetyCamera
+    scfg = load_config("human_shift.yaml")
+    c = shift_configs(load_config("human.yaml"), scfg)["base"]
+    sc = build_scene(human_cfg=c)
+    return scfg, sc, SafetyCamera(sc.model, c["safety_camera"], sc.human.geom_ids)
+
+
+@pytest.mark.parametrize("kind", ["shift_scene", "shift_camera", "shift_depth"])
+def test_shift_is_applied_and_restored(shift_setup, truth_calib, kind):
+    scfg, sc, cam = shift_setup
+    m = sc.model
+    keep = {k: getattr(m, k).copy() for k in ("geom_pos", "geom_size", "geom_rgba", "cam_pos", "cam_quat")}
+    shift = {"kind": kind, "cfg": scfg["shifts"][kind]}
+    st = EpisodeStepper(sc, truth_calib, scfg["seed"], 1, None, human_type="H2", safety_camera=cam, shift=shift)
+    meta, cid = st.shift_meta, sc.human.safety_cam_id
+    if kind == "shift_scene":
+        g = m.geom("clutter_0").id
+        assert np.allclose(m.geom_pos[g][:2], meta["boxes"][0]["xy"])
+    if kind == "shift_camera":     # the models' (calibrated) pose differs from the true pose
+        assert np.linalg.norm(np.subtract(meta["true_cam_pos"], meta["calib_cam_pos"])) >= 0.02 - 1e-9
+        np.testing.assert_allclose(m.cam_pos[cid], meta["true_cam_pos"])
+    if kind == "shift_depth":
+        assert cam.dark is not None and meta["noise_k"] >= scfg["shifts"][kind]["noise_k"][0]
+    for _ in range(20):
+        st.step()
+    st.close()
+    for k, v in keep.items():
+        np.testing.assert_array_equal(getattr(m, k), v, err_msg=k)
+    assert cam.dark is None
+
+
+def test_dark_dropout_rule(shift_setup):
+    """p = p_max * clip((hi - A) / (hi - lo), 0, 1) on the base-colour luminance A."""
+    _, sc, cam = shift_setup
+    m = sc.model
+    g = sc.human.geom_ids[0]
+    old = m.geom_rgba[g].copy()
+    try:
+        m.geom_rgba[g] = [0.0, 0.0, 0.0, 1.0]
+        a = cam.albedo(np.array([g, -1]))
+        assert a[0] == 0.0 and a[1] == 1.0
+        m.geom_rgba[g] = [1.0, 1.0, 1.0, 1.0]
+        assert cam.albedo(np.array([g]))[0] == pytest.approx(1.0)
+    finally:
+        m.geom_rgba[g] = old
+
+
+def test_shift_splits_are_disjoint_from_m2():
+    import json
+    from pathlib import Path
+    from data.build_human_shift import shift_plan
+    scfg = load_config("human_shift.yaml")
+    plan = shift_plan(scfg)
+    assert len(plan) == 3 * sum(scfg["counts"].values()) == len({p["id"] for p in plan})
+    m2 = Path(__file__).resolve().parents[1] / "data" / "human_manifest.json"
+    if m2.exists():
+        e = json.loads(m2.read_text())["episodes"]
+        assert not {p["id"] for p in plan} & {x["id"] for x in e}
+        assert not {p["index"] for p in plan} & {x["index"] for x in e}

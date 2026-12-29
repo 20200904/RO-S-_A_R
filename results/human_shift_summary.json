@@ -1,0 +1,111 @@
+{
+ "dataset_sha256": "2eab28a878494deb90e61b926554782098b005420f8e68dc4e5f51c033ff4b69",
+ "bytes_total": 416391595,
+ "splits": {
+  "test_shift_scene": {
+   "episodes": 70,
+   "per_type": {
+    "H0": 10,
+    "H1": 5,
+    "H2": 10,
+    "H3": 15,
+    "H4": 10,
+    "H5": 10,
+    "H6": 10
+   },
+   "frames": 5390,
+   "frames_human_visible": 4219,
+   "zone_frames": {
+    "safe": 2279,
+    "slow": 1683,
+    "stop": 1428
+   },
+   "boxes": {
+    "total": 102,
+    "per_episode": {
+     "min": 1.0,
+     "median": 1.0,
+     "max": 2.0
+    },
+    "edge_m": {
+     "min": 0.20118005431086794,
+     "median": 0.3406831022421396,
+     "max": 0.499815939129523
+    }
+   }
+  },
+  "test_shift_camera": {
+   "episodes": 70,
+   "per_type": {
+    "H0": 10,
+    "H1": 5,
+    "H2": 10,
+    "H3": 15,
+    "H4": 10,
+    "H5": 10,
+    "H6": 10
+   },
+   "frames": 5390,
+   "frames_human_visible": 4170,
+   "zone_frames": {
+    "safe": 2254,
+    "slow": 1682,
+    "stop": 1454
+   },
+   "camera": {
+    "rot_deg": {
+     "min": 2.0651933924756505,
+     "median": 3.742450519229213,
+     "max": 4.979555636746351
+    },
+    "trans_m": {
+     "min": 0.020529447884730746,
+     "median": 0.040321009717603024,
+     "max": 0.05897415761842045
+    }
+   }
+  },
+  "test_shift_depth": {
+   "episodes": 70,
+   "per_type": {
+    "H0": 10,
+    "H1": 5,
+    "H2": 10,
+    "H3": 15,
+    "H4": 10,
+    "H5": 10,
+    "H6": 10
+   },
+   "frames": 5390,
+   "frames_human_visible": 4236,
+   "zone_frames": {
+    "safe": 2264,
+    "slow": 1622,
+    "stop": 1504
+   },
+   "depth": {
+    "noise_k": {
+     "min": 0.006013057740361695,
+     "median": 0.008086009460451713,
+     "max": 0.009999414681303935
+    },
+    "dropout_prob": {
+     "min": 0.031184710051257628,
+     "median": 0.0648083348234289,
+     "max": 0.09932707499607207
+    },
+    "dropout_fraction_on_human_pixels": 0.12083499527140447
+   },
+   "dark_dropout": {
+    "rule": {
+     "albedo_lo": 0.08,
+     "albedo_hi": 0.22,
+     "p_max": 0.8
+    },
+    "episodes_with_human": 60,
+    "episodes_any_garment_affected": 23,
+    "episodes_garment_p_ge_0.4": 7
+   }
+  }
+ }
+}

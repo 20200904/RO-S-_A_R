@@ -1,0 +1,57 @@
+# Perception models for the human safety layer (Milestone 3), simulated Franka Panda (MuJoCo).
+# Every value here is chosen on the val split only; test and test_hard are scored once, at the end.
+data:
+  root: data/human_episodes
+  manifest: data/human_manifest.json
+  splits: data/human_splits.json
+data_shift:                          # distribution-shift test splits (data/build_human_shift.py); used once it exists
+  root: data/human_shift_episodes
+  manifest: data/human_shift_manifest.json
+  splits: data/human_shift_splits.json
+
+evaluation:
+  present_fpr_target: 0.01           # "human present" = mask pixels >= N; N is the smallest value whose
+                                     # false-positive rate on val frames without a human is <= this
+  present_px_grid: [1, 2, 3, 5, 8, 10, 15, 20, 30, 40, 60, 80, 100, 150, 200, 300]
+  prob_threshold_grid: [0.1, 0.2, 0.3, 0.4, 0.5, 0.6, 0.7, 0.8, 0.9]   # learned models; best by val pooled IoU
+  timing_threads: 4                  # torch / BLAS threads for CPU timing (batch 1)
+  timing_frames: 200
+  timing_warmup: 20
+
+P0:                                  # depth background subtraction + connected components
+  # background: noise-free depth of the empty cell (env only, as mounted), like the peg camera's.
+  # robot: depth rendered from the REPORTED joint states; pixels explained by it are removed.
+  grid:                              # searched on val; best by pooled IoU
+    k_sigma: [3.0, 4.0, 5.0]         # foreground if (background - depth) > max(fg_min, k_sigma * noise_k * bg^2)
+    fg_min: [0.03, 0.05, 0.08]       # m
+    robot_tol: [0.05, 0.10, 0.15]    # m, a pixel within this of the rendered robot depth is the robot
+    robot_dilate: [1, 2, 3]          # px, robot silhouette grown by this (encoder noise, edges)
+    min_area: [10, 20, 40, 80]       # px, smaller connected components are dropped
+  close_px: 1                        # morphological closing radius (fills dropout pinholes)
+
+P3:                                  # COCO-pretrained LR-ASPP MobileNetV3 (torchvision), zero-shot
+  scale_grid: [1, 2, 3, 4]           # input upscale factor (trained near 520 px); chosen on val with the threshold
+  prob_threshold_grid: [0.005, 0.01, 0.02, 0.05, 0.1, 0.2, 0.3, 0.4, 0.5]   # extended low after the first val run chose the 0.1 edge
+
+P1:                                  # small U-Net, RGB
+  in_channels: 3
+  base: 16                           # channels at full resolution; x2 per level
+  levels: 3                          # 120x160 -> 60x80 -> 30x40 -> 15x20
+P2:                                  # same, RGB-D (later)
+  in_channels: 4
+  base: 16
+  levels: 3
+
+train:
+  seed: 0
+  epochs: 20
+  batch: 32
+  lr: 1.0e-3
+  weight_decay: 1.0e-4
+  schedule: cosine                   # per step, no warm restarts
+  loss: {bce_pos_weight: 3.0, dice_weight: 1.0}
+  augment: {hflip: 0.5, colour_jitter: 0.0}
+  buffer_episodes: 8                 # episodes held in the shuffle buffer (memory bound)
+  num_workers: 2
+  val_every: 1                       # epochs; checkpoint with best val pooled IoU at threshold 0.5 is kept
+  run_dir: runs/perception           # checkpoints, curves (not committed)

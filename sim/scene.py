@@ -23,8 +23,10 @@ PANDA_XML = ROOT / "assets" / "franka_emika_panda" / "panda_nohand.xml"
 ARM_JOINTS = [f"joint{i}" for i in range(1, 8)]
 HOME_Q = np.array([0.0, 0.0, 0.0, -1.57079, 0.0, 1.57079, -0.7853])
 
-# Geom groups: 0 = static environment, 1 = peg, 2/3 = panda visual/collision, 4 = human.
+# Geom groups: 0 = static environment, 1 = peg, 2/3 = panda visual/collision, 4 = human,
+# 5 = clutter added after background capture (test_shift_scene).
 GROUP_ENV, GROUP_PEG = 0, 1
+GROUP_CLUTTER = 5          # objects added after background capture (test_shift_scene only)
 
 
 def load_config(name: str) -> dict:
@@ -299,6 +301,14 @@ def _add_human_layer(spec: mujoco.MjSpec, hcfg: dict, floor) -> None:
     ob.rgba = o["rgba"]
     ob.contype, ob.conaffinity = 0, 0
     ob.group = GROUP_ENV
+    for i in range(hcfg.get("clutter_slots", 0)):   # test_shift_scene boxes, parked out of view
+        b = spec.worldbody.add_geom()
+        b.name = f"clutter_{i}"
+        b.type = mujoco.mjtGeom.mjGEOM_BOX
+        b.size = [0.1, 0.1, 0.1]
+        b.pos = [hcfg["body"]["park_xy"][0] + 3.0 * (i + 1), hcfg["body"]["park_xy"][1], 0.1]
+        b.contype, b.conaffinity = 0, 0
+        b.group = GROUP_CLUTTER                    # not in the background (group 0) or any mask
     c = hcfg["safety_camera"]
     cam = spec.worldbody.add_camera()
     cam.name = "safety_cam"

@@ -1,0 +1,179 @@
+{
+ "runs": {
+  "P1": {
+   "status": "official: fixed loader (persistent_workers=False), colour_jitter 0.0",
+   "present": true,
+   "folder": "runs/perception/P1",
+   "sha256": {
+    "best.pt": "1407ec30dd1c5e922a24688d73a648323c1095b73477686893622d432b5dd5f8",
+    "last.pt": "e460fc6ad132bde3219262d6e33eaa7cc067c0b72f8551b3b5b78fd0f35cd10d",
+    "curves.json": "ac8bbab00820de382a00eafe34243e26f9747d22ddd6d51eef98ec694838c791",
+    "norm.json": "f226bcbec03212075a31ed31a1d836c770cc1ec3698a2f9c771feddb367ddd2d"
+   },
+   "device": "cuda",
+   "params": 488001,
+   "epochs": 20,
+   "train_minutes": 20.326476844151816,
+   "best_epoch": 20,
+   "best_val_pooled_iou@0.5": 0.9668717892049695,
+   "config_differs_from_repo": {
+    "P3": {
+     "run": null,
+     "repo": {
+      "scale_grid": [
+       1,
+       2,
+       3,
+       4
+      ],
+      "prob_threshold_grid": [
+       0.005,
+       0.01,
+       0.02,
+       0.05,
+       0.1,
+       0.2,
+       0.3,
+       0.4,
+       0.5
+      ]
+     }
+    },
+    "data_shift": {
+     "run": null,
+     "repo": {
+      "root": "data/human_shift_episodes",
+      "manifest": "data/human_shift_manifest.json",
+      "splits": "data/human_shift_splits.json"
+     }
+    }
+   }
+  },
+  "P1_jitter": {
+   "status": "ablation: fixed loader, colour_jitter 0.25 (set a priori)",
+   "present": true,
+   "folder": "runs/perception/P1_jitter",
+   "sha256": {
+    "best.pt": "beba7e9630aba2a04ef4128f792ba7d9a1a7d2c9702b09025f09bc4beacd4359",
+    "last.pt": "8ebe7a281bf45b3b41411af79c5902277cd9e168559f33b2b7812bcbf3fd83cb",
+    "curves.json": "1fe4decbc0943af2a9a8661711f5f9636d48b909b94bdb89a79b98ffcf37e74f",
+    "norm.json": "f226bcbec03212075a31ed31a1d836c770cc1ec3698a2f9c771feddb367ddd2d"
+   },
+   "device": "cuda",
+   "params": 488001,
+   "epochs": 20,
+   "train_minutes": 20.27817747195562,
+   "best_epoch": 20,
+   "best_val_pooled_iou@0.5": 0.962306715633252,
+   "config_differs_from_repo": {
+    "P3": {
+     "run": null,
+     "repo": {
+      "scale_grid": [
+       1,
+       2,
+       3,
+       4
+      ],
+      "prob_threshold_grid": [
+       0.005,
+       0.01,
+       0.02,
+       0.05,
+       0.1,
+       0.2,
+       0.3,
+       0.4,
+       0.5
+      ]
+     }
+    },
+    "data_shift": {
+     "run": null,
+     "repo": {
+      "root": "data/human_shift_episodes",
+      "manifest": "data/human_shift_manifest.json",
+      "splits": "data/human_shift_splits.json"
+     }
+    },
+    "train.augment.colour_jitter": {
+     "run": 0.25,
+     "repo": 0.0
+    }
+   }
+  },
+  "P1_buggy_loader": {
+   "status": "superseded: workers did not reshuffle per epoch; not scored on test",
+   "present": true,
+   "folder": "runs/perception/P1_buggy_loader",
+   "sha256": {
+    "best.pt": "d21afbdcec45357be67c19df7d9c21fd609f5a4b60f0c4cd7bf0887e2e785a35",
+    "last.pt": "4796b3964922da5aa7ffa8929ac6a180dead4cda8952a5cef8ae1e2983d0b4a3",
+    "curves.json": "a982b13ca594c82dd0357f0002347cd1a9bcca88e91fae5aa932cc857240ebb8",
+    "norm.json": "f226bcbec03212075a31ed31a1d836c770cc1ec3698a2f9c771feddb367ddd2d"
+   },
+   "device": "cuda",
+   "params": 488001,
+   "epochs": 20,
+   "train_minutes": 20.211667176087698,
+   "best_epoch": 20,
+   "best_val_pooled_iou@0.5": 0.9671175194051388,
+   "config_differs_from_repo": {
+    "P3": {
+     "run": null,
+     "repo": {
+      "scale_grid": [
+       1,
+       2,
+       3,
+       4
+      ],
+      "prob_threshold_grid": [
+       0.005,
+       0.01,
+       0.02,
+       0.05,
+       0.1,
+       0.2,
+       0.3,
+       0.4,
+       0.5
+      ]
+     }
+    },
+    "data_shift": {
+     "run": null,
+     "repo": {
+      "root": "data/human_shift_episodes",
+      "manifest": "data/human_shift_manifest.json",
+      "splits": "data/human_shift_splits.json"
+     }
+    },
+    "evaluation.prob_threshold_grid": {
+     "run": null,
+     "repo": [
+      0.1,
+      0.2,
+      0.3,
+      0.4,
+      0.5,
+      0.6,
+      0.7,
+      0.8,
+      0.9
+     ]
+    }
+   }
+  }
+ },
+ "norm_json_identical_across_runs": true,
+ "expected_hashes_checked": [
+  "P1/best.pt",
+  "P1/curves.json",
+  "P1/last.pt",
+  "P1/norm.json",
+  "P1_jitter/best.pt",
+  "P1_jitter/last.pt"
+ ],
+ "hash_mismatches": []
+}

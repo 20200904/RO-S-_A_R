@@ -1,0 +1,168 @@
+{
+ "model": "P1_buggy_loader",
+ "split": "val",
+ "checkpoint": {
+  "path": "runs/perception/P1_buggy_loader/best.pt",
+  "epoch": 20,
+  "sha256": "d21afbdcec45357be67c19df7d9c21fd609f5a4b60f0c4cd7bf0887e2e785a35",
+  "train_row": {
+   "epoch": 20,
+   "train_loss": 0.014490706784889153,
+   "batches": 578,
+   "epoch_s": 60.83518600463867,
+   "median_batch_compute_s": 0.09640552750011011,
+   "lr": 0.0,
+   "val_pooled_iou@0.5": 0.9671175194051388,
+   "val_bce": 0.004379724445442359
+  },
+  "params": 488001
+ },
+ "selection": "probability threshold = max val pooled IoU; present rule by val false-present rate",
+ "threshold_grid": [
+  0.1,
+  0.2,
+  0.3,
+  0.4,
+  0.5,
+  0.6,
+  0.7,
+  0.8,
+  0.9
+ ],
+ "pooled_iou_per_threshold": [
+  0.9649448825133495,
+  0.9663802574045646,
+  0.9669239237908719,
+  0.9672180281322997,
+  0.9671175194051388,
+  0.9671563993857545,
+  0.9669149066392441,
+  0.9664143988983733,
+  0.9649601364824016
+ ],
+ "prob_threshold": 0.4,
+ "present_px": 1,
+ "val_false_present_rate_at_rule": 0.0,
+ "metrics": {
+  "present_px": 1,
+  "overall": {
+   "frames": 6160,
+   "frames_with_human": 4893,
+   "pooled_iou": 0.9672180281322997,
+   "mean_iou_frames_with_human": 0.9516885802819395,
+   "present_precision": 1.0,
+   "present_recall": 0.9995912528101369,
+   "false_present_rate": 0.0,
+   "recall_slow": 1.0,
+   "recall_stop": 1.0,
+   "recall_slow_or_stop": 1.0,
+   "frames_slow_or_stop": 3397
+  },
+  "per_type": {
+   "H0": {
+    "frames": 770,
+    "frames_with_human": 0,
+    "pooled_iou": 0.0,
+    "mean_iou_frames_with_human": null,
+    "present_precision": null,
+    "present_recall": null,
+    "false_present_rate": 0.0,
+    "recall_slow": null,
+    "recall_stop": null,
+    "recall_slow_or_stop": null,
+    "frames_slow_or_stop": 0
+   },
+   "H1": {
+    "frames": 770,
+    "frames_with_human": 536,
+    "pooled_iou": 0.9685176396139852,
+    "mean_iou_frames_with_human": 0.9310711023879297,
+    "present_precision": 1.0,
+    "present_recall": 1.0,
+    "false_present_rate": 0.0,
+    "recall_slow": null,
+    "recall_stop": null,
+    "recall_slow_or_stop": null,
+    "frames_slow_or_stop": 0
+   },
+   "H2": {
+    "frames": 770,
+    "frames_with_human": 700,
+    "pooled_iou": 0.9711469186328967,
+    "mean_iou_frames_with_human": 0.957004310894875,
+    "present_precision": 1.0,
+    "present_recall": 0.9985714285714286,
+    "false_present_rate": 0.0,
+    "recall_slow": 1.0,
+    "recall_stop": null,
+    "recall_slow_or_stop": 1.0,
+    "frames_slow_or_stop": 580
+   },
+   "H3": {
+    "frames": 1232,
+    "frames_with_human": 1226,
+    "pooled_iou": 0.9692051658997548,
+    "mean_iou_frames_with_human": 0.9576344814976315,
+    "present_precision": 1.0,
+    "present_recall": 1.0,
+    "false_present_rate": 0.0,
+    "recall_slow": 1.0,
+    "recall_stop": 1.0,
+    "recall_slow_or_stop": 1.0,
+    "frames_slow_or_stop": 949
+   },
+   "H4": {
+    "frames": 924,
+    "frames_with_human": 904,
+    "pooled_iou": 0.9483954022988506,
+    "mean_iou_frames_with_human": 0.9214540189140327,
+    "present_precision": 1.0,
+    "present_recall": 1.0,
+    "false_present_rate": 0.0,
+    "recall_slow": 1.0,
+    "recall_stop": 1.0,
+    "recall_slow_or_stop": 1.0,
+    "frames_slow_or_stop": 644
+   },
+   "H5": {
+    "frames": 924,
+    "frames_with_human": 924,
+    "pooled_iou": 0.9720849496475441,
+    "mean_iou_frames_with_human": 0.9721583027639747,
+    "present_precision": 1.0,
+    "present_recall": 1.0,
+    "false_present_rate": null,
+    "recall_slow": 1.0,
+    "recall_stop": null,
+    "recall_slow_or_stop": 1.0,
+    "frames_slow_or_stop": 690
+   },
+   "H6": {
+    "frames": 770,
+    "frames_with_human": 603,
+    "pooled_iou": 0.9725860504333783,
+    "mean_iou_frames_with_human": 0.9657156146681465,
+    "present_precision": 1.0,
+    "present_recall": 0.9983416252072969,
+    "false_present_rate": 0.0,
+    "recall_slow": 1.0,
+    "recall_stop": 1.0,
+    "recall_slow_or_stop": 1.0,
+    "frames_slow_or_stop": 534
+   }
+  }
+ },
+ "timing_cpu": {
+  "median_ms_per_frame": 20.236517999933312,
+  "p90_ms_per_frame": 22.595773299951812,
+  "frames": 200,
+  "threads": 4,
+  "batch": 1,
+  "torch": "2.16.0+cpu"
+ },
+ "wall_s": 173.59033679962158,
+ "note": "first P1 run: loader workers did not reshuffle per epoch (see docs/M3_NOTES.md); superseded",
+ "chosen": {
+  "prob_threshold": 0.4
+ }
+}

@@ -1,0 +1,183 @@
+{
+ "model": "P1",
+ "split": "val",
+ "checkpoint": {
+  "path": "runs/perception/P1/best.pt",
+  "epoch": 20,
+  "sha256": "1407ec30dd1c5e922a24688d73a648323c1095b73477686893622d432b5dd5f8",
+  "train_row": {
+   "epoch": 20,
+   "train_loss": 0.016991298201020202,
+   "batches": 578,
+   "epoch_s": 61.14248609542847,
+   "median_batch_compute_s": 0.09639632400012488,
+   "lr": 0.0,
+   "val_pooled_iou@0.5": 0.9668717892049695,
+   "val_bce": 0.004069215946653415
+  },
+  "params": 488001
+ },
+ "selection": "setting = max val pooled IoU; present rule by val false-present rate",
+ "settings": [
+  {
+   "prob_threshold": 0.1,
+   "pooled_iou": 0.9625886415592589
+  },
+  {
+   "prob_threshold": 0.2,
+   "pooled_iou": 0.9649956748658428
+  },
+  {
+   "prob_threshold": 0.3,
+   "pooled_iou": 0.9660419922895482
+  },
+  {
+   "prob_threshold": 0.4,
+   "pooled_iou": 0.9666716221221612
+  },
+  {
+   "prob_threshold": 0.5,
+   "pooled_iou": 0.9668717892049695
+  },
+  {
+   "prob_threshold": 0.6,
+   "pooled_iou": 0.9669162631830481
+  },
+  {
+   "prob_threshold": 0.7,
+   "pooled_iou": 0.9667733343391187
+  },
+  {
+   "prob_threshold": 0.8,
+   "pooled_iou": 0.9661581128704025
+  },
+  {
+   "prob_threshold": 0.9,
+   "pooled_iou": 0.9648366345732423
+  }
+ ],
+ "chosen": {
+  "prob_threshold": 0.6
+ },
+ "prob_threshold": 0.6,
+ "present_px": 1,
+ "val_false_present_rate_at_rule": 0.0015785319652722968,
+ "metrics": {
+  "present_px": 1,
+  "overall": {
+   "frames": 6160,
+   "frames_with_human": 4893,
+   "pooled_iou": 0.9669162631830481,
+   "mean_iou_frames_with_human": 0.9513009270653574,
+   "present_precision": 0.9995912528101369,
+   "present_recall": 0.9995912528101369,
+   "false_present_rate": 0.0015785319652722968,
+   "recall_slow": 1.0,
+   "recall_stop": 1.0,
+   "recall_slow_or_stop": 1.0,
+   "frames_slow_or_stop": 3397
+  },
+  "per_type": {
+   "H0": {
+    "frames": 770,
+    "frames_with_human": 0,
+    "pooled_iou": 0.0,
+    "mean_iou_frames_with_human": null,
+    "present_precision": 0.0,
+    "present_recall": null,
+    "false_present_rate": 0.0025974025974025974,
+    "recall_slow": null,
+    "recall_stop": null,
+    "recall_slow_or_stop": null,
+    "frames_slow_or_stop": 0
+   },
+   "H1": {
+    "frames": 770,
+    "frames_with_human": 536,
+    "pooled_iou": 0.9666580808535332,
+    "mean_iou_frames_with_human": 0.9405987493766356,
+    "present_precision": 1.0,
+    "present_recall": 1.0,
+    "false_present_rate": 0.0,
+    "recall_slow": null,
+    "recall_stop": null,
+    "recall_slow_or_stop": null,
+    "frames_slow_or_stop": 0
+   },
+   "H2": {
+    "frames": 770,
+    "frames_with_human": 700,
+    "pooled_iou": 0.9759596041788157,
+    "mean_iou_frames_with_human": 0.9659119505936022,
+    "present_precision": 1.0,
+    "present_recall": 0.9985714285714286,
+    "false_present_rate": 0.0,
+    "recall_slow": 1.0,
+    "recall_stop": null,
+    "recall_slow_or_stop": 1.0,
+    "frames_slow_or_stop": 580
+   },
+   "H3": {
+    "frames": 1232,
+    "frames_with_human": 1226,
+    "pooled_iou": 0.9695877176500063,
+    "mean_iou_frames_with_human": 0.9570814770875703,
+    "present_precision": 1.0,
+    "present_recall": 1.0,
+    "false_present_rate": 0.0,
+    "recall_slow": 1.0,
+    "recall_stop": 1.0,
+    "recall_slow_or_stop": 1.0,
+    "frames_slow_or_stop": 949
+   },
+   "H4": {
+    "frames": 924,
+    "frames_with_human": 904,
+    "pooled_iou": 0.9410889627034102,
+    "mean_iou_frames_with_human": 0.9089641943988501,
+    "present_precision": 1.0,
+    "present_recall": 1.0,
+    "false_present_rate": 0.0,
+    "recall_slow": 1.0,
+    "recall_stop": 1.0,
+    "recall_slow_or_stop": 1.0,
+    "frames_slow_or_stop": 644
+   },
+   "H5": {
+    "frames": 924,
+    "frames_with_human": 924,
+    "pooled_iou": 0.971315763364631,
+    "mean_iou_frames_with_human": 0.9719824828363004,
+    "present_precision": 1.0,
+    "present_recall": 1.0,
+    "false_present_rate": null,
+    "recall_slow": 1.0,
+    "recall_stop": null,
+    "recall_slow_or_stop": 1.0,
+    "frames_slow_or_stop": 690
+   },
+   "H6": {
+    "frames": 770,
+    "frames_with_human": 603,
+    "pooled_iou": 0.9732962293725391,
+    "mean_iou_frames_with_human": 0.9638786140343824,
+    "present_precision": 1.0,
+    "present_recall": 0.9983416252072969,
+    "false_present_rate": 0.0,
+    "recall_slow": 1.0,
+    "recall_stop": 1.0,
+    "recall_slow_or_stop": 1.0,
+    "frames_slow_or_stop": 534
+   }
+  }
+ },
+ "timing_cpu": {
+  "median_ms_per_frame": 17.549131000009766,
+  "p90_ms_per_frame": 19.23185699999408,
+  "frames": 200,
+  "threads": 4,
+  "batch": 1,
+  "torch": "2.16.0+cpu"
+ },
+ "wall_s": 157.31060123443604
+}

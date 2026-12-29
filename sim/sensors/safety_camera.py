@@ -36,6 +36,8 @@ class SafetyCamera:
             self.opt.geomgroup[g] = 1
         self.human = np.zeros(model.ngeom, bool)
         self.human[np.asarray(human_geoms, int)] = True
+        self.model = model
+        self.dark = None          # test_shift_depth: {"albedo_lo", "albedo_hi", "p_max", "rng"}
 
     def render(self, data: mujoco.MjData) -> tuple[np.ndarray, np.ndarray, np.ndarray]:
         """Noise-free (rgb uint8, depth float32, human mask bool)."""
@@ -52,11 +54,25 @@ class SafetyCamera:
         is_geom = (types == int(mujoco.mjtObj.mjOBJ_GEOM)) & (ids >= 0)
         mask = np.zeros(ids.shape, bool)
         mask[is_geom] = self.human[ids[is_geom]]
+        self._ids = np.where(is_geom, ids, -1)
         return rgb, depth, mask
+
+    def albedo(self, ids: np.ndarray) -> np.ndarray:
+        """Base-colour luminance of the surface in each pixel (1 where no geom)."""
+        m = self.model
+        rgba = np.where((m.geom_matid >= 0)[:, None], m.mat_rgba[np.maximum(m.geom_matid, 0)], m.geom_rgba)
+        lum = rgba[:, :3] @ np.array([0.2126, 0.7152, 0.0722])
+        return np.where(ids >= 0, lum[np.maximum(ids, 0)], 1.0)
 
     def capture(self, data: mujoco.MjData, t: float, noise: DepthNoise) -> SafetyFrame:
         rgb, depth, mask = self.render(data)
-        return SafetyFrame(t, rgb, noise.apply(depth), mask)
+        d = noise.apply(depth)
+        if self.dark is not None:              # dark, absorbent surfaces return no depth
+            c = self.dark
+            a = self.albedo(self._ids)
+            p = c["p_max"] * np.clip((c["albedo_hi"] - a) / (c["albedo_hi"] - c["albedo_lo"]), 0.0, 1.0)
+            d[c["rng"].random(d.shape) < p] = 0.0
+        return SafetyFrame(t, rgb, d, mask)
 
     def close(self) -> None:
         self.r.close()
