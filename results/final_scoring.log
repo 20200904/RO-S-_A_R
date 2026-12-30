@@ -1,0 +1,135 @@
+start 2026-12-29 23:28:43, commit da34b62cfde1210b8e9bb41463c9184153f29d9b
+P0 test: scoring
+  10/80 episodes
+  20/80 episodes
+  30/80 episodes
+  40/80 episodes
+  50/80 episodes
+  60/80 episodes
+  70/80 episodes
+  80/80 episodes
+P0 test: written to perception_P0_final.json
+P0 test_hard: scoring
+  10/100 episodes
+  20/100 episodes
+  30/100 episodes
+  40/100 episodes
+  50/100 episodes
+  60/100 episodes
+  70/100 episodes
+  80/100 episodes
+  90/100 episodes
+  100/100 episodes
+P0 test_hard: written to perception_P0_final.json
+P0 test_shift_scene: scoring
+  10/70 episodes
+  20/70 episodes
+  30/70 episodes
+  40/70 episodes
+  50/70 episodes
+  60/70 episodes
+  70/70 episodes
+P0 test_shift_scene: written to perception_P0_final.json
+P0 test_shift_camera: scoring
+  10/70 episodes
+  20/70 episodes
+  30/70 episodes
+  40/70 episodes
+  50/70 episodes
+  60/70 episodes
+  70/70 episodes
+P0 test_shift_camera: written to perception_P0_final.json
+P0 test_shift_depth: scoring
+  10/70 episodes
+  20/70 episodes
+  30/70 episodes
+  40/70 episodes
+  50/70 episodes
+  60/70 episodes
+  70/70 episodes
+P0 test_shift_depth: written to perception_P0_final.json
+P1 test: scoring
+  20/80 episodes
+  40/80 episodes
+  60/80 episodes
+  80/80 episodes
+P1 test: written to perception_P1_final.json
+P1 test_hard: scoring
+  20/100 episodes
+  40/100 episodes
+  60/100 episodes
+  80/100 episodes
+  100/100 episodes
+P1 test_hard: written to perception_P1_final.json
+P1 test_shift_scene: scoring
+  20/70 episodes
+  40/70 episodes
+  60/70 episodes
+P1 test_shift_scene: written to perception_P1_final.json
+P1 test_shift_camera: scoring
+  20/70 episodes
+  40/70 episodes
+  60/70 episodes
+P1 test_shift_camera: written to perception_P1_final.json
+P1 test_shift_depth: scoring
+  20/70 episodes
+  40/70 episodes
+  60/70 episodes
+P1 test_shift_depth: written to perception_P1_final.json
+P1_jitter test: scoring
+  20/80 episodes
+  40/80 episodes
+  60/80 episodes
+  80/80 episodes
+P1_jitter test: written to perception_P1_jitter_final.json
+P1_jitter test_hard: scoring
+  20/100 episodes
+  40/100 episodes
+  60/100 episodes
+  80/100 episodes
+  100/100 episodes
+P1_jitter test_hard: written to perception_P1_jitter_final.json
+P1_jitter test_shift_scene: scoring
+  20/70 episodes
+  40/70 episodes
+  60/70 episodes
+P1_jitter test_shift_scene: written to perception_P1_jitter_final.json
+P1_jitter test_shift_camera: scoring
+  20/70 episodes
+  40/70 episodes
+  60/70 episodes
+P1_jitter test_shift_camera: written to perception_P1_jitter_final.json
+P1_jitter test_shift_depth: scoring
+  20/70 episodes
+  40/70 episodes
+  60/70 episodes
+P1_jitter test_shift_depth: written to perception_P1_jitter_final.json
+P3 test: scoring
+  20/80 episodes
+  40/80 episodes
+  60/80 episodes
+  80/80 episodes
+P3 test: written to perception_P3_final.json
+P3 test_hard: scoring
+  20/100 episodes
+  40/100 episodes
+  60/100 episodes
+  80/100 episodes
+  100/100 episodes
+P3 test_hard: written to perception_P3_final.json
+P3 test_shift_scene: scoring
+  20/70 episodes
+  40/70 episodes
+  60/70 episodes
+P3 test_shift_scene: written to perception_P3_final.json
+P3 test_shift_camera: scoring
+  20/70 episodes
+  40/70 episodes
+  60/70 episodes
+P3 test_shift_camera: written to perception_P3_final.json
+P3 test_shift_depth: scoring
+  20/70 episodes
+  40/70 episodes
+  60/70 episodes
+P3 test_shift_depth: written to perception_P3_final.json
+done 2026-12-30 01:06:53
