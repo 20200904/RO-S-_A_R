@@ -1,0 +1,750 @@
+{
+ "posthoc": true,
+ "note": "POST-HOC analysis of the final M3 test runs. No model, threshold or present rule was changed; the M3 test results remain those in results/perception_test_table.md.",
+ "git_commit": "169cc100d8f12ae06177040b31633aec42c8d218",
+ "tracked_files_modified": false,
+ "posthoc_scripts_sha256": {
+  "scripts/posthoc_common.py": "e717ab917e6e04d9530c3ab73a506e8a6bee297a2da0feb3d3698918a405953b",
+  "scripts/posthoc_dump_predictions.py": "501b0d5c2ecdf3204106e94fecfec5abe827006be7f8af276fb178d55b6ed093",
+  "scripts/posthoc_scene_labels.py": "4c0429600e045f589e9743a68785808becbd0422b64ced04ca90dd23cd8ddf38",
+  "scripts/posthoc_analysis.py": "afdfea2189b0b4c988bb4cbb9bfc4961f688559fa5dc893bbe31ca0d09034de7",
+  "scripts/run_posthoc.sh": "3c075e23d846c0968a1891562715fe296643ce1897a12ec7fe31316c946241f4"
+ },
+ "created": "2026-12-30 03:05:16",
+ "label": "POST-HOC item 4",
+ "hypotheses": [
+  {
+   "id": "H4a",
+   "statement": "P0 FPR = 1.0 in every episode with no-person frames",
+   "held": true,
+   "value": {
+    "episodes": 33,
+    "min_fpr": 1.0
+   }
+  },
+  {
+   "id": "H4b",
+   "statement": "rho(noise, FP area) >= 0.5 and > rho(dropout, FP area)",
+   "held": true,
+   "value": {
+    "noise": 0.9655748663101605,
+    "dropout": -0.03810160427807487
+   }
+  },
+  {
+   "id": "H4c",
+   "statement": "rho(darkest garment luminance, P0 person IoU) >= 0.3",
+   "held": false,
+   "value": -0.15698805223673248
+  }
+ ],
+ "results": {
+  "per_episode": [
+   {
+    "episode": "H0_depth_000",
+    "frames_no_person": 77.0,
+    "fpr": 1.0,
+    "fp_px_mean": 718.5454545454545,
+    "person_iou": null,
+    "noise_k": 0.0072440876,
+    "dropout_prob": 0.0448679102,
+    "lum_min": 0.2027690571
+   },
+   {
+    "episode": "H0_depth_001",
+    "frames_no_person": 77.0,
+    "fpr": 1.0,
+    "fp_px_mean": 2618.987012987013,
+    "person_iou": null,
+    "noise_k": 0.0099481443,
+    "dropout_prob": 0.09693127430000001,
+    "lum_min": 0.2421700171
+   },
+   {
+    "episode": "H0_depth_002",
+    "frames_no_person": 77.0,
+    "fpr": 1.0,
+    "fp_px_mean": 898.2597402597403,
+    "person_iou": null,
+    "noise_k": 0.007856002,
+    "dropout_prob": 0.031184710100000002,
+    "lum_min": 0.2314116138
+   },
+   {
+    "episode": "H0_depth_003",
+    "frames_no_person": 77.0,
+    "fpr": 1.0,
+    "fp_px_mean": 1659.6363636363637,
+    "person_iou": null,
+    "noise_k": 0.0088462168,
+    "dropout_prob": 0.046150896000000004,
+    "lum_min": 0.29877633070000004
+   },
+   {
+    "episode": "H0_depth_004",
+    "frames_no_person": 77.0,
+    "fpr": 1.0,
+    "fp_px_mean": 1710.3246753246754,
+    "person_iou": null,
+    "noise_k": 0.0091817834,
+    "dropout_prob": 0.0417966657,
+    "lum_min": 0.4175781658
+   },
+   {
+    "episode": "H0_depth_005",
+    "frames_no_person": 77.0,
+    "fpr": 1.0,
+    "fp_px_mean": 1164.3376623376623,
+    "person_iou": null,
+    "noise_k": 0.0075186715,
+    "dropout_prob": 0.0903156553,
+    "lum_min": 0.3135709722
+   },
+   {
+    "episode": "H0_depth_006",
+    "frames_no_person": 77.0,
+    "fpr": 1.0,
+    "fp_px_mean": 1490.7012987012988,
+    "person_iou": null,
+    "noise_k": 0.0082095022,
+    "dropout_prob": 0.0761750635,
+    "lum_min": 0.4513200838
+   },
+   {
+    "episode": "H0_depth_007",
+    "frames_no_person": 77.0,
+    "fpr": 1.0,
+    "fp_px_mean": 826.8961038961039,
+    "person_iou": null,
+    "noise_k": 0.0070313138,
+    "dropout_prob": 0.0863876286,
+    "lum_min": 0.14845378310000001
+   },
+   {
+    "episode": "H0_depth_008",
+    "frames_no_person": 77.0,
+    "fpr": 1.0,
+    "fp_px_mean": 1386.5974025974026,
+    "person_iou": null,
+    "noise_k": 0.0085166309,
+    "dropout_prob": 0.0477404567,
+    "lum_min": 0.4302527933
+   },
+   {
+    "episode": "H0_depth_009",
+    "frames_no_person": 77.0,
+    "fpr": 1.0,
+    "fp_px_mean": 341.3376623376623,
+    "person_iou": null,
+    "noise_k": 0.0061343039000000005,
+    "dropout_prob": 0.0727879584,
+    "lum_min": 0.21059884780000002
+   },
+   {
+    "episode": "H1_depth_000",
+    "frames_no_person": 19.0,
+    "fpr": 1.0,
+    "fp_px_mean": 2167.2631578947367,
+    "person_iou": 0.20547080549705338,
+    "noise_k": 0.0095706442,
+    "dropout_prob": 0.0741259571,
+    "lum_min": 0.5195032958
+   },
+   {
+    "episode": "H1_depth_001",
+    "frames_no_person": 9.0,
+    "fpr": 1.0,
+    "fp_px_mean": 1529.6666666666667,
+    "person_iou": 0.18515757774531144,
+    "noise_k": 0.0082244461,
+    "dropout_prob": 0.0769600978,
+    "lum_min": 0.304142401
+   },
+   {
+    "episode": "H1_depth_002",
+    "frames_no_person": 29.0,
+    "fpr": 1.0,
+    "fp_px_mean": 870.2758620689655,
+    "person_iou": 0.4201251501169332,
+    "noise_k": 0.0074573949,
+    "dropout_prob": 0.049883654400000005,
+    "lum_min": 0.20441920300000002
+   },
+   {
+    "episode": "H1_depth_003",
+    "frames_no_person": 44.0,
+    "fpr": 1.0,
+    "fp_px_mean": 1210.659090909091,
+    "person_iou": 0.3608338319110747,
+    "noise_k": 0.008333869800000001,
+    "dropout_prob": 0.0316645927,
+    "lum_min": 0.1998891114
+   },
+   {
+    "episode": "H1_depth_004",
+    "frames_no_person": 27.0,
+    "fpr": 1.0,
+    "fp_px_mean": 2088.259259259259,
+    "person_iou": 0.20940745722184861,
+    "noise_k": 0.0099994147,
+    "dropout_prob": 0.0431155785,
+    "lum_min": 0.22377149300000002
+   },
+   {
+    "episode": "H2_depth_000",
+    "frames_no_person": null,
+    "fpr": null,
+    "fp_px_mean": null,
+    "person_iou": 0.1649078099235497,
+    "noise_k": 0.0086524031,
+    "dropout_prob": 0.0400626524,
+    "lum_min": 0.6149918833
+   },
+   {
+    "episode": "H2_depth_001",
+    "frames_no_person": null,
+    "fpr": null,
+    "fp_px_mean": null,
+    "person_iou": 0.38508272542950117,
+    "noise_k": 0.0078488545,
+    "dropout_prob": 0.048224070300000005,
+    "lum_min": 0.21007079620000002
+   },
+   {
+    "episode": "H2_depth_002",
+    "frames_no_person": null,
+    "fpr": null,
+    "fp_px_mean": null,
+    "person_iou": 0.2766051080550098,
+    "noise_k": 0.0076153795,
+    "dropout_prob": 0.08676442870000001,
+    "lum_min": 0.331285198
+   },
+   {
+    "episode": "H2_depth_003",
+    "frames_no_person": 8.0,
+    "fpr": 1.0,
+    "fp_px_mean": 746.375,
+    "person_iou": 0.5347178860685037,
+    "noise_k": 0.0069176515,
+    "dropout_prob": 0.0725811943,
+    "lum_min": 0.1959038675
+   },
+   {
+    "episode": "H2_depth_004",
+    "frames_no_person": null,
+    "fpr": null,
+    "fp_px_mean": null,
+    "person_iou": 0.10521734949028659,
+    "noise_k": 0.0099596296,
+    "dropout_prob": 0.07965631370000001,
+    "lum_min": 0.2624192168
+   },
+   {
+    "episode": "H2_depth_005",
+    "frames_no_person": null,
+    "fpr": null,
+    "fp_px_mean": null,
+    "person_iou": 0.23513178871723492,
+    "noise_k": 0.008143119400000001,
+    "dropout_prob": 0.041921208200000004,
+    "lum_min": 0.0751751334
+   },
+   {
+    "episode": "H2_depth_006",
+    "frames_no_person": 16.0,
+    "fpr": 1.0,
+    "fp_px_mean": 2172.875,
+    "person_iou": 0.4886643061906327,
+    "noise_k": 0.0093320088,
+    "dropout_prob": 0.08999460420000001,
+    "lum_min": 0.2332892417
+   },
+   {
+    "episode": "H2_depth_007",
+    "frames_no_person": null,
+    "fpr": null,
+    "fp_px_mean": null,
+    "person_iou": 0.24585234835520062,
+    "noise_k": 0.0084124781,
+    "dropout_prob": 0.0752554643,
+    "lum_min": 0.5085088052
+   },
+   {
+    "episode": "H2_depth_008",
+    "frames_no_person": null,
+    "fpr": null,
+    "fp_px_mean": null,
+    "person_iou": 0.357564116437615,
+    "noise_k": 0.0067962118,
+    "dropout_prob": 0.0650753562,
+    "lum_min": 0.23918699040000002
+   },
+   {
+    "episode": "H2_depth_009",
+    "frames_no_person": 9.0,
+    "fpr": 1.0,
+    "fp_px_mean": 1627.888888888889,
+    "person_iou": 0.477811584174536,
+    "noise_k": 0.0083163749,
+    "dropout_prob": 0.0932368017,
+    "lum_min": 0.3754379198
+   },
+   {
+    "episode": "H3_depth_000",
+    "frames_no_person": null,
+    "fpr": null,
+    "fp_px_mean": null,
+    "person_iou": 0.4740870272862464,
+    "noise_k": 0.0086644671,
+    "dropout_prob": 0.0494667444,
+    "lum_min": 0.17463876250000002
+   },
+   {
+    "episode": "H3_depth_001",
+    "frames_no_person": null,
+    "fpr": null,
+    "fp_px_mean": null,
+    "person_iou": 0.2746279791118615,
+    "noise_k": 0.0082430911,
+    "dropout_prob": 0.06454131340000001,
+    "lum_min": 0.307704229
+   },
+   {
+    "episode": "H3_depth_002",
+    "frames_no_person": null,
+    "fpr": null,
+    "fp_px_mean": null,
+    "person_iou": 0.31704665648137265,
+    "noise_k": 0.0071055839,
+    "dropout_prob": 0.0817206562,
+    "lum_min": 0.1914810751
+   },
+   {
+    "episode": "H3_depth_003",
+    "frames_no_person": null,
+    "fpr": null,
+    "fp_px_mean": null,
+    "person_iou": 0.5350102310725159,
+    "noise_k": 0.0063367582000000006,
+    "dropout_prob": 0.044421719000000005,
+    "lum_min": 0.143980055
+   },
+   {
+    "episode": "H3_depth_004",
+    "frames_no_person": null,
+    "fpr": null,
+    "fp_px_mean": null,
+    "person_iou": 0.38701963210669493,
+    "noise_k": 0.0090263174,
+    "dropout_prob": 0.0425786118,
+    "lum_min": 0.22673570710000002
+   },
+   {
+    "episode": "H3_depth_005",
+    "frames_no_person": null,
+    "fpr": null,
+    "fp_px_mean": null,
+    "person_iou": 0.31824647077648843,
+    "noise_k": 0.0086121458,
+    "dropout_prob": 0.048642747800000004,
+    "lum_min": 0.2368416795
+   },
+   {
+    "episode": "H3_depth_006",
+    "frames_no_person": null,
+    "fpr": null,
+    "fp_px_mean": null,
+    "person_iou": 0.28795069159094855,
+    "noise_k": 0.0076045057,
+    "dropout_prob": 0.09824022310000001,
+    "lum_min": 0.1531789979
+   },
+   {
+    "episode": "H3_depth_007",
+    "frames_no_person": null,
+    "fpr": null,
+    "fp_px_mean": null,
+    "person_iou": 0.2764433767198339,
+    "noise_k": 0.0099213518,
+    "dropout_prob": 0.040591300500000004,
+    "lum_min": 0.2569951504
+   },
+   {
+    "episode": "H3_depth_008",
+    "frames_no_person": 9.0,
+    "fpr": 1.0,
+    "fp_px_mean": 1327.7777777777778,
+    "person_iou": 0.4751071721299392,
+    "noise_k": 0.0085685658,
+    "dropout_prob": 0.0351811329,
+    "lum_min": 0.1616368689
+   },
+   {
+    "episode": "H3_depth_009",
+    "frames_no_person": 13.0,
+    "fpr": 1.0,
+    "fp_px_mean": 665.7692307692307,
+    "person_iou": 0.5526016252115645,
+    "noise_k": 0.0068080036,
+    "dropout_prob": 0.08077948780000001,
+    "lum_min": 0.22046583720000001
+   },
+   {
+    "episode": "H3_depth_010",
+    "frames_no_person": 12.0,
+    "fpr": 1.0,
+    "fp_px_mean": 1810.3333333333333,
+    "person_iou": 0.29863130360727536,
+    "noise_k": 0.0089984131,
+    "dropout_prob": 0.060145833,
+    "lum_min": 0.3686234816
+   },
+   {
+    "episode": "H3_depth_011",
+    "frames_no_person": 6.0,
+    "fpr": 1.0,
+    "fp_px_mean": 392.1666666666667,
+    "person_iou": 0.7265826192292162,
+    "noise_k": 0.0061679875,
+    "dropout_prob": 0.0877097248,
+    "lum_min": 0.366990238
+   },
+   {
+    "episode": "H3_depth_012",
+    "frames_no_person": null,
+    "fpr": null,
+    "fp_px_mean": null,
+    "person_iou": 0.3457422501108345,
+    "noise_k": 0.0080288996,
+    "dropout_prob": 0.0524848185,
+    "lum_min": 0.3252079721
+   },
+   {
+    "episode": "H3_depth_013",
+    "frames_no_person": null,
+    "fpr": null,
+    "fp_px_mean": null,
+    "person_iou": 0.19167963240319322,
+    "noise_k": 0.0093071717,
+    "dropout_prob": 0.0855332741,
+    "lum_min": 0.18803762940000002
+   },
+   {
+    "episode": "H3_depth_014",
+    "frames_no_person": null,
+    "fpr": null,
+    "fp_px_mean": null,
+    "person_iou": 0.33152055068026887,
+    "noise_k": 0.0075355786000000004,
+    "dropout_prob": 0.048012250400000005,
+    "lum_min": 0.12163531470000001
+   },
+   {
+    "episode": "H4_depth_000",
+    "frames_no_person": 16.0,
+    "fpr": 1.0,
+    "fp_px_mean": 1174.9375,
+    "person_iou": 0.46098554127998437,
+    "noise_k": 0.0078194566,
+    "dropout_prob": 0.0681319019,
+    "lum_min": 0.2849466683
+   },
+   {
+    "episode": "H4_depth_001",
+    "frames_no_person": null,
+    "fpr": null,
+    "fp_px_mean": null,
+    "person_iou": 0.3649838380401497,
+    "noise_k": 0.0069856752,
+    "dropout_prob": 0.07007785400000001,
+    "lum_min": 0.3699477935
+   },
+   {
+    "episode": "H4_depth_002",
+    "frames_no_person": null,
+    "fpr": null,
+    "fp_px_mean": null,
+    "person_iou": 0.17636469017844597,
+    "noise_k": 0.007791691000000001,
+    "dropout_prob": 0.0760626788,
+    "lum_min": 0.2914637424
+   },
+   {
+    "episode": "H4_depth_003",
+    "frames_no_person": null,
+    "fpr": null,
+    "fp_px_mean": null,
+    "person_iou": 0.46132559621641567,
+    "noise_k": 0.0071116174,
+    "dropout_prob": 0.07157466230000001,
+    "lum_min": 0.4733185995
+   },
+   {
+    "episode": "H4_depth_004",
+    "frames_no_person": 15.0,
+    "fpr": 1.0,
+    "fp_px_mean": 1681.0,
+    "person_iou": 0.269968732234224,
+    "noise_k": 0.0091782557,
+    "dropout_prob": 0.0464215732,
+    "lum_min": 0.1857424386
+   },
+   {
+    "episode": "H4_depth_005",
+    "frames_no_person": null,
+    "fpr": null,
+    "fp_px_mean": null,
+    "person_iou": 0.29112196523488004,
+    "noise_k": 0.0078627766,
+    "dropout_prob": 0.0397317074,
+    "lum_min": 0.2716858936
+   },
+   {
+    "episode": "H4_depth_006",
+    "frames_no_person": null,
+    "fpr": null,
+    "fp_px_mean": null,
+    "person_iou": 0.5051329240023236,
+    "noise_k": 0.0076701257000000005,
+    "dropout_prob": 0.0900215884,
+    "lum_min": 0.16526890400000002
+   },
+   {
+    "episode": "H4_depth_007",
+    "frames_no_person": null,
+    "fpr": null,
+    "fp_px_mean": null,
+    "person_iou": 0.34797343557442145,
+    "noise_k": 0.0075786413,
+    "dropout_prob": 0.0956165363,
+    "lum_min": 0.1100652554
+   },
+   {
+    "episode": "H4_depth_008",
+    "frames_no_person": null,
+    "fpr": null,
+    "fp_px_mean": null,
+    "person_iou": 0.45,
+    "noise_k": 0.006172810700000001,
+    "dropout_prob": 0.0818044154,
+    "lum_min": 0.0747289131
+   },
+   {
+    "episode": "H4_depth_009",
+    "frames_no_person": null,
+    "fpr": null,
+    "fp_px_mean": null,
+    "person_iou": 0.44395226902910867,
+    "noise_k": 0.0065842068,
+    "dropout_prob": 0.0470342786,
+    "lum_min": 0.232690889
+   },
+   {
+    "episode": "H5_depth_000",
+    "frames_no_person": null,
+    "fpr": null,
+    "fp_px_mean": null,
+    "person_iou": 0.19631376547273185,
+    "noise_k": 0.009438687000000001,
+    "dropout_prob": 0.061944695200000004,
+    "lum_min": 0.4750500628
+   },
+   {
+    "episode": "H5_depth_001",
+    "frames_no_person": null,
+    "fpr": null,
+    "fp_px_mean": null,
+    "person_iou": 0.21540295149583524,
+    "noise_k": 0.0083792992,
+    "dropout_prob": 0.0685653402,
+    "lum_min": 0.4178270166
+   },
+   {
+    "episode": "H5_depth_002",
+    "frames_no_person": null,
+    "fpr": null,
+    "fp_px_mean": null,
+    "person_iou": 0.21478115563894346,
+    "noise_k": 0.008786372800000001,
+    "dropout_prob": 0.0623795839,
+    "lum_min": 0.47696720140000004
+   },
+   {
+    "episode": "H5_depth_003",
+    "frames_no_person": null,
+    "fpr": null,
+    "fp_px_mean": null,
+    "person_iou": 0.23343958602006634,
+    "noise_k": 0.0080282437,
+    "dropout_prob": 0.0574053484,
+    "lum_min": 0.44407680120000004
+   },
+   {
+    "episode": "H5_depth_004",
+    "frames_no_person": null,
+    "fpr": null,
+    "fp_px_mean": null,
+    "person_iou": 0.23424629844863307,
+    "noise_k": 0.0086641463,
+    "dropout_prob": 0.0473414214,
+    "lum_min": 0.219439026
+   },
+   {
+    "episode": "H5_depth_005",
+    "frames_no_person": null,
+    "fpr": null,
+    "fp_px_mean": null,
+    "person_iou": 0.5260117668033517,
+    "noise_k": 0.0064571109,
+    "dropout_prob": 0.031717912200000004,
+    "lum_min": 0.4201540334
+   },
+   {
+    "episode": "H5_depth_006",
+    "frames_no_person": null,
+    "fpr": null,
+    "fp_px_mean": null,
+    "person_iou": 0.33076932760943184,
+    "noise_k": 0.00658946,
+    "dropout_prob": 0.099327075,
+    "lum_min": 0.1740602622
+   },
+   {
+    "episode": "H5_depth_007",
+    "frames_no_person": null,
+    "fpr": null,
+    "fp_px_mean": null,
+    "person_iou": 0.215117937347634,
+    "noise_k": 0.009398852000000001,
+    "dropout_prob": 0.0418068362,
+    "lum_min": 0.6531506675000001
+   },
+   {
+    "episode": "H5_depth_008",
+    "frames_no_person": null,
+    "fpr": null,
+    "fp_px_mean": null,
+    "person_iou": 0.20227153613110227,
+    "noise_k": 0.0090442761,
+    "dropout_prob": 0.0405376956,
+    "lum_min": 0.2488489367
+   },
+   {
+    "episode": "H5_depth_009",
+    "frames_no_person": null,
+    "fpr": null,
+    "fp_px_mean": null,
+    "person_iou": 0.3566779374471682,
+    "noise_k": 0.007225651400000001,
+    "dropout_prob": 0.082680709,
+    "lum_min": 0.4371633099
+   },
+   {
+    "episode": "H6_depth_000",
+    "frames_no_person": 14.0,
+    "fpr": 1.0,
+    "fp_px_mean": 1545.4285714285713,
+    "person_iou": 0.3052404491813584,
+    "noise_k": 0.0081445556,
+    "dropout_prob": 0.0895495865,
+    "lum_min": 0.1605147639
+   },
+   {
+    "episode": "H6_depth_001",
+    "frames_no_person": 9.0,
+    "fpr": 1.0,
+    "fp_px_mean": 489.0,
+    "person_iou": 0.6423889439290682,
+    "noise_k": 0.0063444759,
+    "dropout_prob": 0.0939797931,
+    "lum_min": 0.2955599687
+   },
+   {
+    "episode": "H6_depth_002",
+    "frames_no_person": 14.0,
+    "fpr": 1.0,
+    "fp_px_mean": 967.8571428571429,
+    "person_iou": 0.6106518303752171,
+    "noise_k": 0.0072608361,
+    "dropout_prob": 0.0896507977,
+    "lum_min": 0.337333934
+   },
+   {
+    "episode": "H6_depth_003",
+    "frames_no_person": 13.0,
+    "fpr": 1.0,
+    "fp_px_mean": 857.3846153846154,
+    "person_iou": 0.4806207397211197,
+    "noise_k": 0.0071124579,
+    "dropout_prob": 0.07352802800000001,
+    "lum_min": 0.1386080683
+   },
+   {
+    "episode": "H6_depth_004",
+    "frames_no_person": 24.0,
+    "fpr": 1.0,
+    "fp_px_mean": 1340.2083333333333,
+    "person_iou": 0.2704104352989201,
+    "noise_k": 0.008172131000000001,
+    "dropout_prob": 0.0581540999,
+    "lum_min": 0.0895062232
+   },
+   {
+    "episode": "H6_depth_005",
+    "frames_no_person": 20.0,
+    "fpr": 1.0,
+    "fp_px_mean": 2016.55,
+    "person_iou": 0.42685094516348776,
+    "noise_k": 0.0098621744,
+    "dropout_prob": 0.0378356746,
+    "lum_min": 0.16013917530000002
+   },
+   {
+    "episode": "H6_depth_006",
+    "frames_no_person": 20.0,
+    "fpr": 1.0,
+    "fp_px_mean": 1803.8,
+    "person_iou": 0.3026157620577422,
+    "noise_k": 0.0086803656,
+    "dropout_prob": 0.0777760029,
+    "lum_min": 0.25183432780000004
+   },
+   {
+    "episode": "H6_depth_007",
+    "frames_no_person": null,
+    "fpr": null,
+    "fp_px_mean": null,
+    "person_iou": 0.1315431281372217,
+    "noise_k": 0.0086358682,
+    "dropout_prob": 0.0981431994,
+    "lum_min": 0.1515225472
+   },
+   {
+    "episode": "H6_depth_008",
+    "frames_no_person": 22.0,
+    "fpr": 1.0,
+    "fp_px_mean": 881.6818181818181,
+    "person_iou": 0.4583194767764106,
+    "noise_k": 0.0073286909,
+    "dropout_prob": 0.059510377600000004,
+    "lum_min": 0.33901806970000004
+   },
+   {
+    "episode": "H6_depth_009",
+    "frames_no_person": 16.0,
+    "fpr": 1.0,
+    "fp_px_mean": 277.125,
+    "person_iou": 0.680647363126886,
+    "noise_k": 0.0060130577,
+    "dropout_prob": 0.057636565300000005,
+    "lum_min": 0.4280381395
+   }
+  ],
+  "rho_noise_fp": 0.9655748663101605,
+  "rho_dropout_fp": -0.03810160427807487,
+  "rho_lum_person_iou": -0.15698805223673248,
+  "rho_noise_fpr": null,
+  "rho_dropout_fpr": null
+ }
+}

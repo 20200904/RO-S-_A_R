@@ -1,0 +1,131 @@
+{
+ "posthoc": true,
+ "note": "POST-HOC analysis of the final M3 test runs. No model, threshold or present rule was changed; the M3 test results remain those in results/perception_test_table.md.",
+ "git_commit": "169cc100d8f12ae06177040b31633aec42c8d218",
+ "tracked_files_modified": false,
+ "posthoc_scripts_sha256": {
+  "scripts/posthoc_common.py": "e717ab917e6e04d9530c3ab73a506e8a6bee297a2da0feb3d3698918a405953b",
+  "scripts/posthoc_dump_predictions.py": "501b0d5c2ecdf3204106e94fecfec5abe827006be7f8af276fb178d55b6ed093",
+  "scripts/posthoc_scene_labels.py": "4c0429600e045f589e9743a68785808becbd0422b64ced04ca90dd23cd8ddf38",
+  "scripts/posthoc_analysis.py": "afdfea2189b0b4c988bb4cbb9bfc4961f688559fa5dc893bbe31ca0d09034de7",
+  "scripts/run_posthoc.sh": "3c075e23d846c0968a1891562715fe296643ce1897a12ec7fe31316c946241f4"
+ },
+ "created": "2026-12-30 03:05:16",
+ "label": "POST-HOC item 9",
+ "hypotheses": [
+  {
+   "id": "H9a",
+   "statement": ">= 80% of P3's FP pixels (all splits) on the robot",
+   "held": false,
+   "value": 0.05279684884443234
+  },
+  {
+   "id": "H9b",
+   "statement": "P3 miss rate (test) at the image border >= 2x away from it",
+   "held": true,
+   "value": {
+    "border": 0.6052631578947368,
+    "not_border": 0.12209143169997262
+   }
+  },
+  {
+   "id": "H9c",
+   "statement": "P3 miss rate (test) lowest visible-pixel quartile >= 3x highest quartile",
+   "held": true,
+   "value": {
+    "Q1": 0.3767872161480236,
+    "Q4": 0.0992430613961312
+   }
+  }
+ ],
+ "results": {
+  "fp_class_shares_all_splits": {
+   "none": 0.34916887511384015,
+   "robot": 0.05279684884443234,
+   "obstacle": 0.251916168006221,
+   "box": 0.00731809271648373,
+   "floor": 0.33643960018075,
+   "other": 0.0023604151382727403,
+   "fp_pixels": 11045091
+  },
+  "fp_class_shares_per_split": {
+   "test": {
+    "none": 0.3233535280943209,
+    "robot": 0.05803725946612908,
+    "obstacle": 0.2607968872061389,
+    "box": 0.0,
+    "floor": 0.35462546336540013,
+    "other": 0.0031868618680109878,
+    "fp_pixels": 2270886
+   },
+   "test_hard": {
+    "none": 0.4190925636150014,
+    "robot": 0.04356203249021342,
+    "obstacle": 0.2540692512577686,
+    "box": 0.0,
+    "floor": 0.2820254725825059,
+    "other": 0.0012506800545106886,
+    "fp_pixels": 2257172
+   },
+   "test_shift_scene": {
+    "none": 0.32698130070004444,
+    "robot": 0.048825568689608086,
+    "obstacle": 0.22005641867494163,
+    "box": 0.03466300605698818,
+    "floor": 0.3670790427522844,
+    "other": 0.0023946631261332193,
+    "fp_pixels": 2331852
+   },
+   "test_shift_camera": {
+    "none": 0.3060004004215685,
+    "robot": 0.0619522656371231,
+    "obstacle": 0.2754293395442733,
+    "box": 0.0,
+    "floor": 0.3537049030103576,
+    "other": 0.0029130913866775143,
+    "fp_pixels": 2042847
+   },
+   "test_shift_depth": {
+    "none": 0.3681755505910843,
+    "robot": 0.052564165998392406,
+    "obstacle": 0.252490974796647,
+    "box": 0.0,
+    "floor": 0.32467999854364443,
+    "other": 0.0020893100702318126,
+    "fp_pixels": 2142334
+   }
+  },
+  "test_miss_rate_by_border": {
+   "False": 0.12209143169997262,
+   "True": 0.6052631578947368
+  },
+  "test_miss_rate_by_visible_px_quartile": {
+   "Q1": 0.3767872161480236,
+   "Q2": 0.31118587047939444,
+   "Q3": 0.14898989898989898,
+   "Q4": 0.0992430613961312
+  },
+  "test_visible_px_quartile_edges": [
+   1.0,
+   425.0,
+   617.0,
+   874.5,
+   3301.0
+  ],
+  "test_miss_rate_by_htype": {
+   "H1": 0.8040201005025126,
+   "H2": 0.13592233009708737,
+   "H3": 0.19471947194719472,
+   "H4": 0.250280583613917,
+   "H5": 0.17316017316017315,
+   "H6": 0.12479474548440066
+  },
+  "test_miss_rate_by_zone": {
+   "0": 0.5472636815920398,
+   "1": 0.0455026455026455,
+   "2": 0.17626886145404663
+  },
+  "test_rho_lum_miss": 0.10242036124706219,
+  "test_rho_gt_sep_miss": 0.3546703231025132
+ }
+}

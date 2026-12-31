@@ -1,0 +1,298 @@
+{
+ "posthoc": true,
+ "note": "POST-HOC analysis of the final M3 test runs. No model, threshold or present rule was changed; the M3 test results remain those in results/perception_test_table.md.",
+ "git_commit": "169cc100d8f12ae06177040b31633aec42c8d218",
+ "tracked_files_modified": false,
+ "posthoc_scripts_sha256": {
+  "scripts/posthoc_common.py": "e717ab917e6e04d9530c3ab73a506e8a6bee297a2da0feb3d3698918a405953b",
+  "scripts/posthoc_dump_predictions.py": "501b0d5c2ecdf3204106e94fecfec5abe827006be7f8af276fb178d55b6ed093",
+  "scripts/posthoc_scene_labels.py": "4c0429600e045f589e9743a68785808becbd0422b64ced04ca90dd23cd8ddf38",
+  "scripts/posthoc_analysis.py": "afdfea2189b0b4c988bb4cbb9bfc4961f688559fa5dc893bbe31ca0d09034de7",
+  "scripts/run_posthoc.sh": "3c075e23d846c0968a1891562715fe296643ce1897a12ec7fe31316c946241f4"
+ },
+ "created": "2026-12-30 03:05:16",
+ "label": "POST-HOC hypothesis checks",
+ "hypotheses": [
+  {
+   "id": "H1a",
+   "statement": ">= 80% of FP pixels (no-person frames) on the boxes for P0, P1, P1_jitter",
+   "held": true,
+   "value": {
+    "P0": 0.9995547592672406,
+    "P1": 0.9851482768567229,
+    "P1_jitter": 0.9759857240562845,
+    "P3": 0.10127534705240586
+   }
+  },
+  {
+   "id": "H1b",
+   "statement": "per-episode FPR >= 0.9 in >= 90% of episodes with no-person frames (P0, P1, P1_jitter)",
+   "held": true,
+   "value": {
+    "P0": 0.972972972972973,
+    "P1": 0.9459459459459459,
+    "P1_jitter": 0.9459459459459459
+   }
+  },
+  {
+   "id": "H1c",
+   "statement": "P3 has < 1% of FP pixels on the boxes",
+   "held": false,
+   "value": 0.10127534705240586
+  },
+  {
+   "id": "H2a",
+   "statement": "at 100 px (either rule) P0's FPR stays > 0.5 on all three shift splits",
+   "held": false,
+   "value": {
+    "test_shift_scene": {
+     "total_px": 0.8633646456020495,
+     "largest_cc": 0.8420153714773698
+    },
+    "test_shift_camera": {
+     "total_px": 1.0,
+     "largest_cc": 1.0
+    },
+    "test_shift_depth": {
+     "total_px": 1.0,
+     "largest_cc": 0.14471403812824957
+    }
+   }
+  },
+  {
+   "id": "H2b",
+   "statement": "on test_hard a 50 px largest-component rule removes >= 80% of P1's false-present frames",
+   "held": true,
+   "value": {
+    "baseline_frames": 180,
+    "remaining_frames": 0
+   }
+  },
+  {
+   "id": "H2c",
+   "statement": "largest-component rule strictly lower FPR than total-pixel rule at 10-100 px on >= 1 split, for P0 and for P1",
+   "held": true,
+   "value": {
+    "P0": [
+     "test_shift_scene@100",
+     "test_shift_depth@50",
+     "test_shift_depth@100"
+    ],
+    "P1": [
+     "test_shift_scene@10",
+     "test_shift_scene@50"
+    ]
+   }
+  },
+  {
+   "id": "H3a",
+   "statement": "Spearman rho(bump angle, mean FP area) >= 0.5",
+   "held": false,
+   "value": -0.10118099903770449
+  },
+  {
+   "id": "H3b",
+   "statement": "rho with translation < rho with angle",
+   "held": false,
+   "value": {
+    "angle": -0.10118099903770449,
+    "translation": 0.0829498731519552
+   }
+  },
+  {
+   "id": "H3c",
+   "statement": "> 50% of FP pixels within 3 px of a background depth edge",
+   "held": false,
+   "value": 0.3229376267182552
+  },
+  {
+   "id": "H4a",
+   "statement": "P0 FPR = 1.0 in every episode with no-person frames",
+   "held": true,
+   "value": {
+    "episodes": 33,
+    "min_fpr": 1.0
+   }
+  },
+  {
+   "id": "H4b",
+   "statement": "rho(noise, FP area) >= 0.5 and > rho(dropout, FP area)",
+   "held": true,
+   "value": {
+    "noise": 0.9655748663101605,
+    "dropout": -0.03810160427807487
+   }
+  },
+  {
+   "id": "H4c",
+   "statement": "rho(darkest garment luminance, P0 person IoU) >= 0.3",
+   "held": false,
+   "value": -0.15698805223673248
+  },
+  {
+   "id": "H5a-i",
+   "statement": "P0's missed stop frames on test_hard come from <= 3 episodes",
+   "held": true,
+   "value": 1
+  },
+  {
+   "id": "H5a-ii",
+   "statement": "median near-robot share in missed frames >= 0.5 and higher than in detected stop frames",
+   "held": false,
+   "value": {
+    "missed": 0.0,
+    "detected": 0.022099447513812154
+   }
+  },
+  {
+   "id": "H5b-i",
+   "statement": ">= 50% of P1's FP pixels in these frames on the robot",
+   "held": false,
+   "value": 0.014705882352941176
+  },
+  {
+   "id": "H5b-ii",
+   "statement": ">= 70% of the frames from episodes below the median test_hard light",
+   "held": false,
+   "value": 0.40555555555555556
+  },
+  {
+   "id": "H6a",
+   "statement": "no missed slow-or-stop run > 5 frames on test (P0, P1, P1_jitter)",
+   "held": true,
+   "value": {
+    "P0": 0,
+    "P1": 0,
+    "P1_jitter": 0
+   }
+  },
+  {
+   "id": "H6b",
+   "statement": "P0's longest false-present run >= 20 frames on every shift split",
+   "held": true,
+   "value": {
+    "test_shift_scene": 77,
+    "test_shift_camera": 77,
+    "test_shift_depth": 77
+   }
+  },
+  {
+   "id": "H6c",
+   "statement": "P3's longest missed slow-or-stop run >= 10 frames on every split",
+   "held": true,
+   "value": {
+    "test": 63,
+    "test_hard": 59,
+    "test_shift_scene": 63,
+    "test_shift_camera": 45,
+    "test_shift_depth": 62
+   }
+  },
+  {
+   "id": "H7a",
+   "statement": "GT-mask + full geometry: median error on test in [0, +0.05] m",
+   "held": true,
+   "value": 0.03704070587473468
+  },
+  {
+   "id": "H7b",
+   "statement": "P0 and P1 on test: zone accuracy >= 0.90 and the most common true-stop error is 'slow'",
+   "held": false,
+   "value": {
+    "P0": {
+     "zone_accuracy": 0.8883116883116883,
+     "true_stop_estimated_as": {
+      "safe": 2,
+      "slow": 519,
+      "stop": 937
+     }
+    },
+    "P1": {
+     "zone_accuracy": 0.8582792207792208,
+     "true_stop_estimated_as": {
+      "safe": 0,
+      "slow": 67,
+      "stop": 1391
+     }
+    }
+   }
+  },
+  {
+   "id": "H7c",
+   "statement": "visible-surface median error > full-geometry median error for every model on test",
+   "held": true,
+   "value": {
+    "P0": {
+     "visible": 0.043431741213382336,
+     "full": 0.03764960796414993
+    },
+    "P1": {
+     "visible": 0.00715154228200765,
+     "full": -0.0006729024871046096
+    },
+    "P1_jitter": {
+     "visible": -0.00022417531929130874,
+     "full": -0.012809092944772171
+    },
+    "P3": {
+     "visible": -0.4329625156387933,
+     "full": -0.4415709251364851
+    }
+   }
+  },
+  {
+   "id": "H8a",
+   "statement": "test: paired P1 - P1_jitter pooled-IoU interval above 0",
+   "held": true,
+   "value": {
+    "point": 0.00830723866785077,
+    "lo": 0.006130611577749601,
+    "hi": 0.010746609922838874
+   }
+  },
+  {
+   "id": "H8b",
+   "statement": "test_hard: paired P1 - P1_jitter FPR interval above 0",
+   "held": true,
+   "value": {
+    "point": 0.10812672176308541,
+    "lo": 0.06441765586844415,
+    "hi": 0.16573693319487706
+   }
+  },
+  {
+   "id": "H8c",
+   "statement": "test_shift_scene: paired FPR interval includes 0",
+   "held": true,
+   "value": {
+    "point": -0.005977796754910392,
+    "lo": -0.021374317874411235,
+    "hi": 0.0
+   }
+  },
+  {
+   "id": "H9a",
+   "statement": ">= 80% of P3's FP pixels (all splits) on the robot",
+   "held": false,
+   "value": 0.05279684884443234
+  },
+  {
+   "id": "H9b",
+   "statement": "P3 miss rate (test) at the image border >= 2x away from it",
+   "held": true,
+   "value": {
+    "border": 0.6052631578947368,
+    "not_border": 0.12209143169997262
+   }
+  },
+  {
+   "id": "H9c",
+   "statement": "P3 miss rate (test) lowest visible-pixel quartile >= 3x highest quartile",
+   "held": true,
+   "value": {
+    "Q1": 0.3767872161480236,
+    "Q4": 0.0992430613961312
+   }
+  }
+ ]
+}

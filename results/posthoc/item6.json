@@ -1,0 +1,424 @@
+{
+ "posthoc": true,
+ "note": "POST-HOC analysis of the final M3 test runs. No model, threshold or present rule was changed; the M3 test results remain those in results/perception_test_table.md.",
+ "git_commit": "169cc100d8f12ae06177040b31633aec42c8d218",
+ "tracked_files_modified": false,
+ "posthoc_scripts_sha256": {
+  "scripts/posthoc_common.py": "e717ab917e6e04d9530c3ab73a506e8a6bee297a2da0feb3d3698918a405953b",
+  "scripts/posthoc_dump_predictions.py": "501b0d5c2ecdf3204106e94fecfec5abe827006be7f8af276fb178d55b6ed093",
+  "scripts/posthoc_scene_labels.py": "4c0429600e045f589e9743a68785808becbd0422b64ced04ca90dd23cd8ddf38",
+  "scripts/posthoc_analysis.py": "afdfea2189b0b4c988bb4cbb9bfc4961f688559fa5dc893bbe31ca0d09034de7",
+  "scripts/run_posthoc.sh": "3c075e23d846c0968a1891562715fe296643ce1897a12ec7fe31316c946241f4"
+ },
+ "created": "2026-12-30 03:05:16",
+ "label": "POST-HOC item 6",
+ "hypotheses": [
+  {
+   "id": "H6a",
+   "statement": "no missed slow-or-stop run > 5 frames on test (P0, P1, P1_jitter)",
+   "held": true,
+   "value": {
+    "P0": 0,
+    "P1": 0,
+    "P1_jitter": 0
+   }
+  },
+  {
+   "id": "H6b",
+   "statement": "P0's longest false-present run >= 20 frames on every shift split",
+   "held": true,
+   "value": {
+    "test_shift_scene": 77,
+    "test_shift_camera": 77,
+    "test_shift_depth": 77
+   }
+  },
+  {
+   "id": "H6c",
+   "statement": "P3's longest missed slow-or-stop run >= 10 frames on every split",
+   "held": true,
+   "value": {
+    "test": 63,
+    "test_hard": 59,
+    "test_shift_scene": 63,
+    "test_shift_camera": 45,
+    "test_shift_depth": 62
+   }
+  }
+ ],
+ "results": {
+  "P0": {
+   "test": {
+    "longest_missed_slow_or_stop_frames": 0,
+    "longest_missed_s": 0.0,
+    "longest_false_present_frames": 0,
+    "longest_false_present_s": 0.0,
+    "missed_run_lengths_hist": {},
+    "false_present_run_lengths_hist": {}
+   },
+   "test_hard": {
+    "longest_missed_slow_or_stop_frames": 27,
+    "longest_missed_s": 2.7,
+    "longest_false_present_frames": 0,
+    "longest_false_present_s": 0.0,
+    "missed_run_lengths_hist": {
+     "17": 1,
+     "27": 1
+    },
+    "false_present_run_lengths_hist": {}
+   },
+   "test_shift_camera": {
+    "longest_missed_slow_or_stop_frames": 0,
+    "longest_missed_s": 0.0,
+    "longest_false_present_frames": 77,
+    "longest_false_present_s": 7.7,
+    "missed_run_lengths_hist": {},
+    "false_present_run_lengths_hist": {
+     "7": 1,
+     "8": 4,
+     "9": 1,
+     "10": 1,
+     "11": 2,
+     "12": 2,
+     "14": 1,
+     "16": 1,
+     "17": 1,
+     "19": 1,
+     "21": 2,
+     "22": 1,
+     "23": 3,
+     "28": 1,
+     "32": 1,
+     "40": 1,
+     "47": 1,
+     "77": 10
+    }
+   },
+   "test_shift_depth": {
+    "longest_missed_slow_or_stop_frames": 0,
+    "longest_missed_s": 0.0,
+    "longest_false_present_frames": 77,
+    "longest_false_present_s": 7.7,
+    "missed_run_lengths_hist": {},
+    "false_present_run_lengths_hist": {
+     "6": 1,
+     "8": 1,
+     "9": 4,
+     "12": 1,
+     "13": 2,
+     "14": 2,
+     "15": 1,
+     "16": 3,
+     "19": 1,
+     "20": 2,
+     "22": 1,
+     "24": 1,
+     "27": 1,
+     "29": 1,
+     "44": 1,
+     "77": 10
+    }
+   },
+   "test_shift_scene": {
+    "longest_missed_slow_or_stop_frames": 0,
+    "longest_missed_s": 0.0,
+    "longest_false_present_frames": 77,
+    "longest_false_present_s": 7.7,
+    "missed_run_lengths_hist": {},
+    "false_present_run_lengths_hist": {
+     "4": 3,
+     "6": 1,
+     "8": 2,
+     "9": 1,
+     "10": 3,
+     "12": 3,
+     "13": 3,
+     "16": 1,
+     "18": 1,
+     "19": 1,
+     "20": 2,
+     "21": 1,
+     "25": 1,
+     "27": 1,
+     "32": 1,
+     "45": 1,
+     "77": 10
+    }
+   }
+  },
+  "P1": {
+   "test": {
+    "longest_missed_slow_or_stop_frames": 0,
+    "longest_missed_s": 0.0,
+    "longest_false_present_frames": 2,
+    "longest_false_present_s": 0.2,
+    "missed_run_lengths_hist": {},
+    "false_present_run_lengths_hist": {
+     "1": 6,
+     "2": 1
+    }
+   },
+   "test_hard": {
+    "longest_missed_slow_or_stop_frames": 0,
+    "longest_missed_s": 0.0,
+    "longest_false_present_frames": 11,
+    "longest_false_present_s": 1.1,
+    "missed_run_lengths_hist": {},
+    "false_present_run_lengths_hist": {
+     "1": 25,
+     "2": 3,
+     "4": 4,
+     "5": 1,
+     "6": 2,
+     "7": 2,
+     "9": 2,
+     "10": 4,
+     "11": 4
+    }
+   },
+   "test_shift_camera": {
+    "longest_missed_slow_or_stop_frames": 0,
+    "longest_missed_s": 0.0,
+    "longest_false_present_frames": 1,
+    "longest_false_present_s": 0.1,
+    "missed_run_lengths_hist": {},
+    "false_present_run_lengths_hist": {
+     "1": 2
+    }
+   },
+   "test_shift_depth": {
+    "longest_missed_slow_or_stop_frames": 0,
+    "longest_missed_s": 0.0,
+    "longest_false_present_frames": 8,
+    "longest_false_present_s": 0.8,
+    "missed_run_lengths_hist": {},
+    "false_present_run_lengths_hist": {
+     "1": 1,
+     "8": 1
+    }
+   },
+   "test_shift_scene": {
+    "longest_missed_slow_or_stop_frames": 0,
+    "longest_missed_s": 0.0,
+    "longest_false_present_frames": 77,
+    "longest_false_present_s": 7.7,
+    "missed_run_lengths_hist": {},
+    "false_present_run_lengths_hist": {
+     "4": 3,
+     "6": 1,
+     "8": 2,
+     "9": 1,
+     "10": 3,
+     "12": 3,
+     "13": 2,
+     "16": 1,
+     "18": 1,
+     "19": 1,
+     "20": 2,
+     "21": 1,
+     "25": 1,
+     "27": 1,
+     "32": 1,
+     "45": 1,
+     "77": 10
+    }
+   }
+  },
+  "P1_jitter": {
+   "test": {
+    "longest_missed_slow_or_stop_frames": 0,
+    "longest_missed_s": 0.0,
+    "longest_false_present_frames": 1,
+    "longest_false_present_s": 0.1,
+    "missed_run_lengths_hist": {},
+    "false_present_run_lengths_hist": {
+     "1": 1
+    }
+   },
+   "test_hard": {
+    "longest_missed_slow_or_stop_frames": 0,
+    "longest_missed_s": 0.0,
+    "longest_false_present_frames": 4,
+    "longest_false_present_s": 0.4,
+    "missed_run_lengths_hist": {},
+    "false_present_run_lengths_hist": {
+     "1": 15,
+     "2": 2,
+     "4": 1
+    }
+   },
+   "test_shift_camera": {
+    "longest_missed_slow_or_stop_frames": 0,
+    "longest_missed_s": 0.0,
+    "longest_false_present_frames": 0,
+    "longest_false_present_s": 0.0,
+    "missed_run_lengths_hist": {},
+    "false_present_run_lengths_hist": {}
+   },
+   "test_shift_depth": {
+    "longest_missed_slow_or_stop_frames": 0,
+    "longest_missed_s": 0.0,
+    "longest_false_present_frames": 0,
+    "longest_false_present_s": 0.0,
+    "missed_run_lengths_hist": {},
+    "false_present_run_lengths_hist": {}
+   },
+   "test_shift_scene": {
+    "longest_missed_slow_or_stop_frames": 0,
+    "longest_missed_s": 0.0,
+    "longest_false_present_frames": 77,
+    "longest_false_present_s": 7.7,
+    "missed_run_lengths_hist": {},
+    "false_present_run_lengths_hist": {
+     "1": 1,
+     "4": 3,
+     "6": 2,
+     "8": 2,
+     "9": 1,
+     "10": 3,
+     "12": 3,
+     "13": 2,
+     "16": 1,
+     "18": 1,
+     "19": 1,
+     "20": 2,
+     "21": 1,
+     "25": 1,
+     "27": 1,
+     "32": 1,
+     "45": 1,
+     "77": 10
+    }
+   }
+  },
+  "P3": {
+   "test": {
+    "longest_missed_slow_or_stop_frames": 63,
+    "longest_missed_s": 6.3,
+    "longest_false_present_frames": 0,
+    "longest_false_present_s": 0.0,
+    "missed_run_lengths_hist": {
+     "1": 14,
+     "2": 2,
+     "3": 3,
+     "5": 1,
+     "8": 1,
+     "33": 1,
+     "35": 1,
+     "38": 1,
+     "40": 1,
+     "44": 1,
+     "50": 1,
+     "63": 1
+    },
+    "false_present_run_lengths_hist": {}
+   },
+   "test_hard": {
+    "longest_missed_slow_or_stop_frames": 59,
+    "longest_missed_s": 5.9,
+    "longest_false_present_frames": 0,
+    "longest_false_present_s": 0.0,
+    "missed_run_lengths_hist": {
+     "1": 18,
+     "2": 4,
+     "3": 5,
+     "4": 4,
+     "5": 1,
+     "6": 1,
+     "8": 1,
+     "10": 2,
+     "11": 2,
+     "12": 1,
+     "14": 2,
+     "15": 1,
+     "19": 1,
+     "20": 1,
+     "25": 1,
+     "33": 1,
+     "34": 1,
+     "39": 1,
+     "41": 1,
+     "46": 3,
+     "47": 4,
+     "49": 1,
+     "50": 1,
+     "51": 1,
+     "52": 2,
+     "53": 1,
+     "54": 3,
+     "57": 1,
+     "59": 2
+    },
+    "false_present_run_lengths_hist": {}
+   },
+   "test_shift_camera": {
+    "longest_missed_slow_or_stop_frames": 45,
+    "longest_missed_s": 4.5,
+    "longest_false_present_frames": 0,
+    "longest_false_present_s": 0.0,
+    "missed_run_lengths_hist": {
+     "1": 11,
+     "2": 3,
+     "3": 2,
+     "6": 1,
+     "7": 2,
+     "9": 1,
+     "19": 1,
+     "23": 2,
+     "39": 1,
+     "43": 1,
+     "44": 1,
+     "45": 1
+    },
+    "false_present_run_lengths_hist": {}
+   },
+   "test_shift_depth": {
+    "longest_missed_slow_or_stop_frames": 62,
+    "longest_missed_s": 6.2,
+    "longest_false_present_frames": 0,
+    "longest_false_present_s": 0.0,
+    "missed_run_lengths_hist": {
+     "1": 11,
+     "2": 8,
+     "3": 3,
+     "4": 2,
+     "6": 1,
+     "8": 1,
+     "13": 1,
+     "14": 1,
+     "19": 1,
+     "28": 1,
+     "36": 1,
+     "43": 1,
+     "46": 1,
+     "48": 1,
+     "50": 1,
+     "52": 1,
+     "57": 1,
+     "62": 1
+    },
+    "false_present_run_lengths_hist": {}
+   },
+   "test_shift_scene": {
+    "longest_missed_slow_or_stop_frames": 63,
+    "longest_missed_s": 6.3,
+    "longest_false_present_frames": 0,
+    "longest_false_present_s": 0.0,
+    "missed_run_lengths_hist": {
+     "1": 5,
+     "2": 2,
+     "3": 3,
+     "30": 1,
+     "35": 2,
+     "40": 1,
+     "46": 1,
+     "48": 1,
+     "50": 3,
+     "52": 1,
+     "63": 1
+    },
+    "false_present_run_lengths_hist": {}
+   }
+  }
+ }
+}

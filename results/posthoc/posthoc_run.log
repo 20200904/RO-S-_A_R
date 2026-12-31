@@ -1,0 +1,250 @@
+start 2026-12-30 02:08:18, commit 169cc100d8f12ae06177040b31633aec42c8d218
+  P0 test: 10/80 episodes
+  P0 test: 20/80 episodes
+  P0 test: 30/80 episodes
+  P0 test: 40/80 episodes
+  P0 test: 50/80 episodes
+  P0 test: 60/80 episodes
+  P0 test: 70/80 episodes
+  P0 test: 80/80 episodes
+P0 test: dumped, summary reproduced exactly (87 s)
+  P0 test_hard: 10/100 episodes
+  P0 test_hard: 20/100 episodes
+  P0 test_hard: 30/100 episodes
+  P0 test_hard: 40/100 episodes
+  P0 test_hard: 50/100 episodes
+  P0 test_hard: 60/100 episodes
+  P0 test_hard: 70/100 episodes
+  P0 test_hard: 80/100 episodes
+  P0 test_hard: 90/100 episodes
+  P0 test_hard: 100/100 episodes
+P0 test_hard: dumped, summary reproduced exactly (107 s)
+  P0 test_shift_scene: 10/70 episodes
+  P0 test_shift_scene: 20/70 episodes
+  P0 test_shift_scene: 30/70 episodes
+  P0 test_shift_scene: 40/70 episodes
+  P0 test_shift_scene: 50/70 episodes
+  P0 test_shift_scene: 60/70 episodes
+  P0 test_shift_scene: 70/70 episodes
+P0 test_shift_scene: dumped, summary reproduced exactly (75 s)
+  P0 test_shift_camera: 10/70 episodes
+  P0 test_shift_camera: 20/70 episodes
+  P0 test_shift_camera: 30/70 episodes
+  P0 test_shift_camera: 40/70 episodes
+  P0 test_shift_camera: 50/70 episodes
+  P0 test_shift_camera: 60/70 episodes
+  P0 test_shift_camera: 70/70 episodes
+P0 test_shift_camera: dumped, summary reproduced exactly (75 s)
+  P0 test_shift_depth: 10/70 episodes
+  P0 test_shift_depth: 20/70 episodes
+  P0 test_shift_depth: 30/70 episodes
+  P0 test_shift_depth: 40/70 episodes
+  P0 test_shift_depth: 50/70 episodes
+  P0 test_shift_depth: 60/70 episodes
+  P0 test_shift_depth: 70/70 episodes
+P0 test_shift_depth: dumped, summary reproduced exactly (78 s)
+  P1 test: 10/80 episodes
+  P1 test: 20/80 episodes
+  P1 test: 30/80 episodes
+  P1 test: 40/80 episodes
+  P1 test: 50/80 episodes
+  P1 test: 60/80 episodes
+  P1 test: 70/80 episodes
+  P1 test: 80/80 episodes
+P1 test: dumped, summary reproduced exactly (139 s)
+  P1 test_hard: 10/100 episodes
+  P1 test_hard: 20/100 episodes
+  P1 test_hard: 30/100 episodes
+  P1 test_hard: 40/100 episodes
+  P1 test_hard: 50/100 episodes
+  P1 test_hard: 60/100 episodes
+  P1 test_hard: 70/100 episodes
+  P1 test_hard: 80/100 episodes
+  P1 test_hard: 90/100 episodes
+  P1 test_hard: 100/100 episodes
+P1 test_hard: dumped, summary reproduced exactly (173 s)
+  P1 test_shift_scene: 10/70 episodes
+  P1 test_shift_scene: 20/70 episodes
+  P1 test_shift_scene: 30/70 episodes
+  P1 test_shift_scene: 40/70 episodes
+  P1 test_shift_scene: 50/70 episodes
+  P1 test_shift_scene: 60/70 episodes
+  P1 test_shift_scene: 70/70 episodes
+P1 test_shift_scene: dumped, summary reproduced exactly (124 s)
+  P1 test_shift_camera: 10/70 episodes
+  P1 test_shift_camera: 20/70 episodes
+  P1 test_shift_camera: 30/70 episodes
+  P1 test_shift_camera: 40/70 episodes
+  P1 test_shift_camera: 50/70 episodes
+  P1 test_shift_camera: 60/70 episodes
+  P1 test_shift_camera: 70/70 episodes
+P1 test_shift_camera: dumped, summary reproduced exactly (125 s)
+  P1 test_shift_depth: 10/70 episodes
+  P1 test_shift_depth: 20/70 episodes
+  P1 test_shift_depth: 30/70 episodes
+  P1 test_shift_depth: 40/70 episodes
+  P1 test_shift_depth: 50/70 episodes
+  P1 test_shift_depth: 60/70 episodes
+  P1 test_shift_depth: 70/70 episodes
+P1 test_shift_depth: dumped, summary reproduced exactly (121 s)
+  P1_jitter test: 10/80 episodes
+  P1_jitter test: 20/80 episodes
+  P1_jitter test: 30/80 episodes
+  P1_jitter test: 40/80 episodes
+  P1_jitter test: 50/80 episodes
+  P1_jitter test: 60/80 episodes
+  P1_jitter test: 70/80 episodes
+  P1_jitter test: 80/80 episodes
+P1_jitter test: dumped, summary reproduced exactly (143 s)
+  P1_jitter test_hard: 10/100 episodes
+  P1_jitter test_hard: 20/100 episodes
+  P1_jitter test_hard: 30/100 episodes
+  P1_jitter test_hard: 40/100 episodes
+  P1_jitter test_hard: 50/100 episodes
+  P1_jitter test_hard: 60/100 episodes
+  P1_jitter test_hard: 70/100 episodes
+  P1_jitter test_hard: 80/100 episodes
+  P1_jitter test_hard: 90/100 episodes
+  P1_jitter test_hard: 100/100 episodes
+P1_jitter test_hard: dumped, summary reproduced exactly (178 s)
+  P1_jitter test_shift_scene: 10/70 episodes
+  P1_jitter test_shift_scene: 20/70 episodes
+  P1_jitter test_shift_scene: 30/70 episodes
+  P1_jitter test_shift_scene: 40/70 episodes
+  P1_jitter test_shift_scene: 50/70 episodes
+  P1_jitter test_shift_scene: 60/70 episodes
+  P1_jitter test_shift_scene: 70/70 episodes
+P1_jitter test_shift_scene: dumped, summary reproduced exactly (125 s)
+  P1_jitter test_shift_camera: 10/70 episodes
+  P1_jitter test_shift_camera: 20/70 episodes
+  P1_jitter test_shift_camera: 30/70 episodes
+  P1_jitter test_shift_camera: 40/70 episodes
+  P1_jitter test_shift_camera: 50/70 episodes
+  P1_jitter test_shift_camera: 60/70 episodes
+  P1_jitter test_shift_camera: 70/70 episodes
+P1_jitter test_shift_camera: dumped, summary reproduced exactly (135 s)
+  P1_jitter test_shift_depth: 10/70 episodes
+  P1_jitter test_shift_depth: 20/70 episodes
+  P1_jitter test_shift_depth: 30/70 episodes
+  P1_jitter test_shift_depth: 40/70 episodes
+  P1_jitter test_shift_depth: 50/70 episodes
+  P1_jitter test_shift_depth: 60/70 episodes
+  P1_jitter test_shift_depth: 70/70 episodes
+P1_jitter test_shift_depth: dumped, summary reproduced exactly (130 s)
+  P3 test: 10/80 episodes
+  P3 test: 20/80 episodes
+  P3 test: 30/80 episodes
+  P3 test: 40/80 episodes
+  P3 test: 50/80 episodes
+  P3 test: 60/80 episodes
+  P3 test: 70/80 episodes
+  P3 test: 80/80 episodes
+P3 test: dumped, summary reproduced exactly (229 s)
+  P3 test_hard: 10/100 episodes
+  P3 test_hard: 20/100 episodes
+  P3 test_hard: 30/100 episodes
+  P3 test_hard: 40/100 episodes
+  P3 test_hard: 50/100 episodes
+  P3 test_hard: 60/100 episodes
+  P3 test_hard: 70/100 episodes
+  P3 test_hard: 80/100 episodes
+  P3 test_hard: 90/100 episodes
+  P3 test_hard: 100/100 episodes
+P3 test_hard: dumped, summary reproduced exactly (290 s)
+  P3 test_shift_scene: 10/70 episodes
+  P3 test_shift_scene: 20/70 episodes
+  P3 test_shift_scene: 30/70 episodes
+  P3 test_shift_scene: 40/70 episodes
+  P3 test_shift_scene: 50/70 episodes
+  P3 test_shift_scene: 60/70 episodes
+  P3 test_shift_scene: 70/70 episodes
+P3 test_shift_scene: dumped, summary reproduced exactly (197 s)
+  P3 test_shift_camera: 10/70 episodes
+  P3 test_shift_camera: 20/70 episodes
+  P3 test_shift_camera: 30/70 episodes
+  P3 test_shift_camera: 40/70 episodes
+  P3 test_shift_camera: 50/70 episodes
+  P3 test_shift_camera: 60/70 episodes
+  P3 test_shift_camera: 70/70 episodes
+P3 test_shift_camera: dumped, summary reproduced exactly (196 s)
+  P3 test_shift_depth: 10/70 episodes
+  P3 test_shift_depth: 20/70 episodes
+  P3 test_shift_depth: 30/70 episodes
+  P3 test_shift_depth: 40/70 episodes
+  P3 test_shift_depth: 50/70 episodes
+  P3 test_shift_depth: 60/70 episodes
+  P3 test_shift_depth: 70/70 episodes
+P3 test_shift_depth: dumped, summary reproduced exactly (194 s)
+  labels test: 20/80 episodes
+  labels test: 40/80 episodes
+  labels test: 60/80 episodes
+  labels test: 80/80 episodes
+labels test: written (94 s)
+  labels test_hard: 20/100 episodes
+  labels test_hard: 40/100 episodes
+  labels test_hard: 60/100 episodes
+  labels test_hard: 80/100 episodes
+  labels test_hard: 100/100 episodes
+labels test_hard: written (118 s)
+  labels test_shift_scene: 20/70 episodes
+  labels test_shift_scene: 40/70 episodes
+  labels test_shift_scene: 60/70 episodes
+labels test_shift_scene: written (82 s)
+  labels test_shift_camera: 20/70 episodes
+  labels test_shift_camera: 40/70 episodes
+  labels test_shift_camera: 60/70 episodes
+labels test_shift_camera: written (83 s)
+  labels test_shift_depth: 20/70 episodes
+  labels test_shift_depth: 40/70 episodes
+  labels test_shift_depth: 60/70 episodes
+labels test_shift_depth: written (82 s)
+  features test: 10/80 episodes (13 s)
+  features test: 20/80 episodes (34 s)
+  features test: 30/80 episodes (64 s)
+  features test: 40/80 episodes (94 s)
+  features test: 50/80 episodes (124 s)
+  features test: 60/80 episodes (157 s)
+  features test: 70/80 episodes (185 s)
+  features test: 80/80 episodes (211 s)
+  features test_hard: 10/100 episodes (225 s)
+  features test_hard: 20/100 episodes (246 s)
+  features test_hard: 30/100 episodes (280 s)
+  features test_hard: 40/100 episodes (315 s)
+  features test_hard: 50/100 episodes (344 s)
+  features test_hard: 60/100 episodes (369 s)
+  features test_hard: 70/100 episodes (400 s)
+  features test_hard: 80/100 episodes (425 s)
+  features test_hard: 90/100 episodes (450 s)
+  features test_hard: 100/100 episodes (476 s)
+  features test_shift_scene: 10/70 episodes (492 s)
+  features test_shift_scene: 20/70 episodes (524 s)
+  features test_shift_scene: 30/70 episodes (563 s)
+  features test_shift_scene: 40/70 episodes (599 s)
+  features test_shift_scene: 50/70 episodes (632 s)
+  features test_shift_scene: 60/70 episodes (662 s)
+  features test_shift_scene: 70/70 episodes (693 s)
+  features test_shift_camera: 10/70 episodes (718 s)
+  features test_shift_camera: 20/70 episodes (755 s)
+  features test_shift_camera: 30/70 episodes (801 s)
+  features test_shift_camera: 40/70 episodes (854 s)
+  features test_shift_camera: 50/70 episodes (896 s)
+  features test_shift_camera: 60/70 episodes (937 s)
+  features test_shift_camera: 70/70 episodes (988 s)
+  features test_shift_depth: 10/70 episodes (1006 s)
+  features test_shift_depth: 20/70 episodes (1036 s)
+  features test_shift_depth: 30/70 episodes (1072 s)
+  features test_shift_depth: 40/70 episodes (1106 s)
+  features test_shift_depth: 50/70 episodes (1138 s)
+  features test_shift_depth: 60/70 episodes (1168 s)
+  features test_shift_depth: 70/70 episodes (1198 s)
+item 1
+item 2
+item 3
+item 4
+item 5
+item 6
+item 7
+item 8
+item 9
+report written: results/M3_POSTHOC_ANALYSIS.md
+done 2026-12-30 03:25:35

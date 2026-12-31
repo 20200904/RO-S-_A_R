@@ -1,0 +1,1697 @@
+{
+ "posthoc": true,
+ "note": "POST-HOC analysis of the final M3 test runs. No model, threshold or present rule was changed; the M3 test results remain those in results/perception_test_table.md.",
+ "git_commit": "169cc100d8f12ae06177040b31633aec42c8d218",
+ "tracked_files_modified": false,
+ "posthoc_scripts_sha256": {
+  "scripts/posthoc_common.py": "e717ab917e6e04d9530c3ab73a506e8a6bee297a2da0feb3d3698918a405953b",
+  "scripts/posthoc_dump_predictions.py": "501b0d5c2ecdf3204106e94fecfec5abe827006be7f8af276fb178d55b6ed093",
+  "scripts/posthoc_scene_labels.py": "4c0429600e045f589e9743a68785808becbd0422b64ced04ca90dd23cd8ddf38",
+  "scripts/posthoc_analysis.py": "afdfea2189b0b4c988bb4cbb9bfc4961f688559fa5dc893bbe31ca0d09034de7",
+  "scripts/run_posthoc.sh": "3c075e23d846c0968a1891562715fe296643ce1897a12ec7fe31316c946241f4"
+ },
+ "created": "2026-12-30 03:05:16",
+ "label": "POST-HOC item 7",
+ "hypotheses": [
+  {
+   "id": "H7a",
+   "statement": "GT-mask + full geometry: median error on test in [0, +0.05] m",
+   "held": true,
+   "value": 0.03704070587473468
+  },
+  {
+   "id": "H7b",
+   "statement": "P0 and P1 on test: zone accuracy >= 0.90 and the most common true-stop error is 'slow'",
+   "held": false,
+   "value": {
+    "P0": {
+     "zone_accuracy": 0.8883116883116883,
+     "true_stop_estimated_as": {
+      "safe": 2,
+      "slow": 519,
+      "stop": 937
+     }
+    },
+    "P1": {
+     "zone_accuracy": 0.8582792207792208,
+     "true_stop_estimated_as": {
+      "safe": 0,
+      "slow": 67,
+      "stop": 1391
+     }
+    }
+   }
+  },
+  {
+   "id": "H7c",
+   "statement": "visible-surface median error > full-geometry median error for every model on test",
+   "held": true,
+   "value": {
+    "P0": {
+     "visible": 0.043431741213382336,
+     "full": 0.03764960796414993
+    },
+    "P1": {
+     "visible": 0.00715154228200765,
+     "full": -0.0006729024871046096
+    },
+    "P1_jitter": {
+     "visible": -0.00022417531929130874,
+     "full": -0.012809092944772171
+    },
+    "P3": {
+     "visible": -0.4329625156387933,
+     "full": -0.4415709251364851
+    }
+   }
+  }
+ ],
+ "results": {
+  "method": "person side: predicted mask pixels with valid depth, back-projected with the calibrated camera (visible surface only); robot side: all collision geoms (link convex hulls, base, peg) at the reported joints, exact point-to-geom distance (mj_geomDistance) refined from k-d tree candidates; no predicted pixel -> safe. Secondary: robot side = robot's visible depth surface.",
+  "bias": "Approximate: the person's hidden side, mixed edge pixels and depth dropout are not modelled; false-positive pixels count as person; the camera-shift split uses the (wrong) calibrated pose. The visible-surface robot version can only overestimate the distance to the robot.",
+  "full_geometry": {
+   "GT_mask_oracle": {
+    "test": {
+     "frames_both_finite": 4755,
+     "error_median_m": 0.03704070587473468,
+     "error_mean_m": 0.05618389011699879,
+     "abs_error_median_m": 0.037081437049352184,
+     "error_p10_m": 0.000694554979099138,
+     "error_p90_m": 0.15035456089956262,
+     "share_estimate_ge_truth": 0.9101997896950579,
+     "confusion_rows_true_cols_est_safe_slow_stop": [
+      [
+       2812,
+       0,
+       0
+      ],
+      [
+       113,
+       1777,
+       0
+      ],
+      [
+       1,
+       488,
+       969
+      ]
+     ],
+     "zone_accuracy": 0.9022727272727272,
+     "true_stop_estimated_as": {
+      "safe": 1,
+      "slow": 488,
+      "stop": 969
+     }
+    },
+    "test_hard": {
+     "frames_both_finite": 6248,
+     "error_median_m": 0.03473434542889198,
+     "error_mean_m": 0.059505109943889654,
+     "abs_error_median_m": 0.03479210917685138,
+     "error_p10_m": 1.7685529796041257e-05,
+     "error_p90_m": 0.17201309500035544,
+     "share_estimate_ge_truth": 0.9001280409731114,
+     "confusion_rows_true_cols_est_safe_slow_stop": [
+      [
+       3192,
+       0,
+       0
+      ],
+      [
+       463,
+       2022,
+       0
+      ],
+      [
+       1,
+       299,
+       1723
+      ]
+     ],
+     "zone_accuracy": 0.9009090909090909,
+     "true_stop_estimated_as": {
+      "safe": 1,
+      "slow": 299,
+      "stop": 1723
+     }
+    },
+    "test_shift_scene": {
+     "frames_both_finite": 4219,
+     "error_median_m": 0.03871389703252903,
+     "error_mean_m": 0.054545440915481726,
+     "abs_error_median_m": 0.038730574109366644,
+     "error_p10_m": -0.0008668531486884843,
+     "error_p90_m": 0.13438571853067016,
+     "share_estimate_ge_truth": 0.8893102630955203,
+     "confusion_rows_true_cols_est_safe_slow_stop": [
+      [
+       2279,
+       0,
+       0
+      ],
+      [
+       147,
+       1536,
+       0
+      ],
+      [
+       0,
+       252,
+       1176
+      ]
+     ],
+     "zone_accuracy": 0.925974025974026,
+     "true_stop_estimated_as": {
+      "safe": 0,
+      "slow": 252,
+      "stop": 1176
+     }
+    },
+    "test_shift_camera": {
+     "frames_both_finite": 4170,
+     "error_median_m": 0.07980137399921933,
+     "error_mean_m": 0.08464544093082597,
+     "abs_error_median_m": 0.09791942616727739,
+     "error_p10_m": -0.07113943566267202,
+     "error_p90_m": 0.24007141838659402,
+     "share_estimate_ge_truth": 0.7764988009592326,
+     "confusion_rows_true_cols_est_safe_slow_stop": [
+      [
+       2250,
+       4,
+       0
+      ],
+      [
+       503,
+       1172,
+       7
+      ],
+      [
+       2,
+       525,
+       927
+      ]
+     ],
+     "zone_accuracy": 0.8068645640074211,
+     "true_stop_estimated_as": {
+      "safe": 2,
+      "slow": 525,
+      "stop": 927
+     }
+    },
+    "test_shift_depth": {
+     "frames_both_finite": 4236,
+     "error_median_m": 0.0256462346917104,
+     "error_mean_m": 0.041555515314798605,
+     "abs_error_median_m": 0.036840967781171685,
+     "error_p10_m": -0.03126979867896029,
+     "error_p90_m": 0.1437050440073971,
+     "share_estimate_ge_truth": 0.7936732766761095,
+     "confusion_rows_true_cols_est_safe_slow_stop": [
+      [
+       2264,
+       0,
+       0
+      ],
+      [
+       148,
+       1474,
+       0
+      ],
+      [
+       1,
+       195,
+       1308
+      ]
+     ],
+     "zone_accuracy": 0.9361781076066791,
+     "true_stop_estimated_as": {
+      "safe": 1,
+      "slow": 195,
+      "stop": 1308
+     }
+    }
+   },
+   "P0": {
+    "test": {
+     "frames_both_finite": 4694,
+     "error_median_m": 0.03764960796414993,
+     "error_mean_m": 0.04840244977265159,
+     "abs_error_median_m": 0.04173515314715551,
+     "error_p10_m": -0.003931055956289731,
+     "error_p90_m": 0.15014231311075268,
+     "share_estimate_ge_truth": 0.8768640818065616,
+     "confusion_rows_true_cols_est_safe_slow_stop": [
+      [
+       2801,
+       9,
+       2
+      ],
+      [
+       112,
+       1734,
+       44
+      ],
+      [
+       2,
+       519,
+       937
+      ]
+     ],
+     "zone_accuracy": 0.8883116883116883,
+     "true_stop_estimated_as": {
+      "safe": 2,
+      "slow": 519,
+      "stop": 937
+     }
+    },
+    "test_hard": {
+     "frames_both_finite": 6094,
+     "error_median_m": 0.034238505802864694,
+     "error_mean_m": 0.05203347020109818,
+     "abs_error_median_m": 0.03700877298994998,
+     "error_p10_m": -0.003900832870902124,
+     "error_p90_m": 0.17326550185809353,
+     "share_estimate_ge_truth": 0.8654414177879882,
+     "confusion_rows_true_cols_est_safe_slow_stop": [
+      [
+       3179,
+       10,
+       3
+      ],
+      [
+       477,
+       1940,
+       68
+      ],
+      [
+       46,
+       348,
+       1629
+      ]
+     ],
+     "zone_accuracy": 0.8763636363636363,
+     "true_stop_estimated_as": {
+      "safe": 46,
+      "slow": 348,
+      "stop": 1629
+     }
+    },
+    "test_shift_scene": {
+     "frames_both_finite": 4610,
+     "error_median_m": 0.013014246393168505,
+     "error_mean_m": -0.2911130770900457,
+     "abs_error_median_m": 0.09675044057877935,
+     "error_p10_m": -1.2785581986177292,
+     "error_p90_m": 0.11333129819789761,
+     "share_estimate_ge_truth": 0.5872017353579175,
+     "confusion_rows_true_cols_est_safe_slow_stop": [
+      [
+       936,
+       1192,
+       151
+      ],
+      [
+       156,
+       1334,
+       193
+      ],
+      [
+       0,
+       284,
+       1144
+      ]
+     ],
+     "zone_accuracy": 0.6333951762523191,
+     "true_stop_estimated_as": {
+      "safe": 0,
+      "slow": 284,
+      "stop": 1144
+     }
+    },
+    "test_shift_camera": {
+     "frames_both_finite": 4620,
+     "error_median_m": -0.5644103283926105,
+     "error_mean_m": -0.7772750627752378,
+     "abs_error_median_m": 0.5644103283926105,
+     "error_p10_m": -1.994842085738716,
+     "error_p90_m": 0.03439879038736716,
+     "share_estimate_ge_truth": 0.12077922077922078,
+     "confusion_rows_true_cols_est_safe_slow_stop": [
+      [
+       0,
+       339,
+       1915
+      ],
+      [
+       4,
+       357,
+       1321
+      ],
+      [
+       0,
+       82,
+       1372
+      ]
+     ],
+     "zone_accuracy": 0.3207792207792208,
+     "true_stop_estimated_as": {
+      "safe": 0,
+      "slow": 82,
+      "stop": 1372
+     }
+    },
+    "test_shift_depth": {
+     "frames_both_finite": 4620,
+     "error_median_m": -0.6293806723676856,
+     "error_mean_m": -0.8679953861496703,
+     "abs_error_median_m": 0.6293806723676856,
+     "error_p10_m": -2.0705680484723685,
+     "error_p90_m": -0.19301572926469568,
+     "share_estimate_ge_truth": 0.004329004329004329,
+     "confusion_rows_true_cols_est_safe_slow_stop": [
+      [
+       0,
+       28,
+       2236
+      ],
+      [
+       0,
+       12,
+       1610
+      ],
+      [
+       0,
+       0,
+       1504
+      ]
+     ],
+     "zone_accuracy": 0.28126159554730984,
+     "true_stop_estimated_as": {
+      "safe": 0,
+      "slow": 0,
+      "stop": 1504
+     }
+    }
+   },
+   "P1": {
+    "test": {
+     "frames_both_finite": 4744,
+     "error_median_m": -0.0006729024871046096,
+     "error_mean_m": -0.13130629667648772,
+     "abs_error_median_m": 0.10986701467214471,
+     "error_p10_m": -0.499382670974385,
+     "error_p90_m": 0.12552020238553002,
+     "share_estimate_ge_truth": 0.4926222596964587,
+     "confusion_rows_true_cols_est_safe_slow_stop": [
+      [
+       2704,
+       59,
+       49
+      ],
+      [
+       83,
+       1192,
+       615
+      ],
+      [
+       0,
+       67,
+       1391
+      ]
+     ],
+     "zone_accuracy": 0.8582792207792208,
+     "true_stop_estimated_as": {
+      "safe": 0,
+      "slow": 67,
+      "stop": 1391
+     }
+    },
+    "test_hard": {
+     "frames_both_finite": 6375,
+     "error_median_m": -0.007096118301755938,
+     "error_mean_m": -0.25467890130463483,
+     "abs_error_median_m": 0.15919362046897212,
+     "error_p10_m": -0.7549308869390888,
+     "error_p90_m": 0.1662950109083077,
+     "share_estimate_ge_truth": 0.46258823529411763,
+     "confusion_rows_true_cols_est_safe_slow_stop": [
+      [
+       2608,
+       69,
+       515
+      ],
+      [
+       418,
+       1181,
+       886
+      ],
+      [
+       1,
+       57,
+       1965
+      ]
+     ],
+     "zone_accuracy": 0.7472727272727273,
+     "true_stop_estimated_as": {
+      "safe": 1,
+      "slow": 57,
+      "stop": 1965
+     }
+    },
+    "test_shift_scene": {
+     "frames_both_finite": 4597,
+     "error_median_m": -0.371469051205325,
+     "error_mean_m": -0.47522545662231513,
+     "abs_error_median_m": 0.3749702406284957,
+     "error_p10_m": -1.2893624617317334,
+     "error_p90_m": 0.06591839518355994,
+     "share_estimate_ge_truth": 0.25320861431368286,
+     "confusion_rows_true_cols_est_safe_slow_stop": [
+      [
+       844,
+       1217,
+       218
+      ],
+      [
+       62,
+       787,
+       834
+      ],
+      [
+       0,
+       3,
+       1425
+      ]
+     ],
+     "zone_accuracy": 0.5669758812615956,
+     "true_stop_estimated_as": {
+      "safe": 0,
+      "slow": 3,
+      "stop": 1425
+     }
+    },
+    "test_shift_camera": {
+     "frames_both_finite": 4167,
+     "error_median_m": -0.07194116104044479,
+     "error_mean_m": -0.10204053722098182,
+     "abs_error_median_m": 0.1952955001215917,
+     "error_p10_m": -0.4761015958054593,
+     "error_p90_m": 0.22904154193203952,
+     "share_estimate_ge_truth": 0.42836573074154066,
+     "confusion_rows_true_cols_est_safe_slow_stop": [
+      [
+       2165,
+       52,
+       37
+      ],
+      [
+       401,
+       691,
+       590
+      ],
+      [
+       1,
+       275,
+       1178
+      ]
+     ],
+     "zone_accuracy": 0.7484230055658627,
+     "true_stop_estimated_as": {
+      "safe": 1,
+      "slow": 275,
+      "stop": 1178
+     }
+    },
+    "test_shift_depth": {
+     "frames_both_finite": 4236,
+     "error_median_m": -0.013013844395874219,
+     "error_mean_m": -0.11199355823489186,
+     "abs_error_median_m": 0.10092287897991159,
+     "error_p10_m": -0.45692259211721387,
+     "error_p90_m": 0.13713097441505478,
+     "share_estimate_ge_truth": 0.45302171860245516,
+     "confusion_rows_true_cols_est_safe_slow_stop": [
+      [
+       2184,
+       36,
+       44
+      ],
+      [
+       151,
+       1087,
+       384
+      ],
+      [
+       0,
+       61,
+       1443
+      ]
+     ],
+     "zone_accuracy": 0.874582560296846,
+     "true_stop_estimated_as": {
+      "safe": 0,
+      "slow": 61,
+      "stop": 1443
+     }
+    }
+   },
+   "P1_jitter": {
+    "test": {
+     "frames_both_finite": 4709,
+     "error_median_m": -0.012809092944772171,
+     "error_mean_m": -0.14847870720397494,
+     "abs_error_median_m": 0.11884234752935496,
+     "error_p10_m": -0.5001456534000134,
+     "error_p90_m": 0.11795519881894456,
+     "share_estimate_ge_truth": 0.44659163304310895,
+     "confusion_rows_true_cols_est_safe_slow_stop": [
+      [
+       2706,
+       61,
+       45
+      ],
+      [
+       87,
+       1104,
+       699
+      ],
+      [
+       0,
+       11,
+       1447
+      ]
+     ],
+     "zone_accuracy": 0.8534090909090909,
+     "true_stop_estimated_as": {
+      "safe": 0,
+      "slow": 11,
+      "stop": 1447
+     }
+    },
+    "test_hard": {
+     "frames_both_finite": 6246,
+     "error_median_m": -0.0017044044858779417,
+     "error_mean_m": -0.13513347756054842,
+     "abs_error_median_m": 0.12187328961719507,
+     "error_p10_m": -0.5776888649775627,
+     "error_p90_m": 0.15954491127309123,
+     "share_estimate_ge_truth": 0.4851104707012488,
+     "confusion_rows_true_cols_est_safe_slow_stop": [
+      [
+       2992,
+       84,
+       116
+      ],
+      [
+       409,
+       1077,
+       999
+      ],
+      [
+       1,
+       80,
+       1942
+      ]
+     ],
+     "zone_accuracy": 0.7806493506493507,
+     "true_stop_estimated_as": {
+      "safe": 1,
+      "slow": 80,
+      "stop": 1942
+     }
+    },
+    "test_shift_scene": {
+     "frames_both_finite": 4604,
+     "error_median_m": -0.39023176165794043,
+     "error_mean_m": -0.48037376781641145,
+     "abs_error_median_m": 0.39126802492981216,
+     "error_p10_m": -1.338573953882413,
+     "error_p90_m": 0.08686553871225676,
+     "share_estimate_ge_truth": 0.21959165942658557,
+     "confusion_rows_true_cols_est_safe_slow_stop": [
+      [
+       852,
+       1155,
+       272
+      ],
+      [
+       92,
+       769,
+       822
+      ],
+      [
+       0,
+       4,
+       1424
+      ]
+     ],
+     "zone_accuracy": 0.564935064935065,
+     "true_stop_estimated_as": {
+      "safe": 0,
+      "slow": 4,
+      "stop": 1424
+     }
+    },
+    "test_shift_camera": {
+     "frames_both_finite": 4152,
+     "error_median_m": -0.07166361890106765,
+     "error_mean_m": -0.1142679063513956,
+     "abs_error_median_m": 0.20191226648691812,
+     "error_p10_m": -0.5015598871965719,
+     "error_p90_m": 0.21601931478708433,
+     "share_estimate_ge_truth": 0.44026974951830444,
+     "confusion_rows_true_cols_est_safe_slow_stop": [
+      [
+       2169,
+       52,
+       33
+      ],
+      [
+       400,
+       696,
+       586
+      ],
+      [
+       1,
+       231,
+       1222
+      ]
+     ],
+     "zone_accuracy": 0.7582560296846012,
+     "true_stop_estimated_as": {
+      "safe": 1,
+      "slow": 231,
+      "stop": 1222
+     }
+    },
+    "test_shift_depth": {
+     "frames_both_finite": 4235,
+     "error_median_m": -0.021430785380320838,
+     "error_mean_m": -0.11754859827604784,
+     "abs_error_median_m": 0.12685194027209612,
+     "error_p10_m": -0.4560637070659702,
+     "error_p90_m": 0.14807035047941347,
+     "share_estimate_ge_truth": 0.4193624557260921,
+     "confusion_rows_true_cols_est_safe_slow_stop": [
+      [
+       2193,
+       37,
+       34
+      ],
+      [
+       202,
+       997,
+       423
+      ],
+      [
+       0,
+       44,
+       1460
+      ]
+     ],
+     "zone_accuracy": 0.862708719851577,
+     "true_stop_estimated_as": {
+      "safe": 0,
+      "slow": 44,
+      "stop": 1460
+     }
+    }
+   },
+   "P3": {
+    "test": {
+     "frames_both_finite": 4756,
+     "error_median_m": -0.4415709251364851,
+     "error_mean_m": -0.5984946743685962,
+     "abs_error_median_m": 0.45010463313038446,
+     "error_p10_m": -2.083027984803342,
+     "error_p90_m": 0.16819457820775496,
+     "share_estimate_ge_truth": 0.2430613961312027,
+     "confusion_rows_true_cols_est_safe_slow_stop": [
+      [
+       1609,
+       14,
+       1189
+      ],
+      [
+       190,
+       522,
+       1178
+      ],
+      [
+       41,
+       128,
+       1289
+      ]
+     ],
+     "zone_accuracy": 0.5551948051948052,
+     "true_stop_estimated_as": {
+      "safe": 41,
+      "slow": 128,
+      "stop": 1289
+     }
+    },
+    "test_hard": {
+     "frames_both_finite": 5669,
+     "error_median_m": -0.33968361966075283,
+     "error_mean_m": -0.3730940542186958,
+     "abs_error_median_m": 0.39988664605430163,
+     "error_p10_m": -0.9678376492993126,
+     "error_p90_m": 0.28505657291692094,
+     "share_estimate_ge_truth": 0.36849532545422475,
+     "confusion_rows_true_cols_est_safe_slow_stop": [
+      [
+       2433,
+       36,
+       723
+      ],
+      [
+       404,
+       623,
+       1458
+      ],
+      [
+       218,
+       449,
+       1356
+      ]
+     ],
+     "zone_accuracy": 0.5729870129870129,
+     "true_stop_estimated_as": {
+      "safe": 218,
+      "slow": 449,
+      "stop": 1356
+     }
+    },
+    "test_shift_scene": {
+     "frames_both_finite": 4150,
+     "error_median_m": -0.3890215570762622,
+     "error_mean_m": -0.4950493417117181,
+     "abs_error_median_m": 0.42670908773906446,
+     "error_p10_m": -1.4666958046058212,
+     "error_p90_m": 0.21488732023446944,
+     "share_estimate_ge_truth": 0.2624096385542169,
+     "confusion_rows_true_cols_est_safe_slow_stop": [
+      [
+       1359,
+       113,
+       807
+      ],
+      [
+       212,
+       374,
+       1097
+      ],
+      [
+       95,
+       145,
+       1188
+      ]
+     ],
+     "zone_accuracy": 0.5419294990723562,
+     "true_stop_estimated_as": {
+      "safe": 95,
+      "slow": 145,
+      "stop": 1188
+     }
+    },
+    "test_shift_camera": {
+     "frames_both_finite": 4158,
+     "error_median_m": -0.4121757468992898,
+     "error_mean_m": -0.541887650186591,
+     "abs_error_median_m": 0.41804437755044244,
+     "error_p10_m": -1.6413092590289622,
+     "error_p90_m": 0.19246354570354035,
+     "share_estimate_ge_truth": 0.21164021164021163,
+     "confusion_rows_true_cols_est_safe_slow_stop": [
+      [
+       1114,
+       19,
+       1121
+      ],
+      [
+       255,
+       389,
+       1038
+      ],
+      [
+       49,
+       46,
+       1359
+      ]
+     ],
+     "zone_accuracy": 0.5309833024118739,
+     "true_stop_estimated_as": {
+      "safe": 49,
+      "slow": 46,
+      "stop": 1359
+     }
+    },
+    "test_shift_depth": {
+     "frames_both_finite": 4141,
+     "error_median_m": -0.3605784442003251,
+     "error_mean_m": -0.4678371131459175,
+     "abs_error_median_m": 0.37533505688575053,
+     "error_p10_m": -1.6251892324980104,
+     "error_p90_m": 0.2517161498270095,
+     "share_estimate_ge_truth": 0.2921999517024873,
+     "confusion_rows_true_cols_est_safe_slow_stop": [
+      [
+       1439,
+       18,
+       807
+      ],
+      [
+       446,
+       416,
+       760
+      ],
+      [
+       74,
+       52,
+       1378
+      ]
+     ],
+     "zone_accuracy": 0.5998144712430427,
+     "true_stop_estimated_as": {
+      "safe": 74,
+      "slow": 52,
+      "stop": 1378
+     }
+    }
+   }
+  },
+  "visible_surface": {
+   "GT_mask_oracle": {
+    "test": {
+     "frames_both_finite": 4755,
+     "error_median_m": 0.04333296887321364,
+     "error_mean_m": 0.06447036591077865,
+     "abs_error_median_m": 0.04333296887321364,
+     "error_p10_m": 0.008502235409742731,
+     "error_p90_m": 0.15936302787297718,
+     "share_estimate_ge_truth": 0.9644584647739222,
+     "confusion_rows_true_cols_est_safe_slow_stop": [
+      [
+       2812,
+       0,
+       0
+      ],
+      [
+       167,
+       1723,
+       0
+      ],
+      [
+       1,
+       513,
+       944
+      ]
+     ],
+     "zone_accuracy": 0.889448051948052,
+     "true_stop_estimated_as": {
+      "safe": 1,
+      "slow": 513,
+      "stop": 944
+     }
+    },
+    "test_hard": {
+     "frames_both_finite": 6248,
+     "error_median_m": 0.04200687617141713,
+     "error_mean_m": 0.06830934619216125,
+     "abs_error_median_m": 0.04202342898379663,
+     "error_p10_m": 0.00958121245199126,
+     "error_p90_m": 0.17845009899801112,
+     "share_estimate_ge_truth": 0.9724711907810499,
+     "confusion_rows_true_cols_est_safe_slow_stop": [
+      [
+       3192,
+       0,
+       0
+      ],
+      [
+       506,
+       1979,
+       0
+      ],
+      [
+       1,
+       379,
+       1643
+      ]
+     ],
+     "zone_accuracy": 0.8849350649350649,
+     "true_stop_estimated_as": {
+      "safe": 1,
+      "slow": 379,
+      "stop": 1643
+     }
+    },
+    "test_shift_scene": {
+     "frames_both_finite": 4219,
+     "error_median_m": 0.04633839443214405,
+     "error_mean_m": 0.06331822243868061,
+     "abs_error_median_m": 0.04633839443214405,
+     "error_p10_m": 0.009087796701530482,
+     "error_p90_m": 0.14136863867695057,
+     "share_estimate_ge_truth": 0.9623133443944063,
+     "confusion_rows_true_cols_est_safe_slow_stop": [
+      [
+       2279,
+       0,
+       0
+      ],
+      [
+       178,
+       1505,
+       0
+      ],
+      [
+       0,
+       301,
+       1127
+      ]
+     ],
+     "zone_accuracy": 0.9111317254174397,
+     "true_stop_estimated_as": {
+      "safe": 0,
+      "slow": 301,
+      "stop": 1127
+     }
+    },
+    "test_shift_camera": {
+     "frames_both_finite": 4170,
+     "error_median_m": 0.08576395160976813,
+     "error_mean_m": 0.09271534379236689,
+     "abs_error_median_m": 0.10102253584362181,
+     "error_p10_m": -0.05809122948613348,
+     "error_p90_m": 0.24646999766132285,
+     "share_estimate_ge_truth": 0.8,
+     "confusion_rows_true_cols_est_safe_slow_stop": [
+      [
+       2251,
+       3,
+       0
+      ],
+      [
+       563,
+       1115,
+       4
+      ],
+      [
+       2,
+       542,
+       910
+      ]
+     ],
+     "zone_accuracy": 0.7933209647495362,
+     "true_stop_estimated_as": {
+      "safe": 2,
+      "slow": 542,
+      "stop": 910
+     }
+    },
+    "test_shift_depth": {
+     "frames_both_finite": 4236,
+     "error_median_m": 0.033467053237682134,
+     "error_mean_m": 0.0503687221795049,
+     "abs_error_median_m": 0.0416553038938694,
+     "error_p10_m": -0.01816270974103107,
+     "error_p90_m": 0.1524619777736726,
+     "share_estimate_ge_truth": 0.8458451369216242,
+     "confusion_rows_true_cols_est_safe_slow_stop": [
+      [
+       2264,
+       0,
+       0
+      ],
+      [
+       177,
+       1445,
+       0
+      ],
+      [
+       1,
+       228,
+       1275
+      ]
+     ],
+     "zone_accuracy": 0.9246753246753247,
+     "true_stop_estimated_as": {
+      "safe": 1,
+      "slow": 228,
+      "stop": 1275
+     }
+    }
+   },
+   "P0": {
+    "test": {
+     "frames_both_finite": 4694,
+     "error_median_m": 0.043431741213382336,
+     "error_mean_m": 0.05684820145396902,
+     "abs_error_median_m": 0.04727690031633078,
+     "error_p10_m": 0.005300915286463304,
+     "error_p90_m": 0.15883553507680245,
+     "share_estimate_ge_truth": 0.9316148274392841,
+     "confusion_rows_true_cols_est_safe_slow_stop": [
+      [
+       2801,
+       9,
+       2
+      ],
+      [
+       164,
+       1686,
+       40
+      ],
+      [
+       2,
+       541,
+       915
+      ]
+     ],
+     "zone_accuracy": 0.8769480519480519,
+     "true_stop_estimated_as": {
+      "safe": 2,
+      "slow": 541,
+      "stop": 915
+     }
+    },
+    "test_hard": {
+     "frames_both_finite": 6094,
+     "error_median_m": 0.04155870265984024,
+     "error_mean_m": 0.06099344230475826,
+     "abs_error_median_m": 0.043728061330010004,
+     "error_p10_m": 0.006374443260881924,
+     "error_p90_m": 0.18006631931087072,
+     "share_estimate_ge_truth": 0.9392845421726288,
+     "confusion_rows_true_cols_est_safe_slow_stop": [
+      [
+       3179,
+       11,
+       2
+      ],
+      [
+       519,
+       1902,
+       64
+      ],
+      [
+       46,
+       415,
+       1562
+      ]
+     ],
+     "zone_accuracy": 0.8627272727272727,
+     "true_stop_estimated_as": {
+      "safe": 46,
+      "slow": 415,
+      "stop": 1562
+     }
+    },
+    "test_shift_scene": {
+     "frames_both_finite": 4610,
+     "error_median_m": 0.021735938495553386,
+     "error_mean_m": -0.2784395000510688,
+     "abs_error_median_m": 0.09948316630579598,
+     "error_p10_m": -1.2481062456022491,
+     "error_p90_m": 0.12413781105932357,
+     "share_estimate_ge_truth": 0.6156182212581345,
+     "confusion_rows_true_cols_est_safe_slow_stop": [
+      [
+       954,
+       1187,
+       138
+      ],
+      [
+       184,
+       1310,
+       189
+      ],
+      [
+       0,
+       328,
+       1100
+      ]
+     ],
+     "zone_accuracy": 0.6241187384044526,
+     "true_stop_estimated_as": {
+      "safe": 0,
+      "slow": 328,
+      "stop": 1100
+     }
+    },
+    "test_shift_camera": {
+     "frames_both_finite": 4620,
+     "error_median_m": -0.5557279426061835,
+     "error_mean_m": -0.7650947218454524,
+     "abs_error_median_m": 0.5557279426061835,
+     "error_p10_m": -1.9854573595051284,
+     "error_p90_m": 0.04154544921650444,
+     "share_estimate_ge_truth": 0.12251082251082251,
+     "confusion_rows_true_cols_est_safe_slow_stop": [
+      [
+       0,
+       429,
+       1825
+      ],
+      [
+       4,
+       373,
+       1305
+      ],
+      [
+       0,
+       83,
+       1371
+      ]
+     ],
+     "zone_accuracy": 0.3235621521335807,
+     "true_stop_estimated_as": {
+      "safe": 0,
+      "slow": 83,
+      "stop": 1371
+     }
+    },
+    "test_shift_depth": {
+     "frames_both_finite": 4620,
+     "error_median_m": -0.6156955372008517,
+     "error_mean_m": -0.8521415929426402,
+     "abs_error_median_m": 0.6156955372008517,
+     "error_p10_m": -2.0475357169689348,
+     "error_p90_m": -0.17636592775922397,
+     "share_estimate_ge_truth": 0.008874458874458875,
+     "confusion_rows_true_cols_est_safe_slow_stop": [
+      [
+       0,
+       34,
+       2230
+      ],
+      [
+       0,
+       15,
+       1607
+      ],
+      [
+       0,
+       0,
+       1504
+      ]
+     ],
+     "zone_accuracy": 0.2818181818181818,
+     "true_stop_estimated_as": {
+      "safe": 0,
+      "slow": 0,
+      "stop": 1504
+     }
+    }
+   },
+   "P1": {
+    "test": {
+     "frames_both_finite": 4744,
+     "error_median_m": 0.00715154228200765,
+     "error_mean_m": -0.1164370893606716,
+     "abs_error_median_m": 0.11822636701336231,
+     "error_p10_m": -0.48414873195678765,
+     "error_p90_m": 0.13728970244927713,
+     "share_estimate_ge_truth": 0.5470067453625632,
+     "confusion_rows_true_cols_est_safe_slow_stop": [
+      [
+       2705,
+       59,
+       48
+      ],
+      [
+       135,
+       1149,
+       606
+      ],
+      [
+       0,
+       79,
+       1379
+      ]
+     ],
+     "zone_accuracy": 0.849512987012987,
+     "true_stop_estimated_as": {
+      "safe": 0,
+      "slow": 79,
+      "stop": 1379
+     }
+    },
+    "test_hard": {
+     "frames_both_finite": 6375,
+     "error_median_m": 0.004742766592292114,
+     "error_mean_m": -0.2369680908558228,
+     "abs_error_median_m": 0.15720270463661834,
+     "error_p10_m": -0.7394587859761932,
+     "error_p90_m": 0.1736928165707401,
+     "share_estimate_ge_truth": 0.5218823529411765,
+     "confusion_rows_true_cols_est_safe_slow_stop": [
+      [
+       2610,
+       69,
+       513
+      ],
+      [
+       484,
+       1121,
+       880
+      ],
+      [
+       1,
+       103,
+       1919
+      ]
+     ],
+     "zone_accuracy": 0.7337662337662337,
+     "true_stop_estimated_as": {
+      "safe": 1,
+      "slow": 103,
+      "stop": 1919
+     }
+    },
+    "test_shift_scene": {
+     "frames_both_finite": 4597,
+     "error_median_m": -0.34221140388032556,
+     "error_mean_m": -0.4584661937551836,
+     "abs_error_median_m": 0.3451355675122682,
+     "error_p10_m": -1.2671863311381715,
+     "error_p90_m": 0.073023803676003,
+     "share_estimate_ge_truth": 0.27670219708505545,
+     "confusion_rows_true_cols_est_safe_slow_stop": [
+      [
+       866,
+       1226,
+       187
+      ],
+      [
+       70,
+       793,
+       820
+      ],
+      [
+       0,
+       3,
+       1425
+      ]
+     ],
+     "zone_accuracy": 0.5721706864564008,
+     "true_stop_estimated_as": {
+      "safe": 0,
+      "slow": 3,
+      "stop": 1425
+     }
+    },
+    "test_shift_camera": {
+     "frames_both_finite": 4167,
+     "error_median_m": -0.056635036029475394,
+     "error_mean_m": -0.08532269211242786,
+     "abs_error_median_m": 0.18558572393176753,
+     "error_p10_m": -0.45244483348942804,
+     "error_p90_m": 0.23653954570580482,
+     "share_estimate_ge_truth": 0.43796496280297575,
+     "confusion_rows_true_cols_est_safe_slow_stop": [
+      [
+       2166,
+       52,
+       36
+      ],
+      [
+       403,
+       697,
+       582
+      ],
+      [
+       1,
+       278,
+       1175
+      ]
+     ],
+     "zone_accuracy": 0.749165120593692,
+     "true_stop_estimated_as": {
+      "safe": 1,
+      "slow": 278,
+      "stop": 1175
+     }
+    },
+    "test_shift_depth": {
+     "frames_both_finite": 4236,
+     "error_median_m": -0.00033617452139311776,
+     "error_mean_m": -0.09449325399051164,
+     "abs_error_median_m": 0.10099809099755036,
+     "error_p10_m": -0.43268112649510054,
+     "error_p90_m": 0.14378901516287135,
+     "share_estimate_ge_truth": 0.4976392823418319,
+     "confusion_rows_true_cols_est_safe_slow_stop": [
+      [
+       2185,
+       36,
+       43
+      ],
+      [
+       174,
+       1070,
+       378
+      ],
+      [
+       0,
+       75,
+       1429
+      ]
+     ],
+     "zone_accuracy": 0.8690166975881262,
+     "true_stop_estimated_as": {
+      "safe": 0,
+      "slow": 75,
+      "stop": 1429
+     }
+    }
+   },
+   "P1_jitter": {
+    "test": {
+     "frames_both_finite": 4709,
+     "error_median_m": -0.00022417531929130874,
+     "error_mean_m": -0.13293614227014458,
+     "abs_error_median_m": 0.12460823234556684,
+     "error_p10_m": -0.48705629874010214,
+     "error_p90_m": 0.13050911794286585,
+     "share_estimate_ge_truth": 0.49946910172011044,
+     "confusion_rows_true_cols_est_safe_slow_stop": [
+      [
+       2709,
+       60,
+       43
+      ],
+      [
+       135,
+       1062,
+       693
+      ],
+      [
+       0,
+       15,
+       1443
+      ]
+     ],
+     "zone_accuracy": 0.8464285714285714,
+     "true_stop_estimated_as": {
+      "safe": 0,
+      "slow": 15,
+      "stop": 1443
+     }
+    },
+    "test_hard": {
+     "frames_both_finite": 6246,
+     "error_median_m": 0.008988703694805755,
+     "error_mean_m": -0.12119868374449,
+     "abs_error_median_m": 0.11577087745371972,
+     "error_p10_m": -0.545399228012941,
+     "error_p90_m": 0.17098121707249797,
+     "share_estimate_ge_truth": 0.5627601665065642,
+     "confusion_rows_true_cols_est_safe_slow_stop": [
+      [
+       2994,
+       85,
+       113
+      ],
+      [
+       438,
+       1061,
+       986
+      ],
+      [
+       1,
+       149,
+       1873
+      ]
+     ],
+     "zone_accuracy": 0.7698701298701298,
+     "true_stop_estimated_as": {
+      "safe": 1,
+      "slow": 149,
+      "stop": 1873
+     }
+    },
+    "test_shift_scene": {
+     "frames_both_finite": 4604,
+     "error_median_m": -0.3670769417084525,
+     "error_mean_m": -0.4655004940799221,
+     "abs_error_median_m": 0.3691045860441782,
+     "error_p10_m": -1.3297923041559179,
+     "error_p90_m": 0.0924999938295407,
+     "share_estimate_ge_truth": 0.2604257167680278,
+     "confusion_rows_true_cols_est_safe_slow_stop": [
+      [
+       868,
+       1171,
+       240
+      ],
+      [
+       122,
+       754,
+       807
+      ],
+      [
+       0,
+       5,
+       1423
+      ]
+     ],
+     "zone_accuracy": 0.564935064935065,
+     "true_stop_estimated_as": {
+      "safe": 0,
+      "slow": 5,
+      "stop": 1423
+     }
+    },
+    "test_shift_camera": {
+     "frames_both_finite": 4152,
+     "error_median_m": -0.05771023420445098,
+     "error_mean_m": -0.09871298025438019,
+     "abs_error_median_m": 0.20116524981440198,
+     "error_p10_m": -0.47345196489427827,
+     "error_p90_m": 0.22695947717988313,
+     "share_estimate_ge_truth": 0.4453275529865125,
+     "confusion_rows_true_cols_est_safe_slow_stop": [
+      [
+       2170,
+       51,
+       33
+      ],
+      [
+       402,
+       707,
+       573
+      ],
+      [
+       1,
+       233,
+       1220
+      ]
+     ],
+     "zone_accuracy": 0.7601113172541744,
+     "true_stop_estimated_as": {
+      "safe": 1,
+      "slow": 233,
+      "stop": 1220
+     }
+    },
+    "test_shift_depth": {
+     "frames_both_finite": 4235,
+     "error_median_m": -0.009077095350202125,
+     "error_mean_m": -0.09935798921318097,
+     "abs_error_median_m": 0.12421111459767786,
+     "error_p10_m": -0.42953907213533704,
+     "error_p90_m": 0.15570983394398194,
+     "share_estimate_ge_truth": 0.4731995277449823,
+     "confusion_rows_true_cols_est_safe_slow_stop": [
+      [
+       2195,
+       36,
+       33
+      ],
+      [
+       239,
+       977,
+       406
+      ],
+      [
+       0,
+       52,
+       1452
+      ]
+     ],
+     "zone_accuracy": 0.8578849721706865,
+     "true_stop_estimated_as": {
+      "safe": 0,
+      "slow": 52,
+      "stop": 1452
+     }
+    }
+   },
+   "P3": {
+    "test": {
+     "frames_both_finite": 4756,
+     "error_median_m": -0.4329625156387933,
+     "error_mean_m": -0.5908141653139369,
+     "abs_error_median_m": 0.44592131749215913,
+     "error_p10_m": -2.0761747289422834,
+     "error_p90_m": 0.17442199146167167,
+     "share_estimate_ge_truth": 0.25063078216989065,
+     "confusion_rows_true_cols_est_safe_slow_stop": [
+      [
+       1609,
+       14,
+       1189
+      ],
+      [
+       190,
+       560,
+       1140
+      ],
+      [
+       41,
+       133,
+       1284
+      ]
+     ],
+     "zone_accuracy": 0.5605519480519481,
+     "true_stop_estimated_as": {
+      "safe": 41,
+      "slow": 133,
+      "stop": 1284
+     }
+    },
+    "test_hard": {
+     "frames_both_finite": 5669,
+     "error_median_m": -0.3318347563603543,
+     "error_mean_m": -0.36499382826281374,
+     "abs_error_median_m": 0.39538978412477865,
+     "error_p10_m": -0.9656390448478842,
+     "error_p90_m": 0.29409684141157033,
+     "share_estimate_ge_truth": 0.3866643146939496,
+     "confusion_rows_true_cols_est_safe_slow_stop": [
+      [
+       2435,
+       35,
+       722
+      ],
+      [
+       421,
+       608,
+       1456
+      ],
+      [
+       218,
+       469,
+       1336
+      ]
+     ],
+     "zone_accuracy": 0.5687012987012987,
+     "true_stop_estimated_as": {
+      "safe": 218,
+      "slow": 469,
+      "stop": 1336
+     }
+    },
+    "test_shift_scene": {
+     "frames_both_finite": 4150,
+     "error_median_m": -0.3836892624765813,
+     "error_mean_m": -0.48727438334315804,
+     "abs_error_median_m": 0.4235011197436822,
+     "error_p10_m": -1.461951093571794,
+     "error_p90_m": 0.22449298896700418,
+     "share_estimate_ge_truth": 0.27180722891566267,
+     "confusion_rows_true_cols_est_safe_slow_stop": [
+      [
+       1359,
+       114,
+       806
+      ],
+      [
+       213,
+       380,
+       1090
+      ],
+      [
+       95,
+       146,
+       1187
+      ]
+     ],
+     "zone_accuracy": 0.5428571428571428,
+     "true_stop_estimated_as": {
+      "safe": 95,
+      "slow": 146,
+      "stop": 1187
+     }
+    },
+    "test_shift_camera": {
+     "frames_both_finite": 4158,
+     "error_median_m": -0.40162831658745207,
+     "error_mean_m": -0.5286564424185202,
+     "abs_error_median_m": 0.41091041546778473,
+     "error_p10_m": -1.6296816411140838,
+     "error_p90_m": 0.20137480199382876,
+     "share_estimate_ge_truth": 0.21356421356421357,
+     "confusion_rows_true_cols_est_safe_slow_stop": [
+      [
+       1114,
+       19,
+       1121
+      ],
+      [
+       258,
+       391,
+       1033
+      ],
+      [
+       49,
+       46,
+       1359
+      ]
+     ],
+     "zone_accuracy": 0.5313543599257885,
+     "true_stop_estimated_as": {
+      "safe": 49,
+      "slow": 46,
+      "stop": 1359
+     }
+    },
+    "test_shift_depth": {
+     "frames_both_finite": 4141,
+     "error_median_m": -0.3499065512479881,
+     "error_mean_m": -0.4572141362045967,
+     "abs_error_median_m": 0.37019074730655793,
+     "error_p10_m": -1.609683814077051,
+     "error_p90_m": 0.2618129255707625,
+     "share_estimate_ge_truth": 0.30113499154793527,
+     "confusion_rows_true_cols_est_safe_slow_stop": [
+      [
+       1439,
+       19,
+       806
+      ],
+      [
+       471,
+       401,
+       750
+      ],
+      [
+       74,
+       73,
+       1357
+      ]
+     ],
+     "zone_accuracy": 0.5931354359925789,
+     "true_stop_estimated_as": {
+      "safe": 74,
+      "slow": 73,
+      "stop": 1357
+     }
+    }
+   }
+  }
+ }
+}

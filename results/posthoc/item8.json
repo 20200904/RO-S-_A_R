@@ -1,0 +1,984 @@
+{
+ "posthoc": true,
+ "note": "POST-HOC analysis of the final M3 test runs. No model, threshold or present rule was changed; the M3 test results remain those in results/perception_test_table.md.",
+ "git_commit": "169cc100d8f12ae06177040b31633aec42c8d218",
+ "tracked_files_modified": false,
+ "posthoc_scripts_sha256": {
+  "scripts/posthoc_common.py": "e717ab917e6e04d9530c3ab73a506e8a6bee297a2da0feb3d3698918a405953b",
+  "scripts/posthoc_dump_predictions.py": "501b0d5c2ecdf3204106e94fecfec5abe827006be7f8af276fb178d55b6ed093",
+  "scripts/posthoc_scene_labels.py": "4c0429600e045f589e9743a68785808becbd0422b64ced04ca90dd23cd8ddf38",
+  "scripts/posthoc_analysis.py": "afdfea2189b0b4c988bb4cbb9bfc4961f688559fa5dc893bbe31ca0d09034de7",
+  "scripts/run_posthoc.sh": "3c075e23d846c0968a1891562715fe296643ce1897a12ec7fe31316c946241f4"
+ },
+ "created": "2026-12-30 03:05:16",
+ "label": "POST-HOC item 8",
+ "hypotheses": [
+  {
+   "id": "H8a",
+   "statement": "test: paired P1 - P1_jitter pooled-IoU interval above 0",
+   "held": true,
+   "value": {
+    "point": 0.00830723866785077,
+    "lo": 0.006130611577749601,
+    "hi": 0.010746609922838874
+   }
+  },
+  {
+   "id": "H8b",
+   "statement": "test_hard: paired P1 - P1_jitter FPR interval above 0",
+   "held": true,
+   "value": {
+    "point": 0.10812672176308541,
+    "lo": 0.06441765586844415,
+    "hi": 0.16573693319487706
+   }
+  },
+  {
+   "id": "H8c",
+   "statement": "test_shift_scene: paired FPR interval includes 0",
+   "held": true,
+   "value": {
+    "point": -0.005977796754910392,
+    "lo": -0.021374317874411235,
+    "hi": 0.0
+   }
+  }
+ ],
+ "results": {
+  "ci95": {
+   "P0": {
+    "test": {
+     "pooled_iou": {
+      "point": 0.9813903983549846,
+      "lo": 0.9772855808011599,
+      "hi": 0.9849207222369974,
+      "n_boot": 2000
+     },
+     "present_recall": {
+      "point": 0.9871713985278654,
+      "lo": 0.9730842295658357,
+      "hi": 0.9962603999913741,
+      "n_boot": 2000
+     },
+     "fpr": {
+      "point": 0.0,
+      "lo": 0.0,
+      "hi": 0.0,
+      "n_boot": 2000
+     },
+     "recall_slow": {
+      "point": 1.0,
+      "lo": 1.0,
+      "hi": 1.0,
+      "n_boot": 2000
+     },
+     "recall_stop": {
+      "point": 1.0,
+      "lo": 1.0,
+      "hi": 1.0,
+      "n_boot": 2000
+     },
+     "missed_slow_or_stop": {
+      "point": 0.0,
+      "lo": 0.0,
+      "hi": 0.0,
+      "n_boot": 2000
+     }
+    },
+    "test_hard": {
+     "pooled_iou": {
+      "point": 0.9801937588845117,
+      "lo": 0.9757652047649569,
+      "hi": 0.9837093895813062,
+      "n_boot": 2000
+     },
+     "present_recall": {
+      "point": 0.9753521126760564,
+      "lo": 0.9550254434321248,
+      "hi": 0.9905772712509205,
+      "n_boot": 2000
+     },
+     "fpr": {
+      "point": 0.0,
+      "lo": 0.0,
+      "hi": 0.0,
+      "n_boot": 2000
+     },
+     "recall_slow": {
+      "point": 1.0,
+      "lo": 1.0,
+      "hi": 1.0,
+      "n_boot": 2000
+     },
+     "recall_stop": {
+      "point": 0.9782501235788433,
+      "lo": 0.9271100781752932,
+      "hi": 1.0,
+      "n_boot": 2000
+     },
+     "missed_slow_or_stop": {
+      "point": 44.0,
+      "lo": 0.0,
+      "hi": 132.0,
+      "n_boot": 2000
+     }
+    },
+    "test_shift_scene": {
+     "pooled_iou": {
+      "point": 0.6763986740950615,
+      "lo": 0.6281092185670922,
+      "hi": 0.7230782957890175,
+      "n_boot": 2000
+     },
+     "present_recall": {
+      "point": 1.0,
+      "lo": 1.0,
+      "hi": 1.0,
+      "n_boot": 2000
+     },
+     "fpr": {
+      "point": 0.9914602903501281,
+      "lo": 0.9695114197454283,
+      "hi": 1.0,
+      "n_boot": 2000
+     },
+     "recall_slow": {
+      "point": 1.0,
+      "lo": 1.0,
+      "hi": 1.0,
+      "n_boot": 2000
+     },
+     "recall_stop": {
+      "point": 1.0,
+      "lo": 1.0,
+      "hi": 1.0,
+      "n_boot": 2000
+     },
+     "missed_slow_or_stop": {
+      "point": 0.0,
+      "lo": 0.0,
+      "hi": 0.0,
+      "n_boot": 2000
+     }
+    },
+    "test_shift_camera": {
+     "pooled_iou": {
+      "point": 0.11921717464193772,
+      "lo": 0.09328897782500953,
+      "hi": 0.15224631818591347,
+      "n_boot": 2000
+     },
+     "present_recall": {
+      "point": 1.0,
+      "lo": 1.0,
+      "hi": 1.0,
+      "n_boot": 2000
+     },
+     "fpr": {
+      "point": 1.0,
+      "lo": 1.0,
+      "hi": 1.0,
+      "n_boot": 2000
+     },
+     "recall_slow": {
+      "point": 1.0,
+      "lo": 1.0,
+      "hi": 1.0,
+      "n_boot": 2000
+     },
+     "recall_stop": {
+      "point": 1.0,
+      "lo": 1.0,
+      "hi": 1.0,
+      "n_boot": 2000
+     },
+     "missed_slow_or_stop": {
+      "point": 0.0,
+      "lo": 0.0,
+      "hi": 0.0,
+      "n_boot": 2000
+     }
+    },
+    "test_shift_depth": {
+     "pooled_iou": {
+      "point": 0.28580720701314977,
+      "lo": 0.24959589951261707,
+      "hi": 0.3209505625509712,
+      "n_boot": 2000
+     },
+     "present_recall": {
+      "point": 1.0,
+      "lo": 1.0,
+      "hi": 1.0,
+      "n_boot": 2000
+     },
+     "fpr": {
+      "point": 1.0,
+      "lo": 1.0,
+      "hi": 1.0,
+      "n_boot": 2000
+     },
+     "recall_slow": {
+      "point": 1.0,
+      "lo": 1.0,
+      "hi": 1.0,
+      "n_boot": 2000
+     },
+     "recall_stop": {
+      "point": 1.0,
+      "lo": 1.0,
+      "hi": 1.0,
+      "n_boot": 2000
+     },
+     "missed_slow_or_stop": {
+      "point": 0.0,
+      "lo": 0.0,
+      "hi": 0.0,
+      "n_boot": 2000
+     }
+    }
+   },
+   "P1": {
+    "test": {
+     "pooled_iou": {
+      "point": 0.9678310267904182,
+      "lo": 0.96511708705594,
+      "hi": 0.9703322387300954,
+      "n_boot": 2000
+     },
+     "present_recall": {
+      "point": 0.997055730809674,
+      "lo": 0.9913534355230794,
+      "hi": 0.9998042889101759,
+      "n_boot": 2000
+     },
+     "fpr": {
+      "point": 0.0056939501779359435,
+      "lo": 0.0011044630337603816,
+      "hi": 0.011332249549317533,
+      "n_boot": 2000
+     },
+     "recall_slow": {
+      "point": 1.0,
+      "lo": 1.0,
+      "hi": 1.0,
+      "n_boot": 2000
+     },
+     "recall_stop": {
+      "point": 1.0,
+      "lo": 1.0,
+      "hi": 1.0,
+      "n_boot": 2000
+     },
+     "missed_slow_or_stop": {
+      "point": 0.0,
+      "lo": 0.0,
+      "hi": 0.0,
+      "n_boot": 2000
+     }
+    },
+    "test_hard": {
+     "pooled_iou": {
+      "point": 0.9239729742412783,
+      "lo": 0.9034606947412483,
+      "hi": 0.9391274988653198,
+      "n_boot": 2000
+     },
+     "present_recall": {
+      "point": 0.9980793854033291,
+      "lo": 0.9947560071834488,
+      "hi": 0.999847847980876,
+      "n_boot": 2000
+     },
+     "fpr": {
+      "point": 0.12396694214876033,
+      "lo": 0.07890502404220166,
+      "hi": 0.18521135157527038,
+      "n_boot": 2000
+     },
+     "recall_slow": {
+      "point": 1.0,
+      "lo": 1.0,
+      "hi": 1.0,
+      "n_boot": 2000
+     },
+     "recall_stop": {
+      "point": 1.0,
+      "lo": 1.0,
+      "hi": 1.0,
+      "n_boot": 2000
+     },
+     "missed_slow_or_stop": {
+      "point": 0.0,
+      "lo": 0.0,
+      "hi": 0.0,
+      "n_boot": 2000
+     }
+    },
+    "test_shift_scene": {
+     "pooled_iou": {
+      "point": 0.6573094791397682,
+      "lo": 0.607863376077092,
+      "hi": 0.7060013774347594,
+      "n_boot": 2000
+     },
+     "present_recall": {
+      "point": 1.0,
+      "lo": 1.0,
+      "hi": 1.0,
+      "n_boot": 2000
+     },
+     "fpr": {
+      "point": 0.9803586678052946,
+      "lo": 0.9437068690465776,
+      "hi": 1.0,
+      "n_boot": 2000
+     },
+     "recall_slow": {
+      "point": 1.0,
+      "lo": 1.0,
+      "hi": 1.0,
+      "n_boot": 2000
+     },
+     "recall_stop": {
+      "point": 1.0,
+      "lo": 1.0,
+      "hi": 1.0,
+      "n_boot": 2000
+     },
+     "missed_slow_or_stop": {
+      "point": 0.0,
+      "lo": 0.0,
+      "hi": 0.0,
+      "n_boot": 2000
+     }
+    },
+    "test_shift_camera": {
+     "pooled_iou": {
+      "point": 0.9696505306194196,
+      "lo": 0.9657864791220335,
+      "hi": 0.973113694495539,
+      "n_boot": 2000
+     },
+     "present_recall": {
+      "point": 0.9990407673860912,
+      "lo": 0.9972548327660788,
+      "hi": 1.0,
+      "n_boot": 2000
+     },
+     "fpr": {
+      "point": 0.001639344262295082,
+      "lo": 0.0,
+      "hi": 0.004211105664245284,
+      "n_boot": 2000
+     },
+     "recall_slow": {
+      "point": 1.0,
+      "lo": 1.0,
+      "hi": 1.0,
+      "n_boot": 2000
+     },
+     "recall_stop": {
+      "point": 1.0,
+      "lo": 1.0,
+      "hi": 1.0,
+      "n_boot": 2000
+     },
+     "missed_slow_or_stop": {
+      "point": 0.0,
+      "lo": 0.0,
+      "hi": 0.0,
+      "n_boot": 2000
+     }
+    },
+    "test_shift_depth": {
+     "pooled_iou": {
+      "point": 0.9682779471887873,
+      "lo": 0.9648447165540902,
+      "hi": 0.9712940708195262,
+      "n_boot": 2000
+     },
+     "present_recall": {
+      "point": 1.0,
+      "lo": 1.0,
+      "hi": 1.0,
+      "n_boot": 2000
+     },
+     "fpr": {
+      "point": 0.00779896013864818,
+      "lo": 0.0,
+      "hi": 0.023084370859930144,
+      "n_boot": 2000
+     },
+     "recall_slow": {
+      "point": 1.0,
+      "lo": 1.0,
+      "hi": 1.0,
+      "n_boot": 2000
+     },
+     "recall_stop": {
+      "point": 1.0,
+      "lo": 1.0,
+      "hi": 1.0,
+      "n_boot": 2000
+     },
+     "missed_slow_or_stop": {
+      "point": 0.0,
+      "lo": 0.0,
+      "hi": 0.0,
+      "n_boot": 2000
+     }
+    }
+   },
+   "P1_jitter": {
+    "test": {
+     "pooled_iou": {
+      "point": 0.9595237881225674,
+      "lo": 0.9551948844978378,
+      "hi": 0.9630796988285939,
+      "n_boot": 2000
+     },
+     "present_recall": {
+      "point": 0.9903259726603575,
+      "lo": 0.9767184621580893,
+      "hi": 0.998670000311505,
+      "n_boot": 2000
+     },
+     "fpr": {
+      "point": 0.0007117437722419929,
+      "lo": 0.0,
+      "hi": 0.002355020022193273,
+      "n_boot": 2000
+     },
+     "recall_slow": {
+      "point": 1.0,
+      "lo": 1.0,
+      "hi": 1.0,
+      "n_boot": 2000
+     },
+     "recall_stop": {
+      "point": 1.0,
+      "lo": 1.0,
+      "hi": 1.0,
+      "n_boot": 2000
+     },
+     "missed_slow_or_stop": {
+      "point": 0.0,
+      "lo": 0.0,
+      "hi": 0.0,
+      "n_boot": 2000
+     }
+    },
+    "test_hard": {
+     "pooled_iou": {
+      "point": 0.9420581186248058,
+      "lo": 0.9325394507100555,
+      "hi": 0.949707042597862,
+      "n_boot": 2000
+     },
+     "present_recall": {
+      "point": 0.9972791293213829,
+      "lo": 0.9931711514596429,
+      "hi": 0.9996734293783277,
+      "n_boot": 2000
+     },
+     "fpr": {
+      "point": 0.01584022038567493,
+      "lo": 0.008258349530717047,
+      "hi": 0.026120297596585507,
+      "n_boot": 2000
+     },
+     "recall_slow": {
+      "point": 1.0,
+      "lo": 1.0,
+      "hi": 1.0,
+      "n_boot": 2000
+     },
+     "recall_stop": {
+      "point": 1.0,
+      "lo": 1.0,
+      "hi": 1.0,
+      "n_boot": 2000
+     },
+     "missed_slow_or_stop": {
+      "point": 0.0,
+      "lo": 0.0,
+      "hi": 0.0,
+      "n_boot": 2000
+     }
+    },
+    "test_shift_scene": {
+     "pooled_iou": {
+      "point": 0.6738481356809642,
+      "lo": 0.6246150098454358,
+      "hi": 0.7217249228461295,
+      "n_boot": 2000
+     },
+     "present_recall": {
+      "point": 1.0,
+      "lo": 1.0,
+      "hi": 1.0,
+      "n_boot": 2000
+     },
+     "fpr": {
+      "point": 0.986336464560205,
+      "lo": 0.9599234102159877,
+      "hi": 1.0,
+      "n_boot": 2000
+     },
+     "recall_slow": {
+      "point": 1.0,
+      "lo": 1.0,
+      "hi": 1.0,
+      "n_boot": 2000
+     },
+     "recall_stop": {
+      "point": 1.0,
+      "lo": 1.0,
+      "hi": 1.0,
+      "n_boot": 2000
+     },
+     "missed_slow_or_stop": {
+      "point": 0.0,
+      "lo": 0.0,
+      "hi": 0.0,
+      "n_boot": 2000
+     }
+    },
+    "test_shift_camera": {
+     "pooled_iou": {
+      "point": 0.9619187566850784,
+      "lo": 0.957100178770777,
+      "hi": 0.9661555772964884,
+      "n_boot": 2000
+     },
+     "present_recall": {
+      "point": 0.99568345323741,
+      "lo": 0.987993666304306,
+      "hi": 1.0,
+      "n_boot": 2000
+     },
+     "fpr": {
+      "point": 0.0,
+      "lo": 0.0,
+      "hi": 0.0,
+      "n_boot": 2000
+     },
+     "recall_slow": {
+      "point": 1.0,
+      "lo": 1.0,
+      "hi": 1.0,
+      "n_boot": 2000
+     },
+     "recall_stop": {
+      "point": 1.0,
+      "lo": 1.0,
+      "hi": 1.0,
+      "n_boot": 2000
+     },
+     "missed_slow_or_stop": {
+      "point": 0.0,
+      "lo": 0.0,
+      "hi": 0.0,
+      "n_boot": 2000
+     }
+    },
+    "test_shift_depth": {
+     "pooled_iou": {
+      "point": 0.961594426394498,
+      "lo": 0.9570314044159483,
+      "hi": 0.9654788633705118,
+      "n_boot": 2000
+     },
+     "present_recall": {
+      "point": 0.9997639282341831,
+      "lo": 0.9992568324060042,
+      "hi": 1.0,
+      "n_boot": 2000
+     },
+     "fpr": {
+      "point": 0.0,
+      "lo": 0.0,
+      "hi": 0.0,
+      "n_boot": 2000
+     },
+     "recall_slow": {
+      "point": 1.0,
+      "lo": 1.0,
+      "hi": 1.0,
+      "n_boot": 2000
+     },
+     "recall_stop": {
+      "point": 1.0,
+      "lo": 1.0,
+      "hi": 1.0,
+      "n_boot": 2000
+     },
+     "missed_slow_or_stop": {
+      "point": 0.0,
+      "lo": 0.0,
+      "hi": 0.0,
+      "n_boot": 2000
+     }
+    }
+   },
+   "P3": {
+    "test": {
+     "pooled_iou": {
+      "point": 0.39429386961502183,
+      "lo": 0.36559199127900127,
+      "hi": 0.422287778887965,
+      "n_boot": 2000
+     },
+     "present_recall": {
+      "point": 0.7659305993690851,
+      "lo": 0.7047875866169137,
+      "hi": 0.8220372066333819,
+      "n_boot": 2000
+     },
+     "fpr": {
+      "point": 0.0,
+      "lo": 0.0,
+      "hi": 0.0,
+      "n_boot": 2000
+     },
+     "recall_slow": {
+      "point": 0.9544973544973545,
+      "lo": 0.8748219931953625,
+      "hi": 0.9959226460249159,
+      "n_boot": 2000
+     },
+     "recall_stop": {
+      "point": 0.8237311385459534,
+      "lo": 0.6956162414660438,
+      "hi": 0.9286242690411267,
+      "n_boot": 2000
+     },
+     "missed_slow_or_stop": {
+      "point": 343.0,
+      "lo": 136.975,
+      "hi": 588.0249999999999,
+      "n_boot": 2000
+     }
+    },
+    "test_hard": {
+     "pooled_iou": {
+      "point": 0.35845583178374746,
+      "lo": 0.30776860864847805,
+      "hi": 0.405049037099075,
+      "n_boot": 2000
+     },
+     "present_recall": {
+      "point": 0.6157170294494239,
+      "lo": 0.5391473464709039,
+      "hi": 0.6856220860363667,
+      "n_boot": 2000
+     },
+     "fpr": {
+      "point": 0.0,
+      "lo": 0.0,
+      "hi": 0.0,
+      "n_boot": 2000
+     },
+     "recall_slow": {
+      "point": 0.7114688128772636,
+      "lo": 0.5916851865552722,
+      "hi": 0.8166346831692967,
+      "n_boot": 2000
+     },
+     "recall_stop": {
+      "point": 0.6851211072664359,
+      "lo": 0.5439905194150277,
+      "hi": 0.8141295541513883,
+      "n_boot": 2000
+     },
+     "missed_slow_or_stop": {
+      "point": 1354.0,
+      "lo": 962.975,
+      "hi": 1785.0,
+      "n_boot": 2000
+     }
+    },
+    "test_shift_scene": {
+     "pooled_iou": {
+      "point": 0.37570465097034866,
+      "lo": 0.3458339622551318,
+      "hi": 0.4053292470006516,
+      "n_boot": 2000
+     },
+     "present_recall": {
+      "point": 0.7511258592083432,
+      "lo": 0.6739727032081964,
+      "hi": 0.8230559077916689,
+      "n_boot": 2000
+     },
+     "fpr": {
+      "point": 0.0,
+      "lo": 0.0,
+      "hi": 0.0,
+      "n_boot": 2000
+     },
+     "recall_slow": {
+      "point": 0.8371954842543078,
+      "lo": 0.7134927152496832,
+      "hi": 0.9549797282559884,
+      "n_boot": 2000
+     },
+     "recall_stop": {
+      "point": 0.8298319327731093,
+      "lo": 0.6920108395910229,
+      "hi": 0.9415856569900687,
+      "n_boot": 2000
+     },
+     "missed_slow_or_stop": {
+      "point": 517.0,
+      "lo": 259.0,
+      "hi": 813.0499999999997,
+      "n_boot": 2000
+     }
+    },
+    "test_shift_camera": {
+     "pooled_iou": {
+      "point": 0.3840866298210203,
+      "lo": 0.3526456036322604,
+      "hi": 0.4155993754321732,
+      "n_boot": 2000
+     },
+     "present_recall": {
+      "point": 0.8071942446043165,
+      "lo": 0.7466211172408892,
+      "hi": 0.8585438040058517,
+      "n_boot": 2000
+     },
+     "fpr": {
+      "point": 0.0,
+      "lo": 0.0,
+      "hi": 0.0,
+      "n_boot": 2000
+     },
+     "recall_slow": {
+      "point": 0.9357907253269917,
+      "lo": 0.8555339864666621,
+      "hi": 0.9890457897683745,
+      "n_boot": 2000
+     },
+     "recall_stop": {
+      "point": 0.8762035763411279,
+      "lo": 0.7485598297549338,
+      "hi": 0.9690925770771232,
+      "n_boot": 2000
+     },
+     "missed_slow_or_stop": {
+      "point": 288.0,
+      "lo": 115.975,
+      "hi": 509.02499999999986,
+      "n_boot": 2000
+     }
+    },
+    "test_shift_depth": {
+     "pooled_iou": {
+      "point": 0.3520433958331744,
+      "lo": 0.31363028668995974,
+      "hi": 0.3861267182237841,
+      "n_boot": 2000
+     },
+     "present_recall": {
+      "point": 0.7346553352219075,
+      "lo": 0.6568997943530028,
+      "hi": 0.8103361153600529,
+      "n_boot": 2000
+     },
+     "fpr": {
+      "point": 0.0,
+      "lo": 0.0,
+      "hi": 0.0,
+      "n_boot": 2000
+     },
+     "recall_slow": {
+      "point": 0.842786683107275,
+      "lo": 0.7133520105903324,
+      "hi": 0.9563806968505703,
+      "n_boot": 2000
+     },
+     "recall_stop": {
+      "point": 0.819813829787234,
+      "lo": 0.6759266720111194,
+      "hi": 0.9332015664011023,
+      "n_boot": 2000
+     },
+     "missed_slow_or_stop": {
+      "point": 526.0,
+      "lo": 265.975,
+      "hi": 832.0,
+      "n_boot": 2000
+     }
+    }
+   }
+  },
+  "paired_P1_minus_P1_jitter": {
+   "test": {
+    "pooled_iou": {
+     "point": 0.00830723866785077,
+     "lo": 0.006130611577749601,
+     "hi": 0.010746609922838874
+    },
+    "present_recall": {
+     "point": 0.006729758149316534,
+     "lo": 0.0006165133146894292,
+     "hi": 0.019115396182640316
+    },
+    "fpr": {
+     "point": 0.00498220640569395,
+     "lo": 0.0011044630337603816,
+     "hi": 0.009569377990430622
+    },
+    "recall_slow": {
+     "point": 0.0,
+     "lo": 0.0,
+     "hi": 0.0
+    },
+    "recall_stop": {
+     "point": 0.0,
+     "lo": 0.0,
+     "hi": 0.0
+    },
+    "missed_slow_or_stop": {
+     "point": 0.0,
+     "lo": 0.0,
+     "hi": 0.0
+    }
+   },
+   "test_hard": {
+    "pooled_iou": {
+     "point": -0.018085144383527485,
+     "lo": -0.033361599145111234,
+     "hi": -0.006865989601842507
+    },
+    "present_recall": {
+     "point": 0.0008002560819462268,
+     "lo": 0.0,
+     "hi": 0.001790256040034637
+    },
+    "fpr": {
+     "point": 0.10812672176308541,
+     "lo": 0.06441765586844415,
+     "hi": 0.16573693319487706
+    },
+    "recall_slow": {
+     "point": 0.0,
+     "lo": 0.0,
+     "hi": 0.0
+    },
+    "recall_stop": {
+     "point": 0.0,
+     "lo": 0.0,
+     "hi": 0.0
+    },
+    "missed_slow_or_stop": {
+     "point": 0.0,
+     "lo": 0.0,
+     "hi": 0.0
+    }
+   },
+   "test_shift_scene": {
+    "pooled_iou": {
+     "point": -0.016538656541196017,
+     "lo": -0.03943864418603662,
+     "hi": 4.721680681527737e-05
+    },
+    "present_recall": {
+     "point": 0.0,
+     "lo": 0.0,
+     "hi": 0.0
+    },
+    "fpr": {
+     "point": -0.005977796754910392,
+     "lo": -0.021374317874411235,
+     "hi": 0.0
+    },
+    "recall_slow": {
+     "point": 0.0,
+     "lo": 0.0,
+     "hi": 0.0
+    },
+    "recall_stop": {
+     "point": 0.0,
+     "lo": 0.0,
+     "hi": 0.0
+    },
+    "missed_slow_or_stop": {
+     "point": 0.0,
+     "lo": 0.0,
+     "hi": 0.0
+    }
+   },
+   "test_shift_camera": {
+    "pooled_iou": {
+     "point": 0.007731773934341213,
+     "lo": 0.0051149025016419295,
+     "hi": 0.010491334447697934
+    },
+    "present_recall": {
+     "point": 0.003357314148681123,
+     "lo": 0.0,
+     "hi": 0.010739078808948076
+    },
+    "fpr": {
+     "point": 0.001639344262295082,
+     "lo": 0.0,
+     "hi": 0.004211105664245284
+    },
+    "recall_slow": {
+     "point": 0.0,
+     "lo": 0.0,
+     "hi": 0.0
+    },
+    "recall_stop": {
+     "point": 0.0,
+     "lo": 0.0,
+     "hi": 0.0
+    },
+    "missed_slow_or_stop": {
+     "point": 0.0,
+     "lo": 0.0,
+     "hi": 0.0
+    }
+   },
+   "test_shift_depth": {
+    "pooled_iou": {
+     "point": 0.006683520794289355,
+     "lo": 0.00485877294279832,
+     "hi": 0.008835673500015429
+    },
+    "present_recall": {
+     "point": 0.00023607176581685874,
+     "lo": 0.0,
+     "hi": 0.0007431675939958274
+    },
+    "fpr": {
+     "point": 0.00779896013864818,
+     "lo": 0.0,
+     "hi": 0.023084370859930144
+    },
+    "recall_slow": {
+     "point": 0.0,
+     "lo": 0.0,
+     "hi": 0.0
+    },
+    "recall_stop": {
+     "point": 0.0,
+     "lo": 0.0,
+     "hi": 0.0
+    },
+    "missed_slow_or_stop": {
+     "point": 0.0,
+     "lo": 0.0,
+     "hi": 0.0
+    }
+   }
+  },
+  "episodes_resampled_within_split": true,
+  "n_boot": 2000,
+  "seed": 0
+ }
+}
